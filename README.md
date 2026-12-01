@@ -1,0 +1,53 @@
+# ECPC Standings
+
+Training tracker for our ECPC team. It is a static site on GitHub Pages and costs nothing to run.
+
+- **Standings:** each member's daily verdict, a 7-day ICPC-style standings table with weekly, monthly and season XP, an XP race chart, the latest accepted submissions and upcoming contests.
+- **Member pages:** daily-goal heatmap, plan progress per rating, Codeforces sheets, achievements, an XP breakdown and recent solves. Mohammed's page also shows the LeetCode, CP4, CSES, AtCoder and CP-31 tasks from the CP Tracker app.
+- **Rules:** how XP is scored.
+
+## How it works
+
+| Piece | What it does |
+|---|---|
+| `data/config.json` | Team, handles, daily goals, plans and XP values. **Edit this file to change the rules.** |
+| `scripts/update.mjs` | Fetches Codeforces, LeetCode, AtCoder (atcoder.jp + AtCoder Problems), vjudge and CSES, then writes `data/team.json`. |
+| `.github/workflows/update.yml` | Runs the fetcher every 30 minutes, commits `team.json` when it changes, and deploys the site to GitHub Pages. |
+| `scripts/build-sheets.mjs` | Builds `data/sheets.json`: CP-31 plus a pool of popular problems for every rating from 800 to 1900. Run it again to refresh the pool. |
+| `index.html`, `assets/` | The site. Plain HTML, CSS and JS with no build step. Codeforces is also polled straight from the browser every 5 minutes, so new solves show up without waiting for the workflow. |
+
+## Plans
+
+| Member | Handle | Daily goal | Plan |
+|---|---|---|---|
+| Mohammed | `Mohammed_Waleed` | 3 | Rating cap 150: a problem counts while fewer than 150 problems of its rating are solved (same rule as the app). |
+| Omar | `Omar_Abo_Elward` | 5 | 120 problems of every rating 800–1900, including all 31 CP-31 problems of each rating. |
+| Youssef | `youssef_hany` | 3 | 150 × 1600, 100 × 1700, 70 × 1800. Anything harder is a stretch problem and still counts for the daily goal. |
+
+## One-time setup (free)
+
+1. Create a **public** repository on GitHub, for example `ecpc-standings`. GitHub Pages is free for public repositories.
+2. Push this folder to it:
+   ```sh
+   git remote add origin https://github.com/<you>/ecpc-standings.git
+   git push -u origin main
+   ```
+3. In the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+4. Optional, for the CSES weekly task: in **Settings → Secrets and variables → Actions**, add the repository secrets `CSES_NICK` and `CSES_PASS`. Secret values are encrypted and never visible in the public repository.
+5. Open the **Actions** tab, select **Update data and deploy**, then click **Run workflow**. After about 2 minutes the site is live at `https://<you>.github.io/ecpc-standings/`.
+
+A custom domain is optional. The `github.io` address is free and works on phones.
+
+## Changing things
+
+- **Contest date countdown:** set `"contest": { "name": "ECPC", "date": "2027-MM-DD" }` in `data/config.json`. The header then counts down, and each plan's finish estimate says whether it lands before the contest.
+- **Goals, plans and XP values:** edit `data/config.json` and push. Everything is recalculated from the full submission history, so changes apply retroactively.
+- **New member:** add an entry to `members` in `data/config.json`.
+
+## Notes
+
+- GitHub pauses scheduled workflows in a repository with no activity for 60 days. The workflow's own data commits normally keep it active. If it does pause, click **Enable workflow** in the Actions tab.
+- vjudge no longer records solves after a sheet's contest window ends, and problems marked solved by hand in the CP Tracker app are not visible to the site.
+- LeetCode only exposes the last 20 accepted submissions, so the LeetCode history on the site starts from its first sync.
+
+Run locally: `node scripts/update.mjs`, then `npx serve .` and open the printed URL.

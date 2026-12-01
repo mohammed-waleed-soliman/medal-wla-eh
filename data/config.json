@@ -1,0 +1,65 @@
+{
+  "teamName": "Port Said ECPC Squad",
+  "timezone": "Africa/Cairo",
+  "seasonStart": "2026-12-01",
+  "weekStartsOn": 1,
+  "contest": { "name": "ECPC", "date": null },
+
+  "xp": {
+    "planProblem": 10,
+    "stretchProblem": 10,
+    "offPlanProblem": 2,
+    "dailyGoalMet": 15,
+    "streakPerDay": 2,
+    "streakMax": 20,
+    "missedDay": -10,
+    "ratedContest": 30,
+    "ratingGain": 0
+  },
+
+  "members": [
+    {
+      "id": "mohammed",
+      "name": "Mohammed",
+      "cf": "Mohammed_Waleed",
+      "dailyGoal": 3,
+      "plan": {
+        "title": "Rating cap 150",
+        "description": "A problem counts toward the daily goal while fewer than 150 problems of its rating are solved.",
+        "levels": { "from": 800, "to": 3500, "count": 150 },
+        "stretchAbove": null
+      },
+      "quests": {
+        "cp31": true,
+        "leetcode": { "user": "Mohammed_Waleed_HY", "dp": true },
+        "atcoder": { "user": "Mohammed_Waleed" },
+        "cses": { "weeklyGoal": 1 },
+        "cp4": { "user": "Mohammed_Waleed", "group": "icpc2027-mys" }
+      }
+    },
+    {
+      "id": "omar",
+      "name": "Omar",
+      "cf": "Omar_Abo_Elward",
+      "dailyGoal": 5,
+      "plan": {
+        "title": "120 per rating ladder",
+        "description": "Finish 120 problems of every rating from 800 to 1900, including all 31 CP-31 problems of that rating.",
+        "levels": { "from": 800, "to": 1900, "count": 120, "requireCp31": true },
+        "sheets": true
+      }
+    },
+    {
+      "id": "youssef",
+      "name": "Youssef",
+      "cf": "youssef_hany",
+      "dailyGoal": 3,
+      "plan": {
+        "title": "1600 · 1700 · 1800 grind",
+        "description": "150 problems rated 1600, 100 rated 1700 and 70 rated 1800. Anything harder counts as a stretch problem.",
+        "levels": { "custom": { "1600": 150, "1700": 100, "1800": 70 } },
+        "sheets": true
+      }
+    }
+  ]
+}
