@@ -11,7 +11,7 @@ const signed = (n) => (n > 0 ? `+${fmtN(n)}` : fmtN(n));
 
 let C, T, S; // config, team data, sheets
 let STATS = null; // computed per render
-const ui = { sheet: {}, showSolved: false, liveAt: null, liveBusy: false, liveError: null };
+const ui = { sheet: {}, showSolved: false, race: 30, liveAt: null, liveBusy: false, liveError: null };
 
 // ------------------------------------------------------------------- time
 
@@ -386,7 +386,7 @@ const hideTip = () => tip().classList.remove('on');
 document.addEventListener('pointermove', (e) => {
   const t = e.target.closest?.('[data-tip]');
   if (t) showTip(t.dataset.tip, e.clientX, e.clientY);
-  else hideTip();
+  else if (!e.target.closest?.('.race')) hideTip();
 });
 
 // ------------------------------------------------------------ components
@@ -489,6 +489,86 @@ function standings(team) {
   </section>`;
 }
 
+function niceTicks(max, n = 4) {
+  if (max <= 0) return [0];
+  const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((x) => x * mag).find((x) => x >= raw);
+  const out = [];
+  for (let v = 0; v <= max + 1e-9; v += step) out.push(v);
+  if (out.at(-1) < max) out.push(out.at(-1) + step);
+  return out;
+}
+
+// XP race: cumulative XP per member over the last N days.
+function raceChart(team) {
+  const t = today();
+  const N = ui.race;
+  const days = Array.from({ length: N }, (_, i) => addDays(t, i - N + 1));
+  const series = team.members.map((st) => {
+    let acc = 0;
+    return { st, vals: days.map((d) => (acc += st.xpDay.get(d) ?? 0)) };
+  });
+  const lo = Math.min(0, ...series.flatMap((s) => s.vals));
+  const hi = Math.max(10, ...series.flatMap((s) => s.vals));
+  const pos = niceTicks(hi);
+  const step = pos[1] ?? 10;
+  const neg = [];
+  for (let v = -step; v > lo - step; v -= step) neg.unshift(v);
+  const ticks = [...neg, ...pos];
+  const yMin = ticks[0], yMax = ticks.at(-1);
+  const W = 640, H = 250, ml = 46, mr = 96, mt = 10, mb = 26;
+  const x = (i) => ml + (i / (N - 1)) * (W - ml - mr);
+  const y = (v) => mt + (1 - (v - yMin) / (yMax - yMin || 1)) * (H - mt - mb);
+  const every = N <= 14 ? 2 : N <= 30 ? 7 : 14;
+  const xt = days.map((d, i) => [d, i]).filter(([, i]) => (N - 1 - i) % every === 0);
+
+  // End labels, nudged apart so they never overlap.
+  const ends = series.map((s) => ({ s, y: y(s.vals.at(-1)) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative XP over the last ${N} days">
+    ${ticks.map((v) => `<line x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1"/>
+      <text x="${ml - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink-2)">${fmtN(v)}</text>`).join('')}
+    ${xt.map(([d, i]) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink-2)">${esc(niceDay(d).split(' ').slice(1).join(' '))}</text>`).join('')}
+    ${series.map((s) => `<polyline fill="none" stroke="${s.st.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+      points="${s.vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`).join('')}
+    ${ends.map((e) => `<circle cx="${x(N - 1)}" cy="${y(e.s.vals.at(-1))}" r="4.5" fill="${e.s.st.color}" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${x(N - 1) + 10}" y="${e.y + 4}" font-size="12" font-weight="700" fill="${e.s.st.ink}">${esc(e.s.st.m.name)} <tspan fill="var(--ink-2)" font-weight="400">${fmtN(e.s.vals.at(-1))}</tspan></text>`).join('')}
+    <g class="hover" style="display:none"><line y1="${mt}" y2="${H - mb}" stroke="var(--axis)" stroke-width="1"/>
+      ${series.map((s) => `<circle r="4.5" fill="${s.st.color}" stroke="var(--surface)" stroke-width="2"/>`).join('')}</g>
+    <rect class="hit" x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}" fill="transparent"/>
+  </svg>`;
+  queueMicrotask(() => wireRace(days, series, { W, x, y, ml, mr, N }));
+  return `<section class="sec">
+    <div class="sec-h"><h2>XP race</h2><span class="cap">Total XP over time. Missed days pull the line down.</span><span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Range">${[14, 30, 90].map((n) => `<button type="button" data-race="${n}" class="${ui.race === n ? 'on' : ''}">${n} days</button>`).join('')}</div></div>
+    <div class="panel">
+      <div class="legend" style="margin-bottom:8px">${team.members.map((st) => `<span><i class="swatch" style="background:${st.color}"></i>${esc(st.m.name)}</span>`).join('')}</div>
+      <div class="chart race">${svg}</div>
+    </div>
+  </section>`;
+}
+
+function wireRace(days, series, g) {
+  const svg = $('.race svg');
+  if (!svg) return;
+  const hit = svg.querySelector('.hit'), hov = svg.querySelector('.hover');
+  const line = hov.querySelector('line'), dots = hov.querySelectorAll('circle');
+  const move = (e) => {
+    const box = svg.getBoundingClientRect();
+    const sx = ((e.clientX - box.left) / box.width) * g.W;
+    const i = Math.max(0, Math.min(g.N - 1, Math.round(((sx - g.ml) / (g.W - g.ml - g.mr)) * (g.N - 1))));
+    hov.style.display = '';
+    line.setAttribute('x1', g.x(i)); line.setAttribute('x2', g.x(i));
+    series.forEach((s, j) => { dots[j].setAttribute('cx', g.x(i)); dots[j].setAttribute('cy', g.y(s.vals[i])); });
+    const rows = series.map((s) => ({ s, v: s.vals[i], dv: s.st.xpDay.get(days[i]) ?? 0 })).sort((a, b) => b.v - a.v);
+    showTip(`<b>${esc(niceDay(days[i]))}</b>${rows.map((r) => `<div class="tr"><span><i class="swatch" style="background:${r.s.st.color}"></i>${esc(r.s.st.m.name)}</span><span class="mono">${fmtN(r.v)} <span class="muted">(${signed(r.dv)})</span></span></div>`).join('')}`, e.clientX, e.clientY);
+  };
+  hit.addEventListener('pointermove', move);
+  hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { hov.style.display = 'none'; hideTip(); });
+}
+
 // One hue per member, light to strong: none, under goal, goal, double goal.
 const heatFill = (st, l) => [`var(--heat-0)`, `color-mix(in srgb, ${st.color} 35%, var(--heat-0))`, st.color, st.band][l];
 
@@ -576,7 +656,7 @@ function viewArena(team) {
     <span>${missing.length ? `Team streak is waiting on ${listJoin(missing.map((st) => `<b>${esc(st.m.name)}</b>`))}` : '<b>The whole team reached today\'s goal.</b>'}</span>
   </div>
   <div class="cols">
-    <div class="sec">${standings(team)}</div>
+    <div class="sec">${standings(team)}${raceChart(team)}</div>
     <div class="sec">${feed(team)}${contestsCard()}</div>
   </div>`;
 }
@@ -841,6 +921,12 @@ function render() {
 }
 
 document.addEventListener('click', (e) => {
+  const seg = e.target.closest('[data-race]');
+  if (seg) {
+    ui.race = +seg.dataset.race;
+    render();
+    return;
+  }
   if (e.target.closest('[data-toggle-solved]')) {
     ui.showSolved = !ui.showSolved;
     render();
