@@ -1,4 +1,4 @@
-# ECPC Standings
+# Medal Wla Eh Arena
 
 Training tracker for our ECPC team. It is a static site on GitHub Pages and costs nothing to run.
 
@@ -28,15 +28,15 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 
 ## One-time setup (free)
 
-1. Create a **public** repository on GitHub, for example `ecpc-standings`. GitHub Pages is free for public repositories.
+1. Create a **public** repository on GitHub, for example `medal-wla-eh-arena`. GitHub Pages is free for public repositories.
 2. Push this folder to it:
    ```sh
-   git remote add origin https://github.com/<you>/ecpc-standings.git
+   git remote add origin https://github.com/<you>/medal-wla-eh-arena.git
    git push -u origin main
    ```
 3. In the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 4. Optional, for the CSES weekly task: in **Settings → Secrets and variables → Actions**, add the repository secrets `CSES_NICK` and `CSES_PASS`. Secret values are encrypted and never visible in the public repository.
-5. Open the **Actions** tab, select **Update data and deploy**, then click **Run workflow**. After about 2 minutes the site is live at `https://<you>.github.io/ecpc-standings/`.
+5. Open the **Actions** tab, select **Update data and deploy**, then click **Run workflow**. After about 2 minutes the site is live at `https://<you>.github.io/medal-wla-eh-arena/`.
 
 A custom domain is optional. The `github.io` address is free and works on phones.
 

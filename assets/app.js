@@ -1,4 +1,4 @@
-// ECPC Standings: static site, no build step.
+// Medal Wla Eh Arena: static site, no build step.
 // Data: data/config.json (rules), data/team.json (written by GitHub Actions),
 // data/sheets.json (CP-31 + problem pools). Codeforces is also polled live
 // from the browser (the CF API allows cross-origin requests).
