@@ -1,6 +1,6 @@
 {
- "updatedAt": 1796143156,
- "errors": [],
+ "updatedAt": 1796145722,
+ "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
    "Mohammed_Waleed": {
