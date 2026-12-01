@@ -11,7 +11,7 @@ const signed = (n) => (n > 0 ? `+${fmtN(n)}` : fmtN(n));
 
 let C, T, S; // config, team data, sheets
 let STATS = null; // computed per render
-const ui = { sheet: {}, showSolved: false, race: 30, liveAt: null, liveBusy: false, liveError: null };
+const ui = { sheet: {}, showSolved: false, liveAt: null, liveBusy: false, liveError: null };
 
 // ------------------------------------------------------------------- time
 
@@ -162,7 +162,7 @@ function memberStats(m, idx) {
   // XP, per day. Computed from well before the season so the race chart has history;
   // the leaderboard only sums days inside the season.
   const X = C.xp;
-  const xpStart = [C.seasonStart, addDays(t, -119)].sort()[0];
+  const xpStart = C.seasonStart;
   const xpDay = new Map();
   const cat = {};
   const add = (day, v, why, n = 1) => {
@@ -177,7 +177,6 @@ function memberStats(m, idx) {
   const solveXp = { plan: X.planProblem, stretch: X.stretchProblem, off: X.offPlanProblem };
   for (const s of solves) add(s.day, solveXp[s.kind], s.kind);
   let r = 0;
-  for (let d = addDays(xpStart, -1); met(d); d = addDays(d, -1)) r++;
   for (let d = xpStart; d <= t; d = addDays(d, 1)) {
     if (met(d)) {
       r++;
@@ -492,7 +491,7 @@ function standings(team) {
 function niceTicks(max, n = 4) {
   if (max <= 0) return [0];
   const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 2.5, 5, 10].map((x) => x * mag).find((x) => x >= raw);
+  const step = Math.max(1, [1, 2, 5, 10].map((x) => x * mag).find((x) => x >= raw));
   const out = [];
   for (let v = 0; v <= max + 1e-9; v += step) out.push(v);
   if (out.at(-1) < max) out.push(out.at(-1) + step);
@@ -502,11 +501,12 @@ function niceTicks(max, n = 4) {
 // XP race: cumulative XP per member over the last N days.
 function raceChart(team) {
   const t = today();
-  const N = ui.race;
-  const days = Array.from({ length: N }, (_, i) => addDays(t, i - N + 1));
+  const last = Math.max(0, diffDays(t, C.seasonStart));
+  const N = Math.max(last + 1, 7);
+  const days = Array.from({ length: N }, (_, i) => addDays(C.seasonStart, i));
   const series = team.members.map((st) => {
     let acc = 0;
-    return { st, vals: days.map((d) => (acc += st.xpDay.get(d) ?? 0)) };
+    return { st, vals: days.slice(0, last + 1).map((d) => (acc += st.xpDay.get(d) ?? 0)) };
   });
   const lo = Math.min(0, ...series.flatMap((s) => s.vals));
   const hi = Math.max(10, ...series.flatMap((s) => s.vals));
@@ -518,30 +518,36 @@ function raceChart(team) {
   const yMin = ticks[0], yMax = ticks.at(-1);
   const W = 640, H = 250, ml = 46, mr = 96, mt = 10, mb = 26;
   const x = (i) => ml + (i / (N - 1)) * (W - ml - mr);
+  const dot = (v) => (v.length === 1 ? ` ${(x(0) + 0.1).toFixed(1)},${y(v[0]).toFixed(1)}` : '');
   const y = (v) => mt + (1 - (v - yMin) / (yMax - yMin || 1)) * (H - mt - mb);
-  const every = N <= 14 ? 2 : N <= 30 ? 7 : 14;
-  const xt = days.map((d, i) => [d, i]).filter(([, i]) => (N - 1 - i) % every === 0);
+  const every = N <= 10 ? 1 : N <= 31 ? 7 : 14;
+  const xt = days.map((d, i) => [d, i]).filter(([, i]) => i % every === 0);
 
   // End labels, nudged apart so they never overlap.
   const ends = series.map((s) => ({ s, y: y(s.vals.at(-1)) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  // Keep labels above the date axis: shift the stack up from the bottom if needed.
+  const floor = H - mb - 6;
+  for (let i = ends.length - 1; i >= 0; i--) {
+    const max = i === ends.length - 1 ? floor : ends[i + 1].y - 15;
+    if (ends[i].y > max) ends[i].y = max;
+  }
 
   const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative XP over the last ${N} days">
     ${ticks.map((v) => `<line x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? 'var(--axis)' : 'var(--grid)'}" stroke-width="1"/>
       <text x="${ml - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink-2)">${fmtN(v)}</text>`).join('')}
     ${xt.map(([d, i]) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--ink-2)">${esc(niceDay(d).split(' ').slice(1).join(' '))}</text>`).join('')}
     ${series.map((s) => `<polyline fill="none" stroke="${s.st.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
-      points="${s.vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`).join('')}
-    ${ends.map((e) => `<circle cx="${x(N - 1)}" cy="${y(e.s.vals.at(-1))}" r="4.5" fill="${e.s.st.color}" stroke="var(--surface)" stroke-width="2"/>
-      <text x="${x(N - 1) + 10}" y="${e.y + 4}" font-size="12" font-weight="700" fill="${e.s.st.ink}">${esc(e.s.st.m.name)} <tspan fill="var(--ink-2)" font-weight="400">${fmtN(e.s.vals.at(-1))}</tspan></text>`).join('')}
+      points="${s.vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}${dot(s.vals)}"/>`).join('')}
+    ${ends.map((e) => `<circle cx="${x(last)}" cy="${y(e.s.vals.at(-1))}" r="4.5" fill="${e.s.st.color}" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${x(last) + 10}" y="${e.y + 4}" font-size="12" font-weight="700" fill="${e.s.st.ink}">${esc(e.s.st.m.name)} <tspan fill="var(--ink-2)" font-weight="400">${fmtN(e.s.vals.at(-1))}</tspan></text>`).join('')}
     <g class="hover" style="display:none"><line y1="${mt}" y2="${H - mb}" stroke="var(--axis)" stroke-width="1"/>
       ${series.map((s) => `<circle r="4.5" fill="${s.st.color}" stroke="var(--surface)" stroke-width="2"/>`).join('')}</g>
     <rect class="hit" x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}" fill="transparent"/>
   </svg>`;
-  queueMicrotask(() => wireRace(days, series, { W, x, y, ml, mr, N }));
+  queueMicrotask(() => wireRace(days, series, { W, x, y, ml, mr, N, last }));
   return `<section class="sec">
-    <div class="sec-h"><h2>XP race</h2><span class="cap">Total XP over time. Missed days pull the line down.</span><span class="spacer"></span>
-      <div class="seg" role="group" aria-label="Range">${[14, 30, 90].map((n) => `<button type="button" data-race="${n}" class="${ui.race === n ? 'on' : ''}">${n} days</button>`).join('')}</div></div>
+    <div class="sec-h"><h2>XP race</h2><span class="cap">Total XP since ${esc(niceDay(C.seasonStart))}. Missed days pull the line down.</span></div>
     <div class="panel">
       <div class="legend" style="margin-bottom:8px">${team.members.map((st) => `<span><i class="swatch" style="background:${st.color}"></i>${esc(st.m.name)}</span>`).join('')}</div>
       <div class="chart race">${svg}</div>
@@ -557,7 +563,7 @@ function wireRace(days, series, g) {
   const move = (e) => {
     const box = svg.getBoundingClientRect();
     const sx = ((e.clientX - box.left) / box.width) * g.W;
-    const i = Math.max(0, Math.min(g.N - 1, Math.round(((sx - g.ml) / (g.W - g.ml - g.mr)) * (g.N - 1))));
+    const i = Math.max(0, Math.min(g.last, Math.round(((sx - g.ml) / (g.W - g.ml - g.mr)) * (g.N - 1))));
     hov.style.display = '';
     line.setAttribute('x1', g.x(i)); line.setAttribute('x2', g.x(i));
     series.forEach((s, j) => { dots[j].setAttribute('cx', g.x(i)); dots[j].setAttribute('cy', g.y(s.vals[i])); });
@@ -921,12 +927,6 @@ function render() {
 }
 
 document.addEventListener('click', (e) => {
-  const seg = e.target.closest('[data-race]');
-  if (seg) {
-    ui.race = +seg.dataset.race;
-    render();
-    return;
-  }
   if (e.target.closest('[data-toggle-solved]')) {
     ui.showSolved = !ui.showSolved;
     render();
