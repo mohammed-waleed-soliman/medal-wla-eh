@@ -2,9 +2,11 @@
 
 Training tracker for our ECPC team. It is a static site on GitHub Pages and costs nothing to run.
 
-- **Standings:** each member's daily verdict, a 7-day ICPC-style standings table with weekly, monthly and season XP, an XP race chart, the latest accepted submissions and upcoming contests.
-- **Member pages:** daily-goal heatmap, plan progress per rating, Codeforces sheets, achievements, an XP breakdown and recent solves. Mohammed's page also shows the LeetCode, CP4, CSES, AtCoder and CP-31 tasks from the CP Tracker app.
+- **Today:** each member's status for the day, earned achievements, a 7-day standings table with this week's XP, the latest accepted submissions and upcoming contests.
+- **Member pages:** plan progress per rating, the next problems to solve, achievements and a daily-goal heatmap. Mohammed's page also shows the LeetCode, CP4, CSES, AtCoder and CP-31 tasks from the CP Tracker app. AtCoder upsolving only counts contests from 1 Dec 2026 on (`since` in the config).
 - **Rules:** how XP is scored.
+
+Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](https://game-icons.net) (CC BY 3.0). The site logos belong to their sites.
 
 ## How it works
 
