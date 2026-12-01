@@ -1,8 +1,8 @@
-# Medal Wla Eh Arena
+# Medal Wla Eh
 
 Training tracker for our ECPC team. It is a static site on GitHub Pages and costs nothing to run.
 
-- **Today:** each member's status for the day, earned achievements, a 7-day standings table with this week's XP, the latest accepted submissions and upcoming contests.
+- **Arena:** each member's status for the day, earned achievements, a 7-day standings table with this week's XP, the latest accepted submissions and upcoming contests.
 - **Member pages:** plan progress per rating, the next problems to solve, achievements and a daily-goal heatmap. Mohammed's page also shows the LeetCode, CP4, CSES, AtCoder and CP-31 tasks from the CP Tracker app. AtCoder upsolving only counts contests from 1 Dec 2026 on (`since` in the config).
 - **Rules:** how XP is scored.
 
@@ -28,15 +28,15 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 
 ## One-time setup (free)
 
-1. Create a **public** repository on GitHub, for example `medal-wla-eh-arena`. GitHub Pages is free for public repositories.
+1. Create a **public** repository on GitHub, for example `medal-wla-eh`. GitHub Pages is free for public repositories.
 2. Push this folder to it:
    ```sh
-   git remote add origin https://github.com/<you>/medal-wla-eh-arena.git
+   git remote add origin https://github.com/<you>/medal-wla-eh.git
    git push -u origin main
    ```
 3. In the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 4. Optional, for the CSES weekly task: in **Settings → Secrets and variables → Actions**, add the repository secrets `CSES_NICK` and `CSES_PASS`. Secret values are encrypted and never visible in the public repository.
-5. Open the **Actions** tab, select **Update data and deploy**, then click **Run workflow**. After about 2 minutes the site is live at `https://<you>.github.io/medal-wla-eh-arena/`.
+5. Open the **Actions** tab, select **Update data and deploy**, then click **Run workflow**. After about 2 minutes the site is live at `https://<you>.github.io/medal-wla-eh/`.
 
 A custom domain is optional. The `github.io` address is free and works on phones.
 

@@ -1,4 +1,4 @@
-// Medal Wla Eh Arena: static site, no build step.
+// Medal Wla Eh: static site, no build step.
 // Data: data/config.json (rules), data/team.json (written by GitHub Actions),
 // data/sheets.json (CP-31 + problem pools). Codeforces is also polled live
 // from the browser (the CF API allows cross-origin requests).
@@ -905,7 +905,7 @@ function viewRules(team) {
 
 function renderTabs() {
   const r = location.hash || '#/';
-  const tabs = [['#/', 'Today'], ...C.members.map((m, i) => [`#/m/${m.id}`, `<span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}`]), ['#/rules', 'Rules']];
+  const tabs = [['#/', 'Arena'], ...C.members.map((m, i) => [`#/m/${m.id}`, `<span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}`]), ['#/rules', 'Rules']];
   $('#tabs').innerHTML = tabs.map(([h, l], i) => {
     const m = i >= 1 && i <= C.members.length ? ` style="--mc:var(--m${i});--mi:var(--m${i}-ink)" data-member` : '';
     return `<a href="${h}" class="${r === h ? 'on' : ''}"${m}>${l}</a>`;
