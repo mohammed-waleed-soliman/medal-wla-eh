@@ -2,7 +2,7 @@
   "teamName": "Port Said ECPC Squad",
   "timezone": "Africa/Cairo",
   "seasonStart": "2026-12-01",
-  "weekStartsOn": 1,
+  "weekStartsOn": 6,
   "contest": { "name": "ECPC", "date": null },
 
   "xp": {

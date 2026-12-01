@@ -216,7 +216,7 @@ function memberStats(m, idx) {
 
   const user = T.cf.users[m.cf] ?? {};
   return {
-    m, idx, color: `var(--m${idx + 1})`, user, solves, byDay, goal, counted, met, streak, best,
+    m, idx, color: `var(--m${idx + 1})`, ink: `var(--m${idx + 1}-ink)`, band: `var(--m${idx + 1}-band)`, user, solves, byDay, goal, counted, met, streak, best,
     xpDay, cat, xpBetween, contests, lvls, totalN, totalDone, remaining, pace, etaDays,
     keySet, cp31Solved, current: lvls.find((l) => !l.full) ?? null,
   };
@@ -408,11 +408,13 @@ const listJoin = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', '
 const pick = (arr, seed) => arr[[...seed].reduce((a, c) => a + c.charCodeAt(0), 0) % arr.length];
 
 function verdict(n, goal) {
-  if (n >= 2 * goal) return '<span class="verdict ac">Accepted x2</span>';
-  if (n >= goal) return '<span class="verdict ac">Accepted</span>';
-  if (n > 0) return `<span class="verdict run">Running on test ${n + 1}</span>`;
-  return '<span class="verdict wa">Idleness limit exceeded</span>';
+  if (n >= 2 * goal) return '<span class="verdict ac">Double goal</span>';
+  if (n >= goal) return '<span class="verdict ac">Goal done</span>';
+  if (n > 0) return `<span class="verdict run">${n} of ${goal} done</span>`;
+  return '<span class="verdict wa">Not started</span>';
 }
+
+const idVars = (st) => `--mc:${st.color};--mi:${st.ink};--mb:${st.band}`;
 
 function memberPanel(st, team) {
   const t = today();
@@ -425,8 +427,8 @@ function memberPanel(st, team) {
   ].join('');
   const earned = st.badges.filter((b) => b.on);
   const pips = Array.from({ length: Math.max(st.goal, n) }, (_, i) => `<i class="${i < Math.min(n, st.goal) ? 'on' : i >= st.goal ? 'extra' : ''}"></i>`).join('');
-  return `<div class="panel member" style="--mc:${st.color}">
-    <div class="who">
+  return `<div class="panel member" style="${idVars(st)}">
+    <div class="who band">
       ${u.avatar ? `<img class="avatar" src="${esc(u.avatar)}" alt="" loading="lazy">` : '<div class="avatar"></div>'}
       <div><a class="name" href="#/m/${st.m.id}">${esc(st.m.name)}</a> <span class="tags">${tags}</span>
       <div class="handle">${esc(st.m.cf)} · ${u.rating ?? 'unrated'}</div></div>
@@ -477,7 +479,7 @@ function standings(team) {
         lastXp = r.xp; lastRank = rank;
         return `<tr class="${rank === 1 ? 'first' : ''}">
           <td class="rank">${rank}</td>
-          <td class="who-c"><span class="swatch" style="background:${r.st.color}"></span> <a href="#/m/${r.st.m.id}">${esc(r.st.m.name)}</a><div class="sub">${esc(r.st.m.cf)}</div></td>
+          <td class="who-c" style="${idVars(r.st)}"><a href="#/m/${r.st.m.id}">${esc(r.st.m.name)}</a><div class="sub">${esc(r.st.m.cf)}</div></td>
           ${days.map((d) => cell(r.st, d)).join('')}
           <td class="cell"><span>${r.st.streak}</span></td>
           <td class="score">${fmtN(r.xp)}</td></tr>`;
@@ -486,6 +488,9 @@ function standings(team) {
     <div class="cap"><a href="#/rules">How XP is scored</a></div>
   </section>`;
 }
+
+// One hue per member, light to strong: none, under goal, goal, double goal.
+const heatFill = (st, l) => [`var(--heat-0)`, `color-mix(in srgb, ${st.color} 35%, var(--heat-0))`, st.color, st.band][l];
 
 function heatmap(st, weeks = 26) {
   const t = today();
@@ -506,13 +511,13 @@ function heatmap(st, weeks = 26) {
       const v = st.byDay.get(day);
       const n = v?.counted ?? 0;
       const tipText = `<b>${esc(niceDay(day))}</b><br>${n}/${st.goal} counted${v && v.all > n ? `, ${v.all - n} off-plan` : ''}${n >= st.goal ? ' · accepted' : day < t ? ' · missed' : ''}${v ? `<br><span class="muted">${v.list.slice(0, 4).map((s) => esc(`${s.cid ?? ''}${s.index} (${s.rating ?? '?'})`)).join(', ')}${v.list.length > 4 ? ', ...' : ''}</span>` : ''}`;
-      cells += `<rect x="${left + w * (cell + gap)}" y="${top + d * (cell + gap)}" width="${cell}" height="${cell}" rx="2" fill="var(--heat-${lvl(n)})" data-tip="${esc(tipText)}"${day === t ? ' stroke="var(--ink)" stroke-width="1.5"' : ''}/>`;
+      cells += `<rect x="${left + w * (cell + gap)}" y="${top + d * (cell + gap)}" width="${cell}" height="${cell}" rx="2" style="fill:${heatFill(st, lvl(n))}" data-tip="${esc(tipText)}"${day === t ? ' stroke="var(--ink)" stroke-width="1.5"' : ''}/>`;
     }
   }
   const dn = Array.from({ length: 7 }, (_, d) => new Date(kUTC(addDays(start, d))).toLocaleString('en', { weekday: 'short', timeZone: 'UTC' }));
   const labels = [0, 2, 4, 6].map((d) => `<text x="0" y="${top + d * (cell + gap) + 10}" font-size="9.5" fill="var(--ink-2)">${dn[d]}</text>`).join('');
   return `<div class="heat-wrap"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Daily goal heatmap, last ${weeks} weeks" style="font-family:var(--f-mono)">${months}${labels}${cells}</svg></div>
-    <div class="heat-legend"><span>none</span><i style="background:var(--heat-0)"></i><i style="background:var(--heat-1)"></i><span>under goal</span><i style="background:var(--heat-2)"></i><span>goal</span><i style="background:var(--heat-3)"></i><span>double goal</span></div>`;
+    <div class="heat-legend"><span>none</span><i style="background:${heatFill(st, 0)}"></i><i style="background:${heatFill(st, 1)}"></i><span>under goal</span><i style="background:${heatFill(st, 2)}"></i><span>goal</span><i style="background:${heatFill(st, 3)}"></i><span>double goal</span></div>`;
 }
 
 const PTS = () => ({ plan: C.xp.planProblem, stretch: C.xp.stretchProblem, off: C.xp.offPlanProblem });
@@ -527,7 +532,7 @@ function feed(team, limit = 40) {
   return `<section class="sec"><div class="sec-h"><h2>Submissions</h2><span class="cap">Accepted, newest first</span></div>
     <div class="panel"><div class="feed">${items.map(({ st, s }) => `<div class="fi">
       <span class="swatch" style="background:${st.color}"></span>
-      <div class="t"><b>${esc(st.m.name)}</b> <a href="${cfProblemUrl(s.cid, s.index)}" target="_blank" rel="noopener">${esc(s.name)}</a>
+      <div class="t"><b style="color:${st.ink}">${esc(st.m.name)}</b> <a href="${cfProblemUrl(s.cid, s.index)}" target="_blank" rel="noopener">${esc(s.name)}</a>
         <div class="meta">${esc(`${s.cid ?? ''}${s.index}`)} · ${s.rating ?? 'unrated'} · ${ago(s.ts)}</div></div>
       <span class="pts ${s.kind}" title="${KIND[s.kind]}">+${pts[s.kind]}</span>
     </div>`).join('') || '<div class="empty">No accepted submissions yet.</div>'}</div></div></section>`;
@@ -560,7 +565,7 @@ function viewArena(team) {
     <div class="title"><h1>Road to ${esc(C.contest?.name ?? 'ECPC')}</h1>
       <p>${esc(niceDay(t))} · ${cd != null && cd >= 0 ? `${cd} day${cd === 1 ? '' : 's'} until the contest` : `season started ${esc(niceDay(C.seasonStart))}`}</p></div>
     <div class="figs">
-      <div class="fig"><b>${done.length}/${team.members.length}</b><span>goals accepted today</span></div>
+      <div class="fig"><b>${done.length}/${team.members.length}</b><span>goals done today</span></div>
       <div class="fig"><b>${team.teamStreak}</b><span>team streak, days</span></div>
     </div>
   </section>
@@ -639,7 +644,7 @@ function sheetCard(st) {
   const m = st.m;
   const sel = ui.sheet[m.id] ?? st.current?.rating ?? st.lvls[0].rating;
   const { lv, rows } = sheetRows(st, sel);
-  return `<section class="sec" id="sheet">
+  return `<section class="sec" id="sheet" style="${idVars(st)}">
     <div class="sec-h"><h2>Sheet ${sel}</h2><span class="cap">One sheet per rating</span></div>
     <div class="panel sec">
       <div class="sheet-tabs" role="group" aria-label="Rating">${st.lvls.map((l) => `<button type="button" data-sheet="${l.rating}" class="${l.rating === sel ? 'on' : ''} ${l.full ? 'full' : ''}">${l.rating}</button>`).join('')}</div>
@@ -758,7 +763,7 @@ function viewMember(team, id) {
   const place = [...team.members].sort((a, b) => b.xpBetween(wk, t) - a.xpBetween(wk, t)).indexOf(st) + 1;
   const n = st.counted(t);
   return `
-  <section class="profile">
+  <section class="profile band" style="${idVars(st)}">
     <div class="who">
       ${u.avatar ? `<img class="avatar" src="${esc(u.avatar)}" alt="">` : '<div class="avatar"></div>'}
       <div><h1>${esc(st.m.name)}</h1>
@@ -815,7 +820,10 @@ function viewRules(team) {
 function renderTabs() {
   const r = location.hash || '#/';
   const tabs = [['#/', 'Today'], ...C.members.map((m, i) => [`#/m/${m.id}`, `<span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}`]), ['#/rules', 'Rules']];
-  $('#tabs').innerHTML = tabs.map(([h, l]) => `<a href="${h}" class="${r === h ? 'on' : ''}">${l}</a>`).join('');
+  $('#tabs').innerHTML = tabs.map(([h, l], i) => {
+    const m = i >= 1 && i <= C.members.length ? ` style="--mc:var(--m${i});--mi:var(--m${i}-ink)" data-member` : '';
+    return `<a href="${h}" class="${r === h ? 'on' : ''}"${m}>${l}</a>`;
+  }).join('');
 }
 
 function render() {

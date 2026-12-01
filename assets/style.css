@@ -21,6 +21,9 @@
   --m1: #257de0;
   --m2: #f47230;
   --m3: #00b894;
+  --m1-ink: #1b5fb0; --m1-band: #1b5fb0;
+  --m2-ink: #b4511c; --m2-band: #b4511c;
+  --m3-ink: #00795c; --m3-band: #00795c;
   --heat-0: #e5e8ec;
   --heat-1: #b6d5f8;
   --heat-2: #519ced;
@@ -53,6 +56,9 @@
     --m1: #338ced;
     --m2: #e76624;
     --m3: #00a888;
+    --m1-ink: #6aabf1; --m1-band: #1d4f8f;
+    --m2-ink: #f0884f; --m2-band: #93400f;
+    --m3-ink: #2fc9a3; --m3-band: #00654c;
     --heat-0: #222730;
     --heat-1: #0f4a96;
     --heat-2: #2370cd;
@@ -80,6 +86,9 @@
   --m1: #338ced;
   --m2: #e76624;
   --m3: #00a888;
+  --m1-ink: #6aabf1; --m1-band: #1d4f8f;
+  --m2-ink: #f0884f; --m2-band: #93400f;
+  --m3-ink: #2fc9a3; --m3-band: #00654c;
   --heat-0: #222730;
   --heat-1: #0f4a96;
   --heat-2: #2370cd;
@@ -382,3 +391,21 @@ footer { padding-block: 0 40px; color: var(--ink-3); font-size: 12.5px; }
 .logo { width: 16px; height: 16px; object-fit: contain; flex: none; border-radius: 3px; }
 .logo.cses { width: auto; height: 18px; background: #1d2229; padding: 2px 4px; }
 .contest .logo { justify-self: end; }
+
+/* -------------------------------------------------------- member identity */
+.member { background: color-mix(in srgb, var(--mc) 6%, var(--surface)); border-color: color-mix(in srgb, var(--mc) 30%, var(--line)); padding-top: 0; overflow: hidden; }
+.who.band { background: var(--mb); margin: 0 -16px; padding: 12px 16px; }
+.who.band .name, .who.band .handle { color: #fff; }
+.who.band .handle { opacity: .85; }
+.who.band .avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+.who.band .ico.gold { color: #ffd56a; }
+.member .pips i.on { background: var(--mc); }
+.profile.band { background: var(--mb); color: #fff; padding: 18px 20px; border-radius: var(--r); }
+.profile.band .handle, .profile.band .handle a { color: rgba(255, 255, 255, .88); }
+.profile.band .fig span { color: rgba(255, 255, 255, .8); }
+.profile.band .avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+table.standings td.who-c { box-shadow: inset 4px 0 0 var(--mc); }
+table.standings td.who-c a { color: var(--mi); }
+nav.tabs a[data-member] { color: var(--mi); }
+nav.tabs a[data-member].on { background: color-mix(in srgb, var(--mc) 16%, transparent); color: var(--mi); }
+#sheet table.sheet tr.next td { background: color-mix(in srgb, var(--mc) 12%, transparent); }
