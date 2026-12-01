@@ -364,3 +364,21 @@ footer { padding-block: 0 40px; color: var(--ink-3); font-size: 12.5px; }
   .fig b { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ----------------------------------------------------------- icons */
+.ico {
+  display: inline-block; width: 20px; height: 20px; flex: none; vertical-align: -4px;
+  background: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat;
+}
+.ico.gold { color: var(--gold); }
+.ico.on { color: var(--gold); }
+.who .tags .ico { width: 18px; height: 18px; margin-left: 2px; }
+.earned { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 24px; text-decoration: none; }
+.earned:hover { text-decoration: none; }
+.earned .ico { width: 22px; height: 22px; }
+.badge .plate .ico { width: 30px; height: 30px; }
+.badge.on .plate { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); }
+.logo { width: 16px; height: 16px; object-fit: contain; flex: none; border-radius: 3px; }
+.logo.cses { width: auto; height: 18px; background: #1d2229; padding: 2px 4px; }
+.contest .logo { justify-self: end; }

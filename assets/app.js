@@ -254,9 +254,43 @@ function teamStats() {
   for (const st of members) {
     st.firstBloods = [...firstBlood.values()].filter((f) => f.st === st).length;
     st.championships = champions.filter((c) => c.st === st).length;
+    st.badges = achievements(st);
   }
   return { members, firstBlood, champions, teamStreak, lastChampion: champions.at(-1) ?? null };
 }
+
+// Achievement icons: game-icons.net (CC BY 3.0), stored in assets/icons.
+function achievements(st) {
+  const season = C.seasonStart;
+  const inSeason = st.solves.filter((s) => s.day >= season);
+  const counted = inSeason.filter((s) => s.kind !== 'off').length;
+  const doubleDays = [...st.byDay.entries()].filter(([d, v]) => d >= season && v.counted >= 2 * st.goal).length;
+  const owl = inSeason.filter((s) => hourOf(s.ts) < 5).length;
+  const bird = inSeason.filter((s) => { const h = hourOf(s.ts); return h >= 5 && h < 8; }).length;
+  const stretch = inSeason.filter((s) => s.kind === 'stretch').length;
+  const contests = st.contests.filter((c) => c.day >= season).length;
+  const list = [
+    ['small-fire', 'Week streak', 'Reach your goal 7 days in a row', st.best, 7],
+    ['flame', 'Month streak', 'Reach your goal 30 days in a row', st.best, 30],
+    ['cut-diamond', 'Unbreakable', 'Reach your goal 100 days in a row', st.best, 100],
+    ['laurels', 'Century', '100 counted problems this season', counted, 100],
+    ['rocket', 'Five hundred', '500 counted problems this season', counted, 500],
+    ['lightning-trio', 'Double goal', 'Solve twice your goal in one day', doubleDays, 1],
+    ['stopwatch', 'First AC', 'First on the team to solve today', st.firstBloods, 1],
+    ['crown', 'Week champion', 'Most XP in a week', st.championships, 1],
+    ['crossed-swords', 'Contest regular', '5 rated contests this season', contests, 5],
+    ['owl', 'Night owl', 'Solve between 00:00 and 05:00', owl, 1],
+    ['sunrise', 'Early bird', 'Solve between 05:00 and 08:00', bird, 1],
+  ];
+  if (st.m.plan.sheets || st.m.plan.stretchAbove !== null) list.splice(9, 0, ['mountains', 'Climber', 'Solve a problem rated above your plan', stretch, 1]);
+  if (st.m.plan.sheets) list.push(['checkered-flag', 'Sheet cleared', 'Finish a whole rating sheet', st.lvls.filter((l) => l.full).length, 1]);
+  return list.map(([icon, n, d, v, need]) => ({ icon, n, d, v, need, on: v >= need }));
+}
+// Absolute URL: a url() inside a custom property resolves against the stylesheet, not the page.
+const iconUrl = (name) => new URL(`assets/icons/${name}.svg`, document.baseURI).href;
+const icon = (name, title = '', cls = '') => `<i class="ico ${cls}" style="--i:url('${iconUrl(name)}')"${title ? ` title="${esc(title)}" role="img" aria-label="${esc(title)}"` : ' aria-hidden="true"'}></i>`;
+const LOGOS = { cf: 'codeforces.ico', lc: 'leetcode.ico', ac: 'atcoder.png', cses: 'cses.png', vj: 'vjudge.ico' };
+const logo = (k, alt) => `<img class="logo ${k}" src="assets/logos/${LOGOS[k]}" alt="${esc(alt)}" width="16" height="16">`;
 
 // ------------------------------------------------------------ live update
 
@@ -386,9 +420,10 @@ function memberPanel(st, team) {
   const line = n >= st.goal ? pick(DONE_LINES, st.m.id + t) : n === 0 ? pick(ZERO_LINES, st.m.id + t) : `${st.goal - n} more to keep the ${st.streak ? `${st.streak}-day ` : ''}streak.`;
   const u = st.user;
   const tags = [
-    team.firstBlood.get(t)?.st === st ? '<span class="tag" title="First counted solve of the day on the team">first AC</span>' : '',
-    team.lastChampion?.st === st ? '<span class="tag gold" title="Won last week">champion</span>' : '',
+    team.firstBlood.get(t)?.st === st ? icon('stopwatch', 'First on the team to solve today', 'gold') : '',
+    team.lastChampion?.st === st ? icon('crown', 'Last week\'s champion', 'gold') : '',
   ].join('');
+  const earned = st.badges.filter((b) => b.on);
   const pips = Array.from({ length: Math.max(st.goal, n) }, (_, i) => `<i class="${i < Math.min(n, st.goal) ? 'on' : i >= st.goal ? 'extra' : ''}"></i>`).join('');
   return `<div class="panel member" style="--mc:${st.color}">
     <div class="who">
@@ -404,8 +439,17 @@ function memberPanel(st, team) {
       <dt>XP today</dt><dd>${signed(st.xpBetween(t, t))}</dd>
       ${all > n ? `<dt>Off-plan today</dt><dd>${all - n}</dd>` : ''}
     </dl>
+    <a class="earned" href="#/m/${st.m.id}" title="Achievements">${earned.length ? earned.map((b) => icon(b.icon, `${b.n}: ${b.d}`, 'on')).join('') : '<span class="cap">No achievements yet</span>'}</a>
     <div class="line">${esc(line)}</div>
   </div>`;
+}
+
+function achievementsCard(st) {
+  return `<section class="sec"><div class="sec-h"><h2>Achievements</h2><span class="spacer"></span><span class="cap mono">${st.badges.filter((b) => b.on).length} of ${st.badges.length}</span></div>
+    <div class="badges">${st.badges.map((b) => `<div class="badge ${b.on ? 'on' : 'locked'}">
+      <span class="plate">${icon(b.icon)}</span>
+      <div><div class="n">${esc(b.n)}${b.on && b.need === 1 && b.v > 1 ? ` <span class="faint mono">x${b.v}</span>` : ''}</div><div class="d">${esc(b.d)}</div>
+      ${b.on ? '' : `<div class="prog">${fmtN(Math.min(b.v, b.need))}/${fmtN(b.need)}</div>`}</div></div>`).join('')}</div></section>`;
 }
 
 function standings(team) {
@@ -492,13 +536,13 @@ function feed(team, limit = 40) {
 function contestsCard() {
   const now = nowTs();
   const cf = (T.cf.upcoming ?? []).filter((c) => c.start + c.duration > now && c.duration <= 6 * 3600).slice(0, 6)
-    .map((c) => ({ ...c, url: `https://codeforces.com/contests/${c.id}`, site: 'CF' }));
+    .map((c) => ({ ...c, url: `https://codeforces.com/contests/${c.id}`, site: 'cf', siteName: 'Codeforces' }));
   const ac = Object.values(T.quests ?? {}).flatMap((q) => q.atcoder?.upcoming ?? [])
     .filter((c) => c.start + c.duration > now).slice(0, 3)
-    .map((c) => ({ ...c, url: `https://atcoder.jp/contests/${c.id}`, site: 'AtCoder' }));
+    .map((c) => ({ ...c, url: `https://atcoder.jp/contests/${c.id}`, site: 'ac', siteName: 'AtCoder' }));
   const list = [...cf, ...ac].sort((a, b) => a.start - b.start).slice(0, 7);
   return `<section class="sec"><div class="sec-h"><h2>Upcoming contests</h2><span class="cap">Rated Codeforces contest: +${C.xp.ratedContest} XP</span></div>
-    <div class="panel">${list.map((c) => `<div class="contest"><a href="${c.url}" target="_blank" rel="noopener">${esc(c.name)}</a><span class="tag">${c.site}</span>
+    <div class="panel">${list.map((c) => `<div class="contest"><a href="${c.url}" target="_blank" rel="noopener">${esc(c.name)}</a>${logo(c.site, c.siteName)}
       <span class="when">${esc(fmtWeekday.format(new Date(c.start * 1000)))} · ${Math.round(c.duration / 60)} min</span><span class="when">${until(c.start)}</span></div>`).join('') || '<div class="empty">No contests announced.</div>'}
     </div></section>`;
 }
@@ -607,7 +651,7 @@ function sheetCard(st) {
 
 // ------------------------------------------------------------------ quests
 
-const questBox = (tag, title, body, ok) => `<div class="quest"><div class="quest-h"><span class="tag">${tag}</span>${title}<span class="spacer"></span>${ok ? '<span class="verdict ac">Done</span>' : ''}</div>${body}</div>`;
+const questBox = (site, title, body, ok) => `<div class="quest"><div class="quest-h">${logo(site, '')}${title}<span class="spacer"></span>${ok ? '<span class="verdict ac">Done</span>' : ''}</div>${body}</div>`;
 const notSynced = '<div class="qline err">No data yet. It appears after the next sync.</div>';
 
 function questsCard(st) {
@@ -621,7 +665,7 @@ function questsCard(st) {
 
   if (cfg.leetcode) {
     const lc = q?.leetcode;
-    if (!lc) parts.push(questBox('LC', 'LeetCode daily', notSynced));
+    if (!lc) parts.push(questBox('lc', 'LeetCode daily', notSynced));
     else {
       const date = utcDay(nowTs());
       const acOn = (d) => lc.accepted.filter((a) => utcDay(a[0]) === d);
@@ -634,7 +678,7 @@ function questsCard(st) {
       const s = state(date);
       let streak = 0;
       for (let d = s.complete ? date : addDays(date, -1); state(d).complete; d = addDays(d, -1)) streak++;
-      parts.push(questBox('LC', 'LeetCode daily', `
+      parts.push(questBox('lc', 'LeetCode daily', `
         <div class="qline">${mark(s.daily)} ${s.dl ? `<a href="https://leetcode.com/problems/${esc(s.dl[0])}/" target="_blank" rel="noopener">${esc(s.dl[1])}</a>${s.dl[2] ? ' <span class="tag">DP</span>' : ''}` : 'Daily problem'}</div>
         ${cfg.leetcode.dp ? `<div class="qline">${mark(s.dp)} One dynamic programming problem${s.dp ? '' : ` · <a href="https://leetcode.com/problem-list/dynamic-programming/" target="_blank" rel="noopener">DP list</a>`}</div>` : ''}
         <div class="qline cap">${streak}-day streak · ${lc.stats.All ?? 0} solved · resets 00:00 UTC</div>`, s.complete));
@@ -643,7 +687,7 @@ function questsCard(st) {
 
   if (cfg.cp4) {
     const c = q?.cp4;
-    if (!c) parts.push(questBox('CP4', 'Sheet of the week', notSynced));
+    if (!c) parts.push(questBox('vj', 'Sheet of the week', notSynced));
     else {
       const solvedIn = (s) => Object.keys(s.solves).length;
       const complete = (s) => s.count > 0 && solvedIn(s) >= s.count;
@@ -655,7 +699,7 @@ function questsCard(st) {
       for (let w = weeks.has(wk) ? wk : addDays(wk, -7); weeks.has(w); w = addDays(w, -7)) ws++;
       const left = 7 - diffDays(t, wk);
       const short = (s) => s.title.replace(/^CP ?4 ?: ?/, '');
-      parts.push(questBox('CP4', 'Sheet of the week', `
+      parts.push(questBox('vj', 'Sheet of the week', `
         <div class="qline">${thisWeek.length ? `${mark(true)} Finished ${esc(short(thisWeek[0]))}` : cur ? `${mark(false)} <a href="https://vjudge.net/contest/${cur.id}" target="_blank" rel="noopener">${esc(short(cur))}</a> <span class="mono small">${solvedIn(cur)}/${cur.count}</span>` : 'Every sheet is finished.'}</div>
         <div class="qline cap">${thisWeek.length ? '' : `${left} day${left === 1 ? '' : 's'} left this week · `}${c.sheets.filter(complete).length}/${c.sheets.length} sheets · ${ws}-week streak</div>`, thisWeek.length > 0));
     }
@@ -664,7 +708,7 @@ function questsCard(st) {
   if (cfg.cses) {
     const c = q?.cses;
     if (!c || !c.configured) {
-      parts.push(questBox('CSES', 'Weekly problem', '<div class="qline cap">Not connected yet. Add the <code>CSES_NICK</code> and <code>CSES_PASS</code> repository secrets to track it (see README).</div>'));
+      parts.push(questBox('cses', 'Weekly problem', '<div class="qline cap">Not connected yet. Add the <code>CSES_NICK</code> and <code>CSES_PASS</code> repository secrets to track it (see README).</div>'));
     } else {
       const times = Object.values(c.solved);
       const byWeek = new Map();
@@ -672,7 +716,7 @@ function questsCard(st) {
       const now = byWeek.get(wk) ?? 0;
       let ws = 0;
       for (let w = now >= c.weeklyGoal ? wk : addDays(wk, -7); (byWeek.get(w) ?? 0) >= c.weeklyGoal; w = addDays(w, -7)) ws++;
-      parts.push(questBox('CSES', 'Weekly problem', `
+      parts.push(questBox('cses', 'Weekly problem', `
         <div class="qline">${mark(now >= c.weeklyGoal)} ${now}/${c.weeklyGoal} this week · <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">problem set</a></div>
         <div class="qline cap">${times.length}/${c.total} solved · ${ws}-week streak</div>`, now >= c.weeklyGoal));
     }
@@ -680,12 +724,14 @@ function questsCard(st) {
 
   if (cfg.atcoder) {
     const a = q?.atcoder;
-    if (!a) parts.push(questBox('AC', 'AtCoder upsolve', notSynced));
+    if (!a) parts.push(questBox('ac', 'AtCoder upsolve', notSynced));
     else {
-      const pending = a.upsolves.filter((u) => u.state === 'pending');
-      const done = a.upsolves.filter((u) => u.state === 'done').length;
-      parts.push(questBox('AC', 'AtCoder upsolve', `
-        ${pending.slice(0, 4).map((u) => `<div class="qline">${mark(false)} <a href="https://atcoder.jp/contests/${esc(u.id)}/tasks/${esc(u.target.id)}" target="_blank" rel="noopener">${esc(u.id.toUpperCase())} ${esc(u.target.index)}, ${esc(u.target.name)}</a></div>`).join('') || `<div class="qline">${mark(true)} Nothing left to upsolve</div>`}
+      const since = cfg.atcoder.since ?? '0000';
+      const ups = a.upsolves.filter((u) => dayKey(u.end) >= since);
+      const pending = ups.filter((u) => u.state === 'pending');
+      const done = ups.filter((u) => u.state === 'done').length;
+      parts.push(questBox('ac', 'AtCoder upsolve', `
+        ${pending.slice(0, 4).map((u) => `<div class="qline">${mark(false)} <a href="https://atcoder.jp/contests/${esc(u.id)}/tasks/${esc(u.target.id)}" target="_blank" rel="noopener">${esc(u.id.toUpperCase())} ${esc(u.target.index)}, ${esc(u.target.name)}</a></div>`).join('') || `<div class="qline">${mark(true)} Nothing to upsolve.${cfg.atcoder.since ? ` Contests from ${esc(niceDay(since))} on will show here.` : ''}</div>`}
         <div class="qline cap">${pending.length} pending · ${done} upsolved · rating ${a.rating ?? 'none'}. The target is the first problem not solved during the contest.</div>`, !pending.length));
     }
   }
@@ -695,7 +741,7 @@ function questsCard(st) {
     const total = sheets.reduce((x, s) => x + s.done, 0), all = sheets.reduce((x, s) => x + s.n, 0);
     const cur = sheets.find((s) => s.done < s.n);
     const next = cur && S.ratings[cur.r].cp31.find(([k]) => !st.cp31Solved.has(k));
-    parts.push(questBox('CP31', 'CP-31 sheet', `
+    parts.push(questBox('cf', 'CP-31 sheet', `
       <div class="qline">${cur ? `Sheet ${cur.r}: <span class="mono">${cur.done}/${cur.n}</span>${next ? ` · next <a href="${keyUrl(next[0])}" target="_blank" rel="noopener">${esc(next[1])}</a>` : ''}` : 'All CP-31 sheets are done.'}</div>
       <div class="qline cap">${total}/${all} solved · ${sheets.filter((s) => s.done === s.n).length}/${sheets.length} sheets complete</div>`, false));
   }
@@ -729,6 +775,7 @@ function viewMember(team, id) {
   ${levelsCard(st)}
   ${st.m.plan.sheets ? sheetCard(st) : ''}
   ${questsCard(st)}
+  ${achievementsCard(st)}
   <section class="sec"><div class="sec-h"><h2>Daily goal, last 26 weeks</h2><span class="spacer"></span><span class="cap">${st.goal} counted problems a day</span></div><div class="panel">${heatmap(st)}</div></section>`;
 }
 

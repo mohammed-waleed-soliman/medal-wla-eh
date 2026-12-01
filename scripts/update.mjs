@@ -202,7 +202,7 @@ function parseAcTasks(html) {
   return [...html.matchAll(re)].map((m) => [m[1], unescape(m[2]), unescape(m[3])]);
 }
 
-async function atcoder({ user, skip = [] }, old = {}) {
+async function atcoder({ user, skip = [], since = null }, old = {}) {
   const history = (await (await get(`https://atcoder.jp/users/${user}/history/json`)).json()).map((h) => ({
     id: h.ContestScreenName.split('.')[0],
     name: h.ContestNameEn || h.ContestName,
@@ -241,7 +241,10 @@ async function atcoder({ user, skip = [] }, old = {}) {
 
   const acs = [...subs.values()];
   const now = Date.now() / 1000;
+  // Contests before `since` (config) are ignored for upsolving.
+  const sinceTs = since ? Date.parse(`${since}T00:00:00Z`) / 1000 : 0;
   const upsolves = history
+    .filter((h) => h.end >= sinceTs)
     .slice()
     .reverse()
     .map((h) => {

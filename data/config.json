@@ -32,7 +32,7 @@
       "quests": {
         "cp31": true,
         "leetcode": { "user": "Mohammed_Waleed_HY", "dp": true },
-        "atcoder": { "user": "Mohammed_Waleed" },
+        "atcoder": { "user": "Mohammed_Waleed", "since": "2026-12-01" },
         "cses": { "weeklyGoal": 1 },
         "cp4": { "user": "Mohammed_Waleed", "group": "icpc2027-mys" }
       }
