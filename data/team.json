@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796146850,
+ "updatedAt": 1796222030,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1374,7 +1374,12 @@
     [1796051611,1673,"B",1100,"A Perfectly Balanced String?"],
     [1796052484,1511,"C",1100,"Yet Another Card Deck"],
     [1796053686,1618,"C",1100,"Paint the Array"],
-    [1796117044,1553,"C",1200,"Penalty"]
+    [1796117044,1553,"C",1200,"Penalty"],
+    [1796158209,1610,"B",1100,"Kalindrome Array"],
+    [1796160609,1631,"B",1100,"Fun with Even Subarrays"],
+    [1796162307,1656,"B",1100,"Subtract Operation"],
+    [1796164700,651,"A",1100,"Joysticks"],
+    [1796165178,300,"A",1100,"Array"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2638,8 +2643,8 @@
     "user": "Mohammed_Waleed_HY",
     "stats": {
      "All": 363,
-     "Easy": 129,
-     "Medium": 189,
+     "Easy": 128,
+     "Medium": 190,
      "Hard": 45
     },
     "accepted": [
@@ -2695,7 +2700,8 @@
      "2026-11-27": ["maximum-number-of-items-from-sale-i","Maximum Number of Items From Sale I",1],
      "2026-11-28": ["maximum-number-of-items-from-sale-ii","Maximum Number of Items From Sale II",0],
      "2026-11-29": ["process-restricted-friend-requests","Process Restricted Friend Requests",0],
-     "2026-11-30": ["apply-discount-every-n-orders","Apply Discount Every n Orders",0]
+     "2026-11-30": ["apply-discount-every-n-orders","Apply Discount Every n Orders",0],
+     "2026-12-02": ["smallest-string-with-swaps","Smallest String With Swaps",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2738,7 +2744,8 @@
      "valid-parenthesis-string": 1,
      "sum-of-compatible-numbers-in-range-i": 1,
      "valid-parentheses": 0,
-     "maximum-subarray": 1
+     "maximum-subarray": 1,
+     "smallest-string-with-swaps": 0
     }
    },
    "atcoder": {
@@ -2773,10 +2780,22 @@
       "duration": 6000
      },
      {
+      "id": "abc490",
+      "name": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
+      "start": 1798286400,
+      "duration": 6000
+     },
+     {
       "id": "agc081",
       "name": "AtCoder Grand Contest 081",
       "start": 1798372800,
       "duration": 10800
+     },
+     {
+      "id": "abc491",
+      "name": "AtCoder Beginner Contest 491",
+      "start": 1798891200,
+      "duration": 6000
      },
      {
       "id": "agc082",
