@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796222030,
+ "updatedAt": 1796317105,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1379,7 +1379,14 @@
     [1796160609,1631,"B",1100,"Fun with Even Subarrays"],
     [1796162307,1656,"B",1100,"Subtract Operation"],
     [1796164700,651,"A",1100,"Joysticks"],
-    [1796165178,300,"A",1100,"Array"]
+    [1796165178,300,"A",1100,"Array"],
+    [1796247207,1676,"E",1100,"Eating Queries"],
+    [1796308444,2009,"C",1100,"The Legend of Freya the Frog"],
+    [1796308805,1999,"D",1100,"Slavic's Exam"],
+    [1796310391,1213,"B",1100,"Bad Prices"],
+    [1796312288,919,"B",1100,"Perfect Number"],
+    [1796314261,1409,"B",1100,"Minimum Product"],
+    [1796314617,1324,"B",1100,"Yet Another Palindrome Problem"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -1721,7 +1728,8 @@
     [1791546404,2269,"A",800,"SauSaGe Bank"],
     [1791746308,2274,"A",800,"The Projections of Paco"],
     [1792842125,2277,"A",null,"Subset Selecting"],
-    [1792843483,2277,"B",null,"Sequence Decreasing"]
+    [1792843483,2277,"B",null,"Sequence Decreasing"],
+    [1796251785,1875,"A",900,"Jellyfish and Undertale"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2493,7 +2501,10 @@
     [1795192443,236,"B",1300,"Easy Number Challenge"],
     [1795196702,1285,"C",1400,"Fadi and LCM"],
     [1795791408,2292,"A",null,"Picnic for Two"],
-    [1795791917,2292,"B",null,"Grapefruit Juice"]
+    [1795791917,2292,"B",null,"Grapefruit Juice"],
+    [1796239611,2043,"C",1600,"Sums on Segments"],
+    [1796242132,2203,"D",1700,"Divisibility Game"],
+    [1796250754,2209,"D",1800,"Ghostfires"]
    ]
   },
   "rating": {
@@ -2701,7 +2712,8 @@
      "2026-11-28": ["maximum-number-of-items-from-sale-ii","Maximum Number of Items From Sale II",0],
      "2026-11-29": ["process-restricted-friend-requests","Process Restricted Friend Requests",0],
      "2026-11-30": ["apply-discount-every-n-orders","Apply Discount Every n Orders",0],
-     "2026-12-02": ["smallest-string-with-swaps","Smallest String With Swaps",0]
+     "2026-12-02": ["smallest-string-with-swaps","Smallest String With Swaps",0],
+     "2026-12-03": ["sort-items-by-groups-respecting-dependencies","Sort Items by Groups Respecting Dependencies",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2745,7 +2757,8 @@
      "sum-of-compatible-numbers-in-range-i": 1,
      "valid-parentheses": 0,
      "maximum-subarray": 1,
-     "smallest-string-with-swaps": 0
+     "smallest-string-with-swaps": 0,
+     "sort-items-by-groups-respecting-dependencies": 0
     }
    },
    "atcoder": {
