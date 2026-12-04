@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796317105,
+ "updatedAt": 1796375264,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1386,7 +1386,16 @@
     [1796310391,1213,"B",1100,"Bad Prices"],
     [1796312288,919,"B",1100,"Perfect Number"],
     [1796314261,1409,"B",1100,"Minimum Product"],
-    [1796314617,1324,"B",1100,"Yet Another Palindrome Problem"]
+    [1796314617,1324,"B",1100,"Yet Another Palindrome Problem"],
+    [1796319651,1703,"D",1100,"Double Strings"],
+    [1796338565,2065,"C1",1100,"Skibidus and Fanum Tax (easy version)"],
+    [1796340109,2014,"C",1100,"Robin Hood in Town"],
+    [1796340826,1463,"A",1100,"Dungeon"],
+    [1796341160,630,"C",1100,"Lucky Numbers"],
+    [1796341713,2050,"B",1100,"Transfusion"],
+    [1796342401,1334,"B",1100,"Middle Class"],
+    [1796345480,2004,"C",1100,"Splitting Items"],
+    [1796346183,535,"B",1100,"Tavas and SaDDas"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -1729,7 +1738,8 @@
     [1791746308,2274,"A",800,"The Projections of Paco"],
     [1792842125,2277,"A",null,"Subset Selecting"],
     [1792843483,2277,"B",null,"Sequence Decreasing"],
-    [1796251785,1875,"A",900,"Jellyfish and Undertale"]
+    [1796251785,1875,"A",900,"Jellyfish and Undertale"],
+    [1796336684,1869,"A",900,"Make It Zero"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2653,8 +2663,8 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 363,
-     "Easy": 128,
+     "All": 364,
+     "Easy": 129,
      "Medium": 190,
      "Hard": 45
     },
@@ -2678,7 +2688,8 @@
      [1795519220,"maximum-subarray-with-equal-products","Maximum Subarray With Equal Products","2202541595"],
      [1796022872,"apply-discount-every-n-orders","Apply Discount Every n Orders","2206277489"],
      [1796073599,"longest-palindromic-substring","Longest Palindromic Substring","2206750807"],
-     [1796139613,"ugly-number-iii","Ugly Number III","2207286940"]
+     [1796139613,"ugly-number-iii","Ugly Number III","2207286940"],
+     [1796346390,"first-matching-character-from-both-ends","First Matching Character From Both Ends","2208970435"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2713,7 +2724,8 @@
      "2026-11-29": ["process-restricted-friend-requests","Process Restricted Friend Requests",0],
      "2026-11-30": ["apply-discount-every-n-orders","Apply Discount Every n Orders",0],
      "2026-12-02": ["smallest-string-with-swaps","Smallest String With Swaps",0],
-     "2026-12-03": ["sort-items-by-groups-respecting-dependencies","Sort Items by Groups Respecting Dependencies",0]
+     "2026-12-03": ["sort-items-by-groups-respecting-dependencies","Sort Items by Groups Respecting Dependencies",0],
+     "2026-12-04": ["first-matching-character-from-both-ends","First Matching Character From Both Ends",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2758,7 +2770,8 @@
      "valid-parentheses": 0,
      "maximum-subarray": 1,
      "smallest-string-with-swaps": 0,
-     "sort-items-by-groups-respecting-dependencies": 0
+     "sort-items-by-groups-respecting-dependencies": 0,
+     "first-matching-character-from-both-ends": 0
     }
    },
    "atcoder": {
