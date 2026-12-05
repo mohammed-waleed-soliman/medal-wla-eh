@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796432952,
+ "updatedAt": 1796462752,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1739,8 +1739,8 @@
     [1791156547,115,"A",900,"Party"],
     [1791546404,2269,"A",800,"SauSaGe Bank"],
     [1791746308,2274,"A",800,"The Projections of Paco"],
-    [1792842125,2277,"A",null,"Subset Selecting"],
-    [1792843483,2277,"B",null,"Sequence Decreasing"],
+    [1792842125,2277,"A",800,"Subset Selecting"],
+    [1792843483,2277,"B",900,"Sequence Decreasing"],
     [1796251785,1875,"A",900,"Jellyfish and Undertale"],
     [1796336684,1869,"A",900,"Make It Zero"],
     [1796427698,1855,"B",900,"Longest Divisors Interval"]
@@ -2472,9 +2472,9 @@
     [1791900383,550,"B",1400,"Preparing Olympiad"],
     [1791900811,1829,"D",1000,"Gold Rush"],
     [1791902001,476,"B",1300,"Dreamoon and WiFi"],
-    [1793026917,2272,"A",null,"Maximize One MEX"],
-    [1793030006,2272,"B",null,"Frogs Jump"],
-    [1793031635,2272,"C",null,"Yet Another Black Cell Problem"],
+    [1793026917,2272,"A",800,"Maximize One MEX"],
+    [1793030006,2272,"B",1000,"Frogs Jump"],
+    [1793031635,2272,"C",1300,"Yet Another Black Cell Problem"],
     [1793119278,581,"D",1700,"Three Logos"],
     [1793196687,1256,"A",1000,"Payment Without Change"],
     [1793200449,1040,"A",1000,"Palindrome Dance"],
