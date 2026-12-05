@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796407984,
+ "updatedAt": 1796432952,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1396,7 +1396,9 @@
     [1796342401,1334,"B",1100,"Middle Class"],
     [1796345480,2004,"C",1100,"Splitting Items"],
     [1796346183,535,"B",1100,"Tavas and SaDDas"],
-    [1796381138,2126,"C",1100,"I Will Definitely Make It"]
+    [1796381138,2126,"C",1100,"I Will Definitely Make It"],
+    [1796424074,1722,"D",1100,"Line"],
+    [1796426420,1872,"C",1100,"Non-coprime Split"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -1740,7 +1742,8 @@
     [1792842125,2277,"A",null,"Subset Selecting"],
     [1792843483,2277,"B",null,"Sequence Decreasing"],
     [1796251785,1875,"A",900,"Jellyfish and Undertale"],
-    [1796336684,1869,"A",900,"Make It Zero"]
+    [1796336684,1869,"A",900,"Make It Zero"],
+    [1796427698,1855,"B",900,"Longest Divisors Interval"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2726,7 +2729,8 @@
      "2026-11-30": ["apply-discount-every-n-orders","Apply Discount Every n Orders",0],
      "2026-12-02": ["smallest-string-with-swaps","Smallest String With Swaps",0],
      "2026-12-03": ["sort-items-by-groups-respecting-dependencies","Sort Items by Groups Respecting Dependencies",0],
-     "2026-12-04": ["first-matching-character-from-both-ends","First Matching Character From Both Ends",0]
+     "2026-12-04": ["first-matching-character-from-both-ends","First Matching Character From Both Ends",0],
+     "2026-12-05": ["resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2772,7 +2776,8 @@
      "maximum-subarray": 1,
      "smallest-string-with-swaps": 0,
      "sort-items-by-groups-respecting-dependencies": 0,
-     "first-matching-character-from-both-ends": 0
+     "first-matching-character-from-both-ends": 0,
+     "resulting-string-after-adjacent-removals": 0
     }
    },
    "atcoder": {
