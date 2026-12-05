@@ -1,11 +1,11 @@
 {
- "updatedAt": 1796462752,
+ "updatedAt": 1796494651,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
    "Mohammed_Waleed": {
-    "rating": 1302,
-    "maxRating": 1365,
+    "rating": 1396,
+    "maxRating": 1396,
     "rank": "pupil",
     "maxRank": "pupil",
     "avatar": "https://userpic.codeforces.org/3319946/title/a64a21008b77d7c6.jpg"
@@ -1398,7 +1398,12 @@
     [1796346183,535,"B",1100,"Tavas and SaDDas"],
     [1796381138,2126,"C",1100,"I Will Definitely Make It"],
     [1796424074,1722,"D",1100,"Line"],
-    [1796426420,1872,"C",1100,"Non-coprime Split"]
+    [1796426420,1872,"C",1100,"Non-coprime Split"],
+    [1796481196,1993,"B",1100,"Parity and Sum"],
+    [1796481464,2294,"A",null,"Domino String"],
+    [1796484434,2294,"C",null,"Double Split Experiment"],
+    [1796487232,2294,"D",null,"Drama"],
+    [1796487700,2294,"B",null,"Koshary II"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2569,7 +2574,8 @@
     [1776789300,2225,"Educational Codeforces Round 189 (Rated for Div. 2)",4983,1220,1233],
     [1779557700,2229,"Spectral::Cup 2026 Round 2 (Codeforces Round 1100, Div. 1 + Div. 2)",3043,1233,1304],
     [1794502200,2290,"Codeforces Round 1134 (Div. 4)",1333,1304,1365],
-    [1795798200,2292,"Codeforces Round 1138 (Div. 3)",4776,1365,1302]
+    [1795798200,2292,"Codeforces Round 1138 (Div. 3)",4776,1365,1302],
+    [1796488500,2294,"Codeforces Round 1139 (Div. 2)",1118,1302,1396]
    ],
    "Omar_Abo_Elward": [
     [1703783100,1915,"Codeforces Round 918 (Div. 4)",20129,0,375],
@@ -2637,12 +2643,6 @@
   },
   "upcoming": [
    {
-    "id": 2294,
-    "name": "Codeforces Round 1139 (Div. 2)",
-    "start": 1796481300,
-    "duration": 7200
-   },
-   {
     "id": 2291,
     "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
     "start": 1796727600,
@@ -2653,6 +2653,12 @@
     "name": "Kotlin Heroes: Episode 15",
     "start": 1796740500,
     "duration": 9000
+   },
+   {
+    "id": 2295,
+    "name": "Codeforces Round (Div. 3)",
+    "start": 1796999700,
+    "duration": 8100
    },
    {
     "id": 2293,
@@ -2667,9 +2673,9 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 364,
-     "Easy": 129,
-     "Medium": 190,
+     "All": 366,
+     "Easy": 130,
+     "Medium": 191,
      "Hard": 45
     },
     "accepted": [
@@ -2693,7 +2699,9 @@
      [1796022872,"apply-discount-every-n-orders","Apply Discount Every n Orders","2206277489"],
      [1796073599,"longest-palindromic-substring","Longest Palindromic Substring","2206750807"],
      [1796139613,"ugly-number-iii","Ugly Number III","2207286940"],
-     [1796346390,"first-matching-character-from-both-ends","First Matching Character From Both Ends","2208970435"]
+     [1796346390,"first-matching-character-from-both-ends","First Matching Character From Both Ends","2208970435"],
+     [1796465481,"resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals","2209904464"],
+     [1796469503,"maximum-repeating-substring","Maximum Repeating Substring","2209937535"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2777,22 +2785,32 @@
      "smallest-string-with-swaps": 0,
      "sort-items-by-groups-respecting-dependencies": 0,
      "first-matching-character-from-both-ends": 0,
-     "resulting-string-after-adjacent-removals": 0
+     "resulting-string-after-adjacent-removals": 0,
+     "maximum-repeating-substring": 1
     }
    },
    "atcoder": {
     "user": "Mohammed_Waleed",
-    "rating": 794,
+    "rating": 786,
     "maxRating": 794,
-    "contests": 13,
-    "upsolves": [],
-    "upcoming": [
+    "contests": 14,
+    "upsolves": [
      {
       "id": "abc487",
       "name": "AtCoder Beginner Contest 487",
-      "start": 1796472000,
-      "duration": 6000
-     },
+      "end": 1796478000,
+      "total": 7,
+      "state": "pending",
+      "solvedInContest": 3,
+      "target": {
+       "id": "abc487_d",
+       "index": "D",
+       "name": "Two stamps"
+      },
+      "upsolvedAt": null
+     }
+    ],
+    "upcoming": [
      {
       "id": "abc488",
       "name": "AtCoder Beginner Contest 488",
@@ -2919,9 +2937,12 @@
      [1791031582,"abc478_d","abc478",79727857],
      [1791033154,"abc478_e","abc478",79737835],
      [1793349219,"abc273_a","abc273",80475754],
-     [1793707508,"abc367_c","abc367",80579504]
+     [1793707508,"abc367_c","abc367",80579504],
+     [1796472131,"abc487_a","abc487",81271169],
+     [1796473106,"abc487_b","abc487",81288830],
+     [1796474914,"abc487_c","abc487",81304246]
     ],
-    "subsFrom": 1793707509,
+    "subsFrom": 1796474915,
     "tasks": {
      "abc368": [
       ["abc368_a","A","Cut"],
@@ -3038,6 +3059,15 @@
       ["abc483_e","E","Typo Pairs"],
       ["abc483_f","F","Sum of Mod of Linear"],
       ["abc483_g","G","Qualification"]
+     ],
+     "abc487": [
+      ["abc487_a","A","Inch"],
+      ["abc487_b","B","D/vided by 2"],
+      ["abc487_c","C","Melonpan"],
+      ["abc487_d","D","Two stamps"],
+      ["abc487_e","E","D//v//sible"],
+      ["abc487_f","F","Uninchet"],
+      ["abc487_g","G","D///v///s///ble"]
      ]
     }
    },
@@ -3607,6 +3637,7 @@
      "1070": 1725915665,
      "1071": 1727220729,
      "1072": 1793007442,
+     "1074": 1796471673,
      "1079": 1779667341,
      "1083": 1725756701,
      "1090": 1779748360,
