@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796575602,
+ "updatedAt": 1796598092,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1752,7 +1752,8 @@
     [1796251785,1875,"A",900,"Jellyfish and Undertale"],
     [1796336684,1869,"A",900,"Make It Zero"],
     [1796427698,1855,"B",900,"Longest Divisors Interval"],
-    [1796499016,1850,"D",900,"Balanced Round"]
+    [1796499016,1850,"D",900,"Balanced Round"],
+    [1796591191,1837,"B",900,"Comparison String"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
