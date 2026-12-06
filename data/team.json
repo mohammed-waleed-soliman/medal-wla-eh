@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796516565,
+ "updatedAt": 1796543781,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1405,7 +1405,8 @@
     [1796487232,2294,"D",null,"Drama"],
     [1796487700,2294,"B",null,"Koshary II"],
     [1796513709,2060,"D",1100,"Subtract Min Sort"],
-    [1796516151,1948,"B",1100,"Array Fix"]
+    [1796516151,1948,"B",1100,"Array Fix"],
+    [1796516881,1382,"B",1100,"Sequential Nim"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
