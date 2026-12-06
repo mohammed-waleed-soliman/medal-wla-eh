@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796543781,
+ "updatedAt": 1796575602,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2663,6 +2663,12 @@
     "name": "Codeforces Round (Div. 3)",
     "start": 1796999700,
     "duration": 8100
+   },
+   {
+    "id": 2296,
+    "name": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+    "start": 1797149100,
+    "duration": 18000
    },
    {
     "id": 2293,
