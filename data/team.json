@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796494651,
+ "updatedAt": 1796516565,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1403,7 +1403,9 @@
     [1796481464,2294,"A",null,"Domino String"],
     [1796484434,2294,"C",null,"Double Split Experiment"],
     [1796487232,2294,"D",null,"Drama"],
-    [1796487700,2294,"B",null,"Koshary II"]
+    [1796487700,2294,"B",null,"Koshary II"],
+    [1796513709,2060,"D",1100,"Subtract Min Sort"],
+    [1796516151,1948,"B",1100,"Array Fix"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -1748,7 +1750,8 @@
     [1792843483,2277,"B",900,"Sequence Decreasing"],
     [1796251785,1875,"A",900,"Jellyfish and Undertale"],
     [1796336684,1869,"A",900,"Make It Zero"],
-    [1796427698,1855,"B",900,"Longest Divisors Interval"]
+    [1796427698,1855,"B",900,"Longest Divisors Interval"],
+    [1796499016,1850,"D",900,"Balanced Round"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2738,7 +2741,8 @@
      "2026-12-02": ["smallest-string-with-swaps","Smallest String With Swaps",0],
      "2026-12-03": ["sort-items-by-groups-respecting-dependencies","Sort Items by Groups Respecting Dependencies",0],
      "2026-12-04": ["first-matching-character-from-both-ends","First Matching Character From Both Ends",0],
-     "2026-12-05": ["resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals",0]
+     "2026-12-05": ["resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals",0],
+     "2026-12-06": ["valid-arrangement-of-pairs","Valid Arrangement of Pairs",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2786,7 +2790,8 @@
      "sort-items-by-groups-respecting-dependencies": 0,
      "first-matching-character-from-both-ends": 0,
      "resulting-string-after-adjacent-removals": 0,
-     "maximum-repeating-substring": 1
+     "maximum-repeating-substring": 1,
+     "valid-arrangement-of-pairs": 0
     }
    },
    "atcoder": {
