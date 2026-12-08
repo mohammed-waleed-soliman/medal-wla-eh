@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796658896,
+ "updatedAt": 1796705105,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1407,7 +1407,11 @@
     [1796513709,2060,"D",1100,"Subtract Min Sort"],
     [1796516151,1948,"B",1100,"Array Fix"],
     [1796516881,1382,"B",1100,"Sequential Nim"],
-    [1796643352,1702,"C",1100,"Train and Queries"]
+    [1796643352,1702,"C",1100,"Train and Queries"],
+    [1796672166,2184,"B",1100,"Hourglass"],
+    [1796674233,1933,"C",1100,"Turtle Fingers: Count the Values of k"],
+    [1796685841,1108,"B",1100,"Divisors of Two Integers"],
+    [1796686439,1976,"B",1100,"Increase/Decrease/Copy"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -1754,7 +1758,8 @@
     [1796336684,1869,"A",900,"Make It Zero"],
     [1796427698,1855,"B",900,"Longest Divisors Interval"],
     [1796499016,1850,"D",900,"Balanced Round"],
-    [1796591191,1837,"B",900,"Comparison String"]
+    [1796591191,1837,"B",900,"Comparison String"],
+    [1796679172,1807,"D",900,"Odd Queries"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2677,6 +2682,12 @@
     "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
     "start": 1797258900,
     "duration": 7200
+   },
+   {
+    "id": 2297,
+    "name": "Codeforces Round (Div. 2)",
+    "start": 1797345300,
+    "duration": 7200
    }
   ]
  },
@@ -2752,7 +2763,8 @@
      "2026-12-04": ["first-matching-character-from-both-ends","First Matching Character From Both Ends",0],
      "2026-12-05": ["resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals",0],
      "2026-12-06": ["valid-arrangement-of-pairs","Valid Arrangement of Pairs",0],
-     "2026-12-07": ["minimum-number-of-food-buckets-to-feed-the-hamsters","Minimum Number of Food Buckets to Feed the Hamsters",1]
+     "2026-12-07": ["minimum-number-of-food-buckets-to-feed-the-hamsters","Minimum Number of Food Buckets to Feed the Hamsters",1],
+     "2026-12-08": ["minimum-average-difference","Minimum Average Difference",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2802,7 +2814,8 @@
      "resulting-string-after-adjacent-removals": 0,
      "maximum-repeating-substring": 1,
      "valid-arrangement-of-pairs": 0,
-     "minimum-number-of-food-buckets-to-feed-the-hamsters": 1
+     "minimum-number-of-food-buckets-to-feed-the-hamsters": 1,
+     "minimum-average-difference": 0
     }
    },
    "atcoder": {
