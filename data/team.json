@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796705105,
+ "updatedAt": 1796746055,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2653,18 +2653,6 @@
    ]
   },
   "upcoming": [
-   {
-    "id": 2291,
-    "name": "ICPC 2026 Online Challenge 2 powered by Huawei",
-    "start": 1796727600,
-    "duration": 1209600
-   },
-   {
-    "id": 2282,
-    "name": "Kotlin Heroes: Episode 15",
-    "start": 1796740500,
-    "duration": 9000
-   },
    {
     "id": 2295,
     "name": "Codeforces Round 1140 (Div. 3)",
