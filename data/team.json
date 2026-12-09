@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796781532,
+ "updatedAt": 1796826406,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1422,7 +1422,8 @@
     [1796778375,1547,"C",1100,"Pair Programming"],
     [1796780186,1342,"B",1100,"Binary Period"],
     [1796780725,1739,"B",1100,"Array Recovery"],
-    [1796781197,1932,"B",1100,"Chaya Calendar"]
+    [1796781197,1932,"B",1100,"Chaya Calendar"],
+    [1796781997,1626,"B",1100,"Minor Reduction"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2695,10 +2696,10 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 366,
+     "All": 368,
      "Easy": 130,
-     "Medium": 191,
-     "Hard": 45
+     "Medium": 192,
+     "Hard": 46
     },
     "accepted": [
      [1788738895,"maximum-subarray","Maximum Subarray","2133344818"],
@@ -2723,7 +2724,9 @@
      [1796139613,"ugly-number-iii","Ugly Number III","2207286940"],
      [1796346390,"first-matching-character-from-both-ends","First Matching Character From Both Ends","2208970435"],
      [1796465481,"resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals","2209904464"],
-     [1796469503,"maximum-repeating-substring","Maximum Repeating Substring","2209937535"]
+     [1796469503,"maximum-repeating-substring","Maximum Repeating Substring","2209937535"],
+     [1796818556,"match-substring-after-replacement","Match Substring After Replacement","2213145658"],
+     [1796825699,"partition-equal-subset-sum","Partition Equal Subset Sum","2213222993"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2816,7 +2819,8 @@
      "valid-arrangement-of-pairs": 0,
      "minimum-number-of-food-buckets-to-feed-the-hamsters": 1,
      "minimum-average-difference": 0,
-     "match-substring-after-replacement": 0
+     "match-substring-after-replacement": 0,
+     "partition-equal-subset-sum": 1
     }
    },
    "atcoder": {
@@ -2858,6 +2862,12 @@
       "name": "UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
       "start": 1797768000,
       "duration": 6000
+     },
+     {
+      "id": "ahc076",
+      "name": "AtCoder Heuristic Contest 076",
+      "start": 1798264800,
+      "duration": 14400
      },
      {
       "id": "abc490",
