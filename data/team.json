@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796826406,
+ "updatedAt": 1796879413,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2767,7 +2767,8 @@
      "2026-12-06": ["valid-arrangement-of-pairs","Valid Arrangement of Pairs",0],
      "2026-12-07": ["minimum-number-of-food-buckets-to-feed-the-hamsters","Minimum Number of Food Buckets to Feed the Hamsters",1],
      "2026-12-08": ["minimum-average-difference","Minimum Average Difference",0],
-     "2026-12-09": ["match-substring-after-replacement","Match Substring After Replacement",0]
+     "2026-12-09": ["match-substring-after-replacement","Match Substring After Replacement",0],
+     "2026-12-10": ["replace-elements-in-an-array","Replace Elements in an Array",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2820,7 +2821,8 @@
      "minimum-number-of-food-buckets-to-feed-the-hamsters": 1,
      "minimum-average-difference": 0,
      "match-substring-after-replacement": 0,
-     "partition-equal-subset-sum": 1
+     "partition-equal-subset-sum": 1,
+     "replace-elements-in-an-array": 0
     }
    },
    "atcoder": {
