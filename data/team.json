@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796879413,
+ "updatedAt": 1796936939,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1423,7 +1423,10 @@
     [1796780186,1342,"B",1100,"Binary Period"],
     [1796780725,1739,"B",1100,"Array Recovery"],
     [1796781197,1932,"B",1100,"Chaya Calendar"],
-    [1796781997,1626,"B",1100,"Minor Reduction"]
+    [1796781997,1626,"B",1100,"Minor Reduction"],
+    [1796928870,489,"B",1200,"BerSU Ball"],
+    [1796933392,327,"A",1200,"Flipping Game"],
+    [1796935550,1857,"C",1200,"Assembly via Minimums"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2546,7 +2549,13 @@
     [1795791917,2292,"B",null,"Grapefruit Juice"],
     [1796239611,2043,"C",1600,"Sums on Segments"],
     [1796242132,2203,"D",1700,"Divisibility Game"],
-    [1796250754,2209,"D",1800,"Ghostfires"]
+    [1796250754,2209,"D",1800,"Ghostfires"],
+    [1796914391,100135,"A",null,"A"],
+    [1796915060,100135,"B",null,"B"],
+    [1796916626,100135,"C",null,"C"],
+    [1796918241,100135,"D",null,"D"],
+    [1796918896,100135,"E",null,"E"],
+    [1796921067,100135,"F",null,"F"]
    ]
   },
   "rating": {
@@ -2696,9 +2705,9 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 368,
+     "All": 369,
      "Easy": 130,
-     "Medium": 192,
+     "Medium": 193,
      "Hard": 46
     },
     "accepted": [
@@ -2726,7 +2735,8 @@
      [1796465481,"resulting-string-after-adjacent-removals","Resulting String After Adjacent Removals","2209904464"],
      [1796469503,"maximum-repeating-substring","Maximum Repeating Substring","2209937535"],
      [1796818556,"match-substring-after-replacement","Match Substring After Replacement","2213145658"],
-     [1796825699,"partition-equal-subset-sum","Partition Equal Subset Sum","2213222993"]
+     [1796825699,"partition-equal-subset-sum","Partition Equal Subset Sum","2213222993"],
+     [1796883029,"replace-elements-in-an-array","Replace Elements in an Array","2213691926"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
