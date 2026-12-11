@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796936939,
+ "updatedAt": 1796986758,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2778,7 +2778,8 @@
      "2026-12-07": ["minimum-number-of-food-buckets-to-feed-the-hamsters","Minimum Number of Food Buckets to Feed the Hamsters",1],
      "2026-12-08": ["minimum-average-difference","Minimum Average Difference",0],
      "2026-12-09": ["match-substring-after-replacement","Match Substring After Replacement",0],
-     "2026-12-10": ["replace-elements-in-an-array","Replace Elements in an Array",0]
+     "2026-12-10": ["replace-elements-in-an-array","Replace Elements in an Array",0],
+     "2026-12-11": ["subsequence-after-one-replacement","Subsequence After One Replacement",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2832,7 +2833,8 @@
      "minimum-average-difference": 0,
      "match-substring-after-replacement": 0,
      "partition-equal-subset-sum": 1,
-     "replace-elements-in-an-array": 0
+     "replace-elements-in-an-array": 0,
+     "subsequence-after-one-replacement": 0
     }
    },
    "atcoder": {
@@ -2857,6 +2859,12 @@
      }
     ],
     "upcoming": [
+     {
+      "id": "future-contest-2027-final-open",
+      "name": "HACK TO THE FUTURE 2027 10回目記念特別本選 オープンコンテスト",
+      "start": 1797039000,
+      "duration": 21600
+     },
      {
       "id": "abc488",
       "name": "AtCoder Beginner Contest 488",
@@ -2898,6 +2906,12 @@
       "name": "AtCoder Beginner Contest 491",
       "start": 1798891200,
       "duration": 6000
+     },
+     {
+      "id": "arc235",
+      "name": "ALGO ARTIS Programming Contest 2027 January（AtCoder Regular Contest-- 235）",
+      "start": 1799582400,
+      "duration": 7200
      },
      {
       "id": "agc082",
