@@ -1,5 +1,5 @@
 {
- "updatedAt": 1796986758,
+ "updatedAt": 1797047971,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1426,7 +1426,17 @@
     [1796781997,1626,"B",1100,"Minor Reduction"],
     [1796928870,489,"B",1200,"BerSU Ball"],
     [1796933392,327,"A",1200,"Flipping Game"],
-    [1796935550,1857,"C",1200,"Assembly via Minimums"]
+    [1796935550,1857,"C",1200,"Assembly via Minimums"],
+    [1797000475,2295,"A",null,"Keys and Lockers"],
+    [1797000817,2295,"B",null,"Banana Boxes"],
+    [1797002172,2295,"C",null,"Tedious Problem"],
+    [1797002963,2295,"D",null,"Big Jumps"],
+    [1797004943,2295,"E",null,"Division Path"],
+    [1797008387,2295,"F",null,"Monkey Jumps"],
+    [1797018619,2035,"A",800,"Sliding"],
+    [1797022296,1167,"B",1400,"Lost Numbers"],
+    [1797023224,1343,"C",1200,"Alternating Subsequence"],
+    [1797023288,1872,"D",1200,"Plus Minus Permutation"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2555,7 +2565,14 @@
     [1796916626,100135,"C",null,"C"],
     [1796918241,100135,"D",null,"D"],
     [1796918896,100135,"E",null,"E"],
-    [1796921067,100135,"F",null,"F"]
+    [1796921067,100135,"F",null,"F"],
+    [1797000645,2295,"A",null,"Keys and Lockers"],
+    [1797001177,2295,"B",null,"Banana Boxes"],
+    [1797002837,2295,"C",null,"Tedious Problem"],
+    [1797004260,2295,"D",null,"Big Jumps"],
+    [1797015822,1682,"A",800,"Palindromic Indices"],
+    [1797016354,38,"A",800,"Army"],
+    [1797017847,401,"A",800,"Vanya and Cards"]
    ]
   },
   "rating": {
@@ -2675,12 +2692,6 @@
   },
   "upcoming": [
    {
-    "id": 2295,
-    "name": "Codeforces Round 1140 (Div. 3)",
-    "start": 1796999700,
-    "duration": 8100
-   },
-   {
     "id": 2296,
     "name": "2026-2027 ICPC, NERC, Northern Eurasia Finals (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
     "start": 1797149100,
@@ -2779,7 +2790,8 @@
      "2026-12-08": ["minimum-average-difference","Minimum Average Difference",0],
      "2026-12-09": ["match-substring-after-replacement","Match Substring After Replacement",0],
      "2026-12-10": ["replace-elements-in-an-array","Replace Elements in an Array",0],
-     "2026-12-11": ["subsequence-after-one-replacement","Subsequence After One Replacement",0]
+     "2026-12-11": ["subsequence-after-one-replacement","Subsequence After One Replacement",0],
+     "2026-12-12": ["maximum-product-of-three-elements-after-one-replacement","Maximum Product of Three Elements After One Replacement",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2834,7 +2846,8 @@
      "match-substring-after-replacement": 0,
      "partition-equal-subset-sum": 1,
      "replace-elements-in-an-array": 0,
-     "subsequence-after-one-replacement": 0
+     "subsequence-after-one-replacement": 0,
+     "maximum-product-of-three-elements-after-one-replacement": 0
     }
    },
    "atcoder": {
@@ -2859,12 +2872,6 @@
      }
     ],
     "upcoming": [
-     {
-      "id": "future-contest-2027-final-open",
-      "name": "HACK TO THE FUTURE 2027 10回目記念特別本選 オープンコンテスト",
-      "start": 1797039000,
-      "duration": 21600
-     },
      {
       "id": "abc488",
       "name": "AtCoder Beginner Contest 488",
