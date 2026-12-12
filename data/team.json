@@ -1,13 +1,13 @@
 {
- "updatedAt": 1797047971,
+ "updatedAt": 1797103460,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
    "Mohammed_Waleed": {
-    "rating": 1396,
-    "maxRating": 1396,
-    "rank": "pupil",
-    "maxRank": "pupil",
+    "rating": 1496,
+    "maxRating": 1496,
+    "rank": "specialist",
+    "maxRank": "specialist",
     "avatar": "https://userpic.codeforces.org/3319946/title/a64a21008b77d7c6.jpg"
    },
    "Omar_Abo_Elward": {
@@ -1436,7 +1436,10 @@
     [1797018619,2035,"A",800,"Sliding"],
     [1797022296,1167,"B",1400,"Lost Numbers"],
     [1797023224,1343,"C",1200,"Alternating Subsequence"],
-    [1797023288,1872,"D",1200,"Plus Minus Permutation"]
+    [1797023288,1872,"D",1200,"Plus Minus Permutation"],
+    [1797084772,1914,"D",1200,"Three Activities"],
+    [1797089062,1541,"B",1200,"Pleasant Pairs"],
+    [1797089873,1363,"A",1200,"Odd Selection"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2624,7 +2627,8 @@
     [1779557700,2229,"Spectral::Cup 2026 Round 2 (Codeforces Round 1100, Div. 1 + Div. 2)",3043,1233,1304],
     [1794502200,2290,"Codeforces Round 1134 (Div. 4)",1333,1304,1365],
     [1795798200,2292,"Codeforces Round 1138 (Div. 3)",4776,1365,1302],
-    [1796488500,2294,"Codeforces Round 1139 (Div. 2)",1118,1302,1396]
+    [1796488500,2294,"Codeforces Round 1139 (Div. 2)",1118,1302,1396],
+    [1797008400,2295,"Codeforces Round 1140 (Div. 3)",407,1396,1496]
    ],
    "Omar_Abo_Elward": [
     [1703783100,1915,"Codeforces Round 918 (Div. 4)",20129,0,375],
@@ -2872,12 +2876,6 @@
      }
     ],
     "upcoming": [
-     {
-      "id": "abc488",
-      "name": "AtCoder Beginner Contest 488",
-      "start": 1797076800,
-      "duration": 6000
-     },
      {
       "id": "agc080",
       "name": "AtCoder Grand Contest 080",
