@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797103460,
+ "updatedAt": 1797148956,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1439,7 +1439,9 @@
     [1797023288,1872,"D",1200,"Plus Minus Permutation"],
     [1797084772,1914,"D",1200,"Three Activities"],
     [1797089062,1541,"B",1200,"Pleasant Pairs"],
-    [1797089873,1363,"A",1200,"Odd Selection"]
+    [1797089873,1363,"A",1200,"Odd Selection"],
+    [1797114367,1420,"B",1200,"Rock and Lever"],
+    [1797115214,1832,"C",1200,"Contrast Value"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2720,8 +2722,8 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 369,
-     "Easy": 130,
+     "All": 370,
+     "Easy": 131,
      "Medium": 193,
      "Hard": 46
     },
@@ -2751,7 +2753,8 @@
      [1796469503,"maximum-repeating-substring","Maximum Repeating Substring","2209937535"],
      [1796818556,"match-substring-after-replacement","Match Substring After Replacement","2213145658"],
      [1796825699,"partition-equal-subset-sum","Partition Equal Subset Sum","2213222993"],
-     [1796883029,"replace-elements-in-an-array","Replace Elements in an Array","2213691926"]
+     [1796883029,"replace-elements-in-an-array","Replace Elements in an Array","2213691926"],
+     [1797147472,"replace-all-digits-with-characters","Replace All Digits with Characters","2215991134"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2795,7 +2798,8 @@
      "2026-12-09": ["match-substring-after-replacement","Match Substring After Replacement",0],
      "2026-12-10": ["replace-elements-in-an-array","Replace Elements in an Array",0],
      "2026-12-11": ["subsequence-after-one-replacement","Subsequence After One Replacement",0],
-     "2026-12-12": ["maximum-product-of-three-elements-after-one-replacement","Maximum Product of Three Elements After One Replacement",0]
+     "2026-12-12": ["maximum-product-of-three-elements-after-one-replacement","Maximum Product of Three Elements After One Replacement",0],
+     "2026-12-13": ["replace-all-digits-with-characters","Replace All Digits with Characters",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2851,7 +2855,8 @@
      "partition-equal-subset-sum": 1,
      "replace-elements-in-an-array": 0,
      "subsequence-after-one-replacement": 0,
-     "maximum-product-of-three-elements-after-one-replacement": 0
+     "maximum-product-of-three-elements-after-one-replacement": 0,
+     "replace-all-digits-with-characters": 0
     }
    },
    "atcoder": {
