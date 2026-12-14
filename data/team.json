@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797206264,
+ "updatedAt": 1797251858,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2802,7 +2802,8 @@
      "2026-12-10": ["replace-elements-in-an-array","Replace Elements in an Array",0],
      "2026-12-11": ["subsequence-after-one-replacement","Subsequence After One Replacement",0],
      "2026-12-12": ["maximum-product-of-three-elements-after-one-replacement","Maximum Product of Three Elements After One Replacement",0],
-     "2026-12-13": ["replace-all-digits-with-characters","Replace All Digits with Characters",0]
+     "2026-12-13": ["replace-all-digits-with-characters","Replace All Digits with Characters",0],
+     "2026-12-14": ["count-fertile-pyramids-in-a-land","Count Fertile Pyramids in a Land",1]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2859,13 +2860,14 @@
      "replace-elements-in-an-array": 0,
      "subsequence-after-one-replacement": 0,
      "maximum-product-of-three-elements-after-one-replacement": 0,
-     "replace-all-digits-with-characters": 0
+     "replace-all-digits-with-characters": 0,
+     "count-fertile-pyramids-in-a-land": 1
     }
    },
    "atcoder": {
     "user": "Mohammed_Waleed",
-    "rating": 786,
-    "maxRating": 794,
+    "rating": 797,
+    "maxRating": 807,
     "contests": 14,
     "upsolves": [
      {
@@ -2931,6 +2933,12 @@
       "name": "AtCoder Grand Contest 083",
       "start": 1800792000,
       "duration": 10800
+     },
+     {
+      "id": "masters2027-qual",
+      "name": "The 4th Masters Championship-qual-",
+      "start": 1803787200,
+      "duration": 21600
      }
     ],
     "subs": [
