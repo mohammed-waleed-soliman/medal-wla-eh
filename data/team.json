@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797251858,
+ "updatedAt": 1797330451,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1442,7 +1442,10 @@
     [1797089873,1363,"A",1200,"Odd Selection"],
     [1797114367,1420,"B",1200,"Rock and Lever"],
     [1797115214,1832,"C",1200,"Contrast Value"],
-    [1797197375,1793,"C",1200,"Dora and Search"]
+    [1797197375,1793,"C",1200,"Dora and Search"],
+    [1797270809,1527,"B1",1200,"Palindrome Game (easy version)"],
+    [1797271113,1354,"B",1200,"Ternary String"],
+    [1797271193,1909,"B",1200,"Make Almost Equal With Mod"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2701,16 +2704,16 @@
   },
   "upcoming": [
    {
-    "id": 2293,
-    "name": "Educational Codeforces Round 197 (Rated for Div. 2)",
-    "start": 1797258900,
-    "duration": 7200
-   },
-   {
     "id": 2297,
     "name": "Codeforces Round 1141 (Div. 2)",
     "start": 1797345300,
     "duration": 7200
+   },
+   {
+    "id": 2299,
+    "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
+    "start": 1797757500,
+    "duration": 18000
    },
    {
     "id": 2298,
@@ -2803,7 +2806,8 @@
      "2026-12-11": ["subsequence-after-one-replacement","Subsequence After One Replacement",0],
      "2026-12-12": ["maximum-product-of-three-elements-after-one-replacement","Maximum Product of Three Elements After One Replacement",0],
      "2026-12-13": ["replace-all-digits-with-characters","Replace All Digits with Characters",0],
-     "2026-12-14": ["count-fertile-pyramids-in-a-land","Count Fertile Pyramids in a Land",1]
+     "2026-12-14": ["count-fertile-pyramids-in-a-land","Count Fertile Pyramids in a Land",1],
+     "2026-12-15": ["find-all-groups-of-farmland","Find All Groups of Farmland",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2861,7 +2865,8 @@
      "subsequence-after-one-replacement": 0,
      "maximum-product-of-three-elements-after-one-replacement": 0,
      "replace-all-digits-with-characters": 0,
-     "count-fertile-pyramids-in-a-land": 1
+     "count-fertile-pyramids-in-a-land": 1,
+     "find-all-groups-of-farmland": 0
     }
    },
    "atcoder": {
@@ -2912,8 +2917,14 @@
      },
      {
       "id": "abc491",
-      "name": "AtCoder Beginner Contest 491",
+      "name": "AtCoder Beginner Contest 491 (Promotion of Engineer Guild Fes)",
       "start": 1798891200,
+      "duration": 6000
+     },
+     {
+      "id": "abc492",
+      "name": "AtCoder Beginner Contest 492 (Promotion of Engineer Guild Fes)",
+      "start": 1799496000,
       "duration": 6000
      },
      {
