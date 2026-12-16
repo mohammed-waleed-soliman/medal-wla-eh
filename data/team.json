@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797330451,
+ "updatedAt": 1797396556,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -15,7 +15,7 @@
     "maxRating": 1108,
     "rank": "newbie",
     "maxRank": "newbie",
-    "avatar": "https://userpic.codeforces.org/2845876/title/8d36a1c2f17a1141.jpg"
+    "avatar": "https://userpic.codeforces.org/2845876/title/de595b2d86c83e65.jpg"
    },
    "youssef_hany": {
     "rating": 1270,
@@ -1445,7 +1445,9 @@
     [1797197375,1793,"C",1200,"Dora and Search"],
     [1797270809,1527,"B1",1200,"Palindrome Game (easy version)"],
     [1797271113,1354,"B",1200,"Ternary String"],
-    [1797271193,1909,"B",1200,"Make Almost Equal With Mod"]
+    [1797271193,1909,"B",1200,"Make Almost Equal With Mod"],
+    [1797358171,1790,"D",1200,"Matryoshkas"],
+    [1797383467,445,"A",1200,"DZY Loves Chessboard"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -1795,7 +1797,8 @@
     [1796591191,1837,"B",900,"Comparison String"],
     [1796679172,1807,"D",900,"Odd Queries"],
     [1797201014,1828,"B",900,"Permutation Swap"],
-    [1797201512,1794,"B",900,"Not Dividing"]
+    [1797201512,1794,"B",900,"Not Dividing"],
+    [1797354512,1609,"A",900,"Divide and Multiply"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2704,22 +2707,46 @@
   },
   "upcoming": [
    {
-    "id": 2297,
-    "name": "Codeforces Round 1141 (Div. 2)",
-    "start": 1797345300,
-    "duration": 7200
-   },
-   {
     "id": 2299,
     "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
     "start": 1797757500,
     "duration": 18000
    },
    {
-    "id": 2298,
-    "name": "Codeforces Round 1142 (Div. 3)",
+    "id": 2302,
+    "name": "Codeforces Round (Div. 1)",
     "start": 1797950100,
-    "duration": 8100
+    "duration": 10800
+   },
+   {
+    "id": 2303,
+    "name": "Codeforces Round (Div. 2)",
+    "start": 1797950100,
+    "duration": 10800
+   },
+   {
+    "id": 2304,
+    "name": "Codeforces Round (Div. 3)",
+    "start": 1797950100,
+    "duration": 10800
+   },
+   {
+    "id": 2305,
+    "name": "Codeforces Round (Div. 3)",
+    "start": 1798122900,
+    "duration": 9000
+   },
+   {
+    "id": 2300,
+    "name": "Codeforces Round (Div. 2)",
+    "start": 1798295700,
+    "duration": 7200
+   },
+   {
+    "id": 2301,
+    "name": "Good Bye 2026",
+    "start": 1798554900,
+    "duration": 10800
    }
   ]
  },
@@ -2807,7 +2834,8 @@
      "2026-12-12": ["maximum-product-of-three-elements-after-one-replacement","Maximum Product of Three Elements After One Replacement",0],
      "2026-12-13": ["replace-all-digits-with-characters","Replace All Digits with Characters",0],
      "2026-12-14": ["count-fertile-pyramids-in-a-land","Count Fertile Pyramids in a Land",1],
-     "2026-12-15": ["find-all-groups-of-farmland","Find All Groups of Farmland",0]
+     "2026-12-15": ["find-all-groups-of-farmland","Find All Groups of Farmland",0],
+     "2026-12-16": ["longest-non-decreasing-subarray-after-replacing-at-most-one-element","Longest Non-Decreasing Subarray After Replacing at Most One Element",1]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2866,7 +2894,8 @@
      "maximum-product-of-three-elements-after-one-replacement": 0,
      "replace-all-digits-with-characters": 0,
      "count-fertile-pyramids-in-a-land": 1,
-     "find-all-groups-of-farmland": 0
+     "find-all-groups-of-farmland": 0,
+     "longest-non-decreasing-subarray-after-replacing-at-most-one-element": 1
     }
    },
    "atcoder": {
