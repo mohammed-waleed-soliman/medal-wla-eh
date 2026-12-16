@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797396556,
+ "updatedAt": 1797435811,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1447,7 +1447,9 @@
     [1797271113,1354,"B",1200,"Ternary String"],
     [1797271193,1909,"B",1200,"Make Almost Equal With Mod"],
     [1797358171,1790,"D",1200,"Matryoshkas"],
-    [1797383467,445,"A",1200,"DZY Loves Chessboard"]
+    [1797383467,445,"A",1200,"DZY Loves Chessboard"],
+    [1797434913,1539,"C",1200,"Stable Groups"],
+    [1797435595,1399,"C",1200,"Boats Competition"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2714,31 +2716,31 @@
    },
    {
     "id": 2302,
-    "name": "Codeforces Round (Div. 1)",
+    "name": "Codeforces Round 1142 (Div. 1)",
     "start": 1797950100,
     "duration": 10800
    },
    {
     "id": 2303,
-    "name": "Codeforces Round (Div. 2)",
+    "name": "Codeforces Round 1142 (Div. 2)",
     "start": 1797950100,
     "duration": 10800
    },
    {
     "id": 2304,
-    "name": "Codeforces Round (Div. 3)",
+    "name": "Codeforces Round 1142 (Div. 3)",
     "start": 1797950100,
     "duration": 10800
    },
    {
     "id": 2305,
-    "name": "Codeforces Round (Div. 3)",
+    "name": "Codeforces Round 1143 (Div. 3)",
     "start": 1798122900,
     "duration": 9000
    },
    {
     "id": 2300,
-    "name": "Codeforces Round (Div. 2)",
+    "name": "Codeforces Round 1144 (Div. 2)",
     "start": 1798295700,
     "duration": 7200
    },
