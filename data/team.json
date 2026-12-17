@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797498722,
+ "updatedAt": 1797522970,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1449,7 +1449,10 @@
     [1797358171,1790,"D",1200,"Matryoshkas"],
     [1797383467,445,"A",1200,"DZY Loves Chessboard"],
     [1797434913,1539,"C",1200,"Stable Groups"],
-    [1797435595,1399,"C",1200,"Boats Competition"]
+    [1797435595,1399,"C",1200,"Boats Competition"],
+    [1797505155,1729,"D",1200,"Friends and the Restaurant"],
+    [1797505890,1328,"C",1200,"Ternary XOR"],
+    [1797506958,1613,"C",1200,"Poisoned Dagger"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2749,6 +2752,18 @@
     "name": "Good Bye 2026",
     "start": 1798554900,
     "duration": 10800
+   },
+   {
+    "id": 2306,
+    "name": "Hello 2027",
+    "start": 1799159700,
+    "duration": 10800
+   },
+   {
+    "id": 2307,
+    "name": "Codeforces Round (Div. 2)",
+    "start": 1799332500,
+    "duration": 7200
    }
   ]
  },
