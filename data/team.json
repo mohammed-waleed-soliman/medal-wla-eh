@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797522970,
+ "updatedAt": 1797538470,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1452,7 +1452,8 @@
     [1797435595,1399,"C",1200,"Boats Competition"],
     [1797505155,1729,"D",1200,"Friends and the Restaurant"],
     [1797505890,1328,"C",1200,"Ternary XOR"],
-    [1797506958,1613,"C",1200,"Poisoned Dagger"]
+    [1797506958,1613,"C",1200,"Poisoned Dagger"],
+    [1797524501,1364,"A",1200,"XXXXX"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
