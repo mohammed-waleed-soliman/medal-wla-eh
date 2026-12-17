@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797461426,
+ "updatedAt": 1797476188,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2837,7 +2837,8 @@
      "2026-12-13": ["replace-all-digits-with-characters","Replace All Digits with Characters",0],
      "2026-12-14": ["count-fertile-pyramids-in-a-land","Count Fertile Pyramids in a Land",1],
      "2026-12-15": ["find-all-groups-of-farmland","Find All Groups of Farmland",0],
-     "2026-12-16": ["longest-non-decreasing-subarray-after-replacing-at-most-one-element","Longest Non-Decreasing Subarray After Replacing at Most One Element",1]
+     "2026-12-16": ["longest-non-decreasing-subarray-after-replacing-at-most-one-element","Longest Non-Decreasing Subarray After Replacing at Most One Element",1],
+     "2026-12-17": ["longest-arithmetic-sequence-after-changing-at-most-one-element","Longest Arithmetic Sequence After Changing At Most One Element",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2897,7 +2898,8 @@
      "replace-all-digits-with-characters": 0,
      "count-fertile-pyramids-in-a-land": 1,
      "find-all-groups-of-farmland": 0,
-     "longest-non-decreasing-subarray-after-replacing-at-most-one-element": 1
+     "longest-non-decreasing-subarray-after-replacing-at-most-one-element": 1,
+     "longest-arithmetic-sequence-after-changing-at-most-one-element": 0
     }
    },
    "atcoder": {
