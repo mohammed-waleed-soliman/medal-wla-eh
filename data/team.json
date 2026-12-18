@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797551043,
+ "updatedAt": 1797564310,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1453,7 +1453,9 @@
     [1797505155,1729,"D",1200,"Friends and the Restaurant"],
     [1797505890,1328,"C",1200,"Ternary XOR"],
     [1797506958,1613,"C",1200,"Poisoned Dagger"],
-    [1797524501,1364,"A",1200,"XXXXX"]
+    [1797524501,1364,"A",1200,"XXXXX"],
+    [1797562980,1808,"B",1200,"Playing in a Casino"],
+    [1797563921,1272,"C",1200,"Yet Another Broken Keyboard"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2854,7 +2856,8 @@
      "2026-12-14": ["count-fertile-pyramids-in-a-land","Count Fertile Pyramids in a Land",1],
      "2026-12-15": ["find-all-groups-of-farmland","Find All Groups of Farmland",0],
      "2026-12-16": ["longest-non-decreasing-subarray-after-replacing-at-most-one-element","Longest Non-Decreasing Subarray After Replacing at Most One Element",1],
-     "2026-12-17": ["longest-arithmetic-sequence-after-changing-at-most-one-element","Longest Arithmetic Sequence After Changing At Most One Element",0]
+     "2026-12-17": ["longest-arithmetic-sequence-after-changing-at-most-one-element","Longest Arithmetic Sequence After Changing At Most One Element",0],
+     "2026-12-18": ["minimum-cost-to-divide-array-into-subarrays","Minimum Cost to Divide Array Into Subarrays",1]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2915,7 +2918,8 @@
      "count-fertile-pyramids-in-a-land": 1,
      "find-all-groups-of-farmland": 0,
      "longest-non-decreasing-subarray-after-replacing-at-most-one-element": 1,
-     "longest-arithmetic-sequence-after-changing-at-most-one-element": 0
+     "longest-arithmetic-sequence-after-changing-at-most-one-element": 0,
+     "minimum-cost-to-divide-array-into-subarrays": 1
     }
    },
    "atcoder": {
