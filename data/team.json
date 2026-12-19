@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797708859,
+ "updatedAt": 1797720015,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1457,7 +1457,8 @@
     [1797562980,1808,"B",1200,"Playing in a Casino"],
     [1797563921,1272,"C",1200,"Yet Another Broken Keyboard"],
     [1797629594,1537,"C",1200,"Challenging Cliffs"],
-    [1797681653,2134,"B",1200,"Add 0 or K"]
+    [1797681653,2134,"B",1200,"Add 0 or K"],
+    [1797713524,1433,"D",1200,"Districts Connection"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
