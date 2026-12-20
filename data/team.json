@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797751536,
+ "updatedAt": 1797773836,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2597,7 +2597,10 @@
     [1797004260,2295,"D",null,"Big Jumps"],
     [1797015822,1682,"A",800,"Palindromic Indices"],
     [1797016354,38,"A",800,"Army"],
-    [1797017847,401,"A",800,"Vanya and Cards"]
+    [1797017847,401,"A",800,"Vanya and Cards"],
+    [1797767947,2277,"B",900,"Sequence Decreasing"],
+    [1797769417,2285,"B",1100,"Diverse String"],
+    [1797772294,2278,"D",1200,"Lock and Unlock"]
    ]
   },
   "rating": {
@@ -2717,12 +2720,6 @@
    ]
   },
   "upcoming": [
-   {
-    "id": 2299,
-    "name": "2026-2027 ICPC, SWERC (Unrated, Online Mirror, ICPC Rules, Teams Preferred)",
-    "start": 1797757500,
-    "duration": 18000
-   },
    {
     "id": 2302,
     "name": "Codeforces Round 1142 (Div. 1)",
@@ -2951,12 +2948,6 @@
      }
     ],
     "upcoming": [
-     {
-      "id": "abc489",
-      "name": "UNIQUE VISION Programming Contest 2026 (ChristmasAtCoder Beginner Contest 489)",
-      "start": 1797768000,
-      "duration": 6000
-     },
      {
       "id": "ahc076",
       "name": "AtCoder Heuristic Contest 076",
