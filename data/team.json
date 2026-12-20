@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797789903,
+ "updatedAt": 1797803390,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1458,7 +1458,8 @@
     [1797563921,1272,"C",1200,"Yet Another Broken Keyboard"],
     [1797629594,1537,"C",1200,"Challenging Cliffs"],
     [1797681653,2134,"B",1200,"Add 0 or K"],
-    [1797713524,1433,"D",1200,"Districts Connection"]
+    [1797713524,1433,"D",1200,"Districts Connection"],
+    [1797797141,1734,"C",1200,"Removing Smallest Multiples"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2600,7 +2601,8 @@
     [1797017847,401,"A",800,"Vanya and Cards"],
     [1797767947,2277,"B",900,"Sequence Decreasing"],
     [1797769417,2285,"B",1100,"Diverse String"],
-    [1797772294,2278,"D",1200,"Lock and Unlock"]
+    [1797772294,2278,"D",1200,"Lock and Unlock"],
+    [1797790357,2285,"C",1400,"Max Substitution"]
    ]
   },
   "rating": {
