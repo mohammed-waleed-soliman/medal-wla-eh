@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797835288,
+ "updatedAt": 1797870539,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1461,7 +1461,10 @@
     [1797713524,1433,"D",1200,"Districts Connection"],
     [1797797141,1734,"C",1200,"Removing Smallest Multiples"],
     [1797803709,1679,"B",1200,"Stone Age Problem"],
-    [1797803785,1671,"C",1200,"Dolce Vita"]
+    [1797803785,1671,"C",1200,"Dolce Vita"],
+    [1797856467,1594,"C",1200,"Make Them Equal"],
+    [1797866725,1472,"D",1200,"Even-Odd Game"],
+    [1797867350,4,"B",1200,"Before an Exam"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
