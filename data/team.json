@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797803390,
+ "updatedAt": 1797814306,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1459,7 +1459,9 @@
     [1797629594,1537,"C",1200,"Challenging Cliffs"],
     [1797681653,2134,"B",1200,"Add 0 or K"],
     [1797713524,1433,"D",1200,"Districts Connection"],
-    [1797797141,1734,"C",1200,"Removing Smallest Multiples"]
+    [1797797141,1734,"C",1200,"Removing Smallest Multiples"],
+    [1797803709,1679,"B",1200,"Stone Age Problem"],
+    [1797803785,1671,"C",1200,"Dolce Vita"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2861,7 +2863,8 @@
      "2026-12-17": ["longest-arithmetic-sequence-after-changing-at-most-one-element","Longest Arithmetic Sequence After Changing At Most One Element",0],
      "2026-12-18": ["minimum-cost-to-divide-array-into-subarrays","Minimum Cost to Divide Array Into Subarrays",1],
      "2026-12-19": ["check-if-string-is-a-prefix-of-array","Check If String Is a Prefix of Array",0],
-     "2026-12-20": ["sum-of-subarray-ranges","Sum of Subarray Ranges",0]
+     "2026-12-20": ["sum-of-subarray-ranges","Sum of Subarray Ranges",0],
+     "2026-12-21": ["check-if-an-original-string-exists-given-two-encoded-strings","Check if an Original String Exists Given Two Encoded Strings",1]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2925,7 +2928,8 @@
      "longest-arithmetic-sequence-after-changing-at-most-one-element": 0,
      "minimum-cost-to-divide-array-into-subarrays": 1,
      "check-if-string-is-a-prefix-of-array": 0,
-     "sum-of-subarray-ranges": 0
+     "sum-of-subarray-ranges": 0,
+     "check-if-an-original-string-exists-given-two-encoded-strings": 1
     }
    },
    "atcoder": {
