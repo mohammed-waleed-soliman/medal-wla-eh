@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797870539,
+ "updatedAt": 1797894705,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2607,7 +2607,8 @@
     [1797767947,2277,"B",900,"Sequence Decreasing"],
     [1797769417,2285,"B",1100,"Diverse String"],
     [1797772294,2278,"D",1200,"Lock and Unlock"],
-    [1797790357,2285,"C",1400,"Max Substitution"]
+    [1797790357,2285,"C",1400,"Max Substitution"],
+    [1797878694,2238,"B",900,"Crimson Triples"]
    ]
   },
   "rating": {
