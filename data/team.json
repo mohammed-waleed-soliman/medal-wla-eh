@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797894705,
+ "updatedAt": 1797912031,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1464,7 +1464,10 @@
     [1797803785,1671,"C",1200,"Dolce Vita"],
     [1797856467,1594,"C",1200,"Make Them Equal"],
     [1797866725,1472,"D",1200,"Even-Odd Game"],
-    [1797867350,4,"B",1200,"Before an Exam"]
+    [1797867350,4,"B",1200,"Before an Exam"],
+    [1797897417,1487,"B",1200,"Cat Cycle"],
+    [1797898181,1800,"D",1200,"Remove Two Letters"],
+    [1797899148,2000,"D",1200,"Right Left Wrong"]
    ],
    "Omar_Abo_Elward": [
     [1700986846,1850,"A",800,"To My Critics"],
@@ -2783,9 +2786,9 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 370,
-     "Easy": 131,
-     "Medium": 193,
+     "All": 372,
+     "Easy": 132,
+     "Medium": 194,
      "Hard": 46
     },
     "accepted": [
@@ -2815,7 +2818,9 @@
      [1796818556,"match-substring-after-replacement","Match Substring After Replacement","2213145658"],
      [1796825699,"partition-equal-subset-sum","Partition Equal Subset Sum","2213222993"],
      [1796883029,"replace-elements-in-an-array","Replace Elements in an Array","2213691926"],
-     [1797147472,"replace-all-digits-with-characters","Replace All Digits with Characters","2215991134"]
+     [1797147472,"replace-all-digits-with-characters","Replace All Digits with Characters","2215991134"],
+     [1797898494,"minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters","2222184306"],
+     [1797904029,"delete-and-earn","Delete and Earn","2222204339"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2868,7 +2873,8 @@
      "2026-12-18": ["minimum-cost-to-divide-array-into-subarrays","Minimum Cost to Divide Array Into Subarrays",1],
      "2026-12-19": ["check-if-string-is-a-prefix-of-array","Check If String Is a Prefix of Array",0],
      "2026-12-20": ["sum-of-subarray-ranges","Sum of Subarray Ranges",0],
-     "2026-12-21": ["check-if-an-original-string-exists-given-two-encoded-strings","Check if an Original String Exists Given Two Encoded Strings",1]
+     "2026-12-21": ["check-if-an-original-string-exists-given-two-encoded-strings","Check if an Original String Exists Given Two Encoded Strings",1],
+     "2026-12-22": ["minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2933,7 +2939,9 @@
      "minimum-cost-to-divide-array-into-subarrays": 1,
      "check-if-string-is-a-prefix-of-array": 0,
      "sum-of-subarray-ranges": 0,
-     "check-if-an-original-string-exists-given-two-encoded-strings": 1
+     "check-if-an-original-string-exists-given-two-encoded-strings": 1,
+     "minimum-deletions-for-at-most-k-distinct-characters": 0,
+     "delete-and-earn": 1
     }
    },
    "atcoder": {
@@ -3790,6 +3798,7 @@
      "1070": 1725915665,
      "1071": 1727220729,
      "1072": 1793007442,
+     "1073": 1797900322,
      "1074": 1796471673,
      "1079": 1779667341,
      "1083": 1725756701,
