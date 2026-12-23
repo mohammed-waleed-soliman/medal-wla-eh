@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797999190,
+ "updatedAt": 1798026164,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2992,6 +2992,12 @@
       "name": "ALGO ARTIS Programming Contest 2027 January（AtCoder Regular Contest-- 235）",
       "start": 1799582400,
       "duration": 7200
+     },
+     {
+      "id": "aalc002",
+      "name": "AAL Contest 002: Interactive 24",
+      "start": 1799640000,
+      "duration": 21600
      },
      {
       "id": "agc082",
