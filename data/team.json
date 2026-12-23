@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798056898,
+ "updatedAt": 1798068240,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1467,7 +1467,10 @@
     [1797867350,4,"B",1200,"Before an Exam"],
     [1797897417,1487,"B",1200,"Cat Cycle"],
     [1797898181,1800,"D",1200,"Remove Two Letters"],
-    [1797899148,2000,"D",1200,"Right Left Wrong"]
+    [1797899148,2000,"D",1200,"Right Left Wrong"],
+    [1798061947,1703,"E",1200,"Mirror Grid"],
+    [1798062269,1133,"C",1200,"Balanced Team"],
+    [1798062494,1497,"C1",1200,"k-LCM (easy version)"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -1694,7 +1697,22 @@
     [1797009398,2295,"C",null,"Tedious Problem"],
     [1797015924,1971,"B",800,"Different String"],
     [1797354642,1609,"A",900,"Divide and Multiply"],
-    [1797792412,1829,"D",1000,"Gold Rush"]
+    [1797792412,1829,"D",1000,"Gold Rush"],
+    [1798061431,112,"A",800,"Petya and Strings"],
+    [1798062122,339,"A",800,"Helpful Maths"],
+    [1798062738,1805,"A",800,"We Need the Zero"],
+    [1798063519,281,"A",800,"Word Capitalization"],
+    [1798063630,617,"A",800,"Elephant"],
+    [1798063842,734,"A",800,"Anton and Danik"],
+    [1798064034,1030,"A",800,"In Search of an Easy Problem"],
+    [1798065079,467,"A",800,"George and Accommodation"],
+    [1798065327,344,"A",800,"Magnets"],
+    [1798065558,136,"A",800,"Presents"],
+    [1798065852,228,"A",800,"Is your horseshoe on the other hoof?"],
+    [1798066058,1328,"A",800,"Divisibility Problem"],
+    [1798066311,705,"A",800,"Hulk"],
+    [1798067099,144,"A",800,"Arrival of the General"],
+    [1798067846,996,"A",800,"Hit the Lottery"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
