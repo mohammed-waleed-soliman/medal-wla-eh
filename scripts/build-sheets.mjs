@@ -1,5 +1,8 @@
 // Builds data/sheets.json: for every rating 800..1900 the CP-31 problems
-// plus an ordered pool of extra Codeforces problems of that rating.
+// plus two ordered pools of extra Codeforces problems of that rating:
+//   pool    - recent contests first, then most solved
+//   popular - most solved first, the order of codeforces.com/problemset?order=BY_SOLVED_DESC
+// A member's plan picks one with "order": "popular" (default: pool).
 // The site turns these into each member's sheet (CP-31 first, then problems
 // the member already solved at that rating, then the pool until the target).
 //
@@ -35,7 +38,6 @@ for (const [ratingStr, keys] of Object.entries(cp31)) {
   // Names of CP-31 problems (and their Div.1/Div.2 twins) are excluded from the pool.
   const taken = new Map(); // name -> [contestIds]
   const mark = (name, cid) => taken.set(name, [...(taken.get(name) ?? []), cid]);
-  const isTwin = (p) => (taken.get(p.name) ?? []).some((c) => Math.abs(c - p.contestId) <= 1);
 
   const sheet = keys.map((k) => {
     const p = byKey.get(k);
@@ -51,18 +53,24 @@ for (const [ratingStr, keys] of Object.entries(cp31)) {
         !(p.tags ?? []).includes('*special') &&
         !keys.includes(key(p)),
     )
-    .map((p) => ({ p, solved: solvedCount.get(key(p)) ?? 0, modern: p.contestId >= MODERN_FROM }))
-    .sort((a, b) => (b.modern - a.modern) || (b.solved - a.solved));
+    .map((p) => ({ p, solved: solvedCount.get(key(p)) ?? 0, modern: p.contestId >= MODERN_FROM }));
 
-  const pool = [];
-  for (const { p, solved } of candidates) {
-    if (pool.length >= POOL_SIZE) break;
-    if (isTwin(p)) continue;
-    mark(p.name, p.contestId);
-    pool.push([key(p), p.name, solved]);
-  }
-  out.ratings[rating] = { cp31: sheet, pool };
-  console.log(rating, 'cp31', sheet.length, 'pool', pool.length);
+  const pick = (sorted) => {
+    const seen = new Map(taken);
+    const twin = (p) => (seen.get(p.name) ?? []).some((c) => Math.abs(c - p.contestId) <= 1);
+    const list = [];
+    for (const { p, solved } of sorted) {
+      if (list.length >= POOL_SIZE) break;
+      if (twin(p)) continue;
+      seen.set(p.name, [...(seen.get(p.name) ?? []), p.contestId]);
+      list.push([key(p), p.name, solved]);
+    }
+    return list;
+  };
+  const pool = pick([...candidates].sort((a, b) => (b.modern - a.modern) || (b.solved - a.solved)));
+  const popular = pick([...candidates].sort((a, b) => b.solved - a.solved));
+  out.ratings[rating] = { cp31: sheet, pool, popular };
+  console.log(rating, 'cp31', sheet.length, 'pool', pool.length, 'popular', popular.length);
 }
 
 await writeFile(new URL('data/sheets.json', ROOT), JSON.stringify(out));

@@ -15,7 +15,7 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 | `data/config.json` | Team, handles, daily goals, plans and XP values. **Edit this file to change the rules.** |
 | `scripts/update.mjs` | Fetches Codeforces, LeetCode, AtCoder (atcoder.jp + AtCoder Problems), vjudge and CSES, then writes `data/team.json`. |
 | `.github/workflows/update.yml` | Runs the fetcher every 30 minutes, commits `team.json` when it changes, and deploys the site to GitHub Pages. |
-| `scripts/build-sheets.mjs` | Builds `data/sheets.json`: CP-31 plus a pool of popular problems for every rating from 800 to 1900. Run it again to refresh the pool. |
+| `scripts/build-sheets.mjs` | Builds `data/sheets.json`: for every rating from 800 to 1900, CP-31 plus two lists of extra problems: `pool` (recent contests first) and `popular` (most solved first). A plan picks `popular` with `"order": "popular"`. Run it again to refresh the lists. |
 | `index.html`, `assets/` | The site. Plain HTML, CSS and JS with no build step. Codeforces is also polled straight from the browser every 5 minutes, so new solves show up without waiting for the workflow. |
 
 ## Plans
@@ -23,7 +23,7 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 | Member | Handle | Daily goal | Plan |
 |---|---|---|---|
 | Mohammed | `Mohammed_Waleed` | 3 | Rating cap 150: a problem counts while fewer than 150 problems of its rating are solved (same rule as the app). |
-| Omar | `Omar_Abo_Elward` | 5 | 120 problems of every rating 800–1900, including all 31 CP-31 problems of each rating. |
+| Solaf | `Solaf.Shaalan` | 3 | 150 problems of every rating 800–1500: the 31 CP-31 problems of that rating first, then the most solved Codeforces problems of that rating (the order of the problemset sorted by solved count). |
 | Youssef | `youssef_hany` | 3 | 150 × 1600, 100 × 1700, 70 × 1800. Anything harder is a stretch problem and still counts for the daily goal. |
 
 ## One-time setup (free)

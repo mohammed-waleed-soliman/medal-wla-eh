@@ -147,13 +147,13 @@ function memberStats(m, idx) {
   }
   const goal = m.dailyGoal;
   const counted = (d) => byDay.get(d)?.counted ?? 0;
-  const met = (d) => counted(d) >= goal;
+  const met = (d) => d >= C.seasonStart && counted(d) >= goal;
   const t = today();
 
   let streak = 0;
   for (let d = met(t) ? t : addDays(t, -1); met(d); d = addDays(d, -1)) streak++;
   let best = 0, run = 0, prev = null;
-  for (const d of [...byDay.keys()].filter(met).sort()) {
+  for (const d of [...byDay.keys()].filter(met).sort()) { // met() already ignores days before the season
     run = prev && diffDays(d, prev) === 1 ? run + 1 : 1;
     best = Math.max(best, run);
     prev = d;
@@ -208,8 +208,9 @@ function memberStats(m, idx) {
   const totalN = lvls.reduce((a, l) => a + l.n, 0);
   const totalDone = lvls.reduce((a, l) => a + Math.min(l.done, l.n), 0);
   let planLast14 = 0;
-  for (let i = 0; i < 14; i++) planLast14 += byDay.get(addDays(t, -i))?.plan ?? 0;
-  const pace = planLast14 / 14;
+  const paceDays = Math.max(1, Math.min(14, diffDays(t, C.seasonStart) + 1));
+  for (let i = 0; i < paceDays; i++) planLast14 += byDay.get(addDays(t, -i))?.plan ?? 0;
+  const pace = planLast14 / paceDays;
   const remaining = totalN - totalDone;
   const etaDays = pace > 0 ? Math.ceil(remaining / pace) : null;
 
@@ -461,6 +462,7 @@ function standings(team) {
     .map((st) => ({ st, xp: st.xpBetween(from, t) }))
     .sort((a, b) => b.xp - a.xp);
   const cell = (st, d) => {
+    if (d < C.seasonStart) return '<td class="cell"><span class="future" title="Before the season">-</span></td>';
     const v = st.byDay.get(d);
     const n = v?.counted ?? 0;
     const cls = n >= st.goal ? 'ac' : n > 0 ? (d === t ? 'run' : 'wa') : d < t ? 'zero' : 'future';
@@ -578,11 +580,18 @@ function wireRace(days, series, g) {
 // One hue per member, light to strong: none, under goal, goal, double goal.
 const heatFill = (st, l) => [`var(--heat-0)`, `color-mix(in srgb, ${st.color} 35%, var(--heat-0))`, st.color, st.band][l];
 
-function heatmap(st, weeks = 26) {
+// Weeks since the season start: at least 12 columns, at most the last 26 weeks.
+function heatWeeks() {
+  const passed = Math.floor(diffDays(weekStart(today()), weekStart(C.seasonStart)) / 7) + 1;
+  return Math.min(26, Math.max(12, passed));
+}
+
+function heatmap(st, weeks = heatWeeks()) {
   const t = today();
-  const start = addDays(weekStart(t), -7 * (weeks - 1));
+  const passed = Math.floor(diffDays(weekStart(t), weekStart(C.seasonStart)) / 7) + 1;
+  const start = passed >= weeks ? addDays(weekStart(t), -7 * (weeks - 1)) : weekStart(C.seasonStart);
   const cell = 12, gap = 3, top = 16, left = 26;
-  const W = left + weeks * (cell + gap), H = top + 7 * (cell + gap);
+  const W = left + weeks * (cell + gap) + 16, H = top + 7 * (cell + gap); // + room for the last month label
   const lvl = (n) => (n === 0 ? 0 : n < st.goal ? 1 : n < 2 * st.goal ? 2 : 3);
   let cells = '', months = '', lastMonth = '';
   for (let w = 0; w < weeks; w++) {
@@ -593,7 +602,7 @@ function heatmap(st, weeks = 26) {
     }
     for (let d = 0; d < 7; d++) {
       const day = addDays(wk, d);
-      if (day > t) continue;
+      if (day > t || day < C.seasonStart) continue;
       const v = st.byDay.get(day);
       const n = v?.counted ?? 0;
       const tipText = `<b>${esc(niceDay(day))}</b><br>${n}/${st.goal} counted${v && v.all > n ? `, ${v.all - n} off-plan` : ''}${n >= st.goal ? ' · accepted' : day < t ? ' · missed' : ''}${v ? `<br><span class="muted">${v.list.slice(0, 4).map((s) => esc(`${s.cid ?? ''}${s.index} (${s.rating ?? '?'})`)).join(', ')}${v.list.length > 4 ? ', ...' : ''}</span>` : ''}`;
@@ -602,7 +611,7 @@ function heatmap(st, weeks = 26) {
   }
   const dn = Array.from({ length: 7 }, (_, d) => new Date(kUTC(addDays(start, d))).toLocaleString('en', { weekday: 'short', timeZone: 'UTC' }));
   const labels = [0, 2, 4, 6].map((d) => `<text x="0" y="${top + d * (cell + gap) + 10}" font-size="9.5" fill="var(--ink-2)">${dn[d]}</text>`).join('');
-  return `<div class="heat-wrap"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Daily goal heatmap, last ${weeks} weeks" style="font-family:var(--f-mono)">${months}${labels}${cells}</svg></div>
+  return `<div class="heat-wrap"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Daily goal heatmap, ${weeks} weeks" style="font-family:var(--f-mono)">${months}${labels}${cells}</svg></div>
     <div class="heat-legend"><span>none</span><i style="background:${heatFill(st, 0)}"></i><i style="background:${heatFill(st, 1)}"></i><span>under goal</span><i style="background:${heatFill(st, 2)}"></i><span>goal</span><i style="background:${heatFill(st, 3)}"></i><span>double goal</span></div>`;
 }
 
@@ -611,7 +620,7 @@ const KIND = { plan: 'Counts toward the plan', stretch: 'Above the plan', off: '
 
 function feed(team, limit = 40) {
   const items = team.members
-    .flatMap((st) => st.solves.slice(-limit).map((s) => ({ st, s })))
+    .flatMap((st) => st.solves.filter((s) => s.day >= C.seasonStart).slice(-limit).map((s) => ({ st, s })))
     .sort((a, b) => b.s.ts - a.s.ts)
     .slice(0, limit);
   const pts = PTS();
@@ -701,7 +710,8 @@ function sheetRows(st, rating) {
   if (lv.reqTotal) for (const [key, name] of ent.cp31) rows.push({ key, name, cp31: true, at: lv.reqMap.get(key) });
   for (const o of lv.other) rows.push({ key: o.key, name: o.name, cp31: !!o.cp31, at: o.ts });
   const have = new Set(rows.map((r) => r.key));
-  const cands = lv.reqTotal ? ent.pool : [...ent.cp31.map((x) => [x[0], x[1]]), ...ent.pool];
+  const pool = (st.m.plan.order === 'popular' && ent.popular) || ent.pool;
+  const cands = lv.reqTotal ? pool : [...ent.cp31.map((x) => [x[0], x[1]]), ...pool];
   for (const [key, name] of cands) {
     if (rows.length >= lv.n) break;
     if (have.has(key) || st.keySet.has(key)) continue;
@@ -735,7 +745,7 @@ function sheetCard(st) {
     <div class="panel sec">
       <div class="sheet-tabs" role="group" aria-label="Rating">${st.lvls.map((l) => `<button type="button" data-sheet="${l.rating}" class="${l.rating === sel ? 'on' : ''} ${l.full ? 'full' : ''}">${l.rating}</button>`).join('')}</div>
       ${sheetTable(rows, lv.reqTotal ? ` · CP-31 ${lv.reqDone}/${lv.reqTotal} required` : '')}
-      <p class="cap" style="margin:0">Any Codeforces problem of this rating counts. The list is a ready path: CP-31 first, then the most-solved problems from recent contests. Div. 1 and Div. 2 copies of a problem count once.</p>
+      <p class="cap" style="margin:0">Any Codeforces problem of this rating counts. The list is a ready path: CP-31 first, then the most solved problems${m.plan.order === 'popular' ? ' of this rating on Codeforces' : ' from recent contests'}. Div. 1 and Div. 2 copies of a problem count once.</p>
     </div>
   </section>`;
 }
@@ -768,7 +778,7 @@ function questsCard(st) {
       };
       const s = state(date);
       let streak = 0;
-      for (let d = s.complete ? date : addDays(date, -1); state(d).complete; d = addDays(d, -1)) streak++;
+      for (let d = s.complete ? date : addDays(date, -1); d >= C.seasonStart && state(d).complete; d = addDays(d, -1)) streak++;
       parts.push(questBox('lc', 'LeetCode daily', `
         <div class="qline">${mark(s.daily)} ${s.dl ? `<a href="https://leetcode.com/problems/${esc(s.dl[0])}/" target="_blank" rel="noopener">${esc(s.dl[1])}</a>${s.dl[2] ? ' <span class="tag">DP</span>' : ''}` : 'Daily problem'}</div>
         ${cfg.leetcode.dp ? `<div class="qline">${mark(s.dp)} One dynamic programming problem${s.dp ? '' : ` · <a href="https://leetcode.com/problem-list/dynamic-programming/" target="_blank" rel="noopener">DP list</a>`}</div>` : ''}
@@ -787,7 +797,7 @@ function questsCard(st) {
       const thisWeek = c.sheets.filter((s) => complete(s) && dayKey(doneAt(s)) >= wk);
       const weeks = new Set(c.sheets.filter(complete).map((s) => weekStart(dayKey(doneAt(s)))));
       let ws = 0;
-      for (let w = weeks.has(wk) ? wk : addDays(wk, -7); weeks.has(w); w = addDays(w, -7)) ws++;
+      for (let w = weeks.has(wk) ? wk : addDays(wk, -7); w >= weekStart(C.seasonStart) && weeks.has(w); w = addDays(w, -7)) ws++;
       const left = 7 - diffDays(t, wk);
       const short = (s) => s.title.replace(/^CP ?4 ?: ?/, '');
       parts.push(questBox('vj', 'Sheet of the week', `
@@ -806,7 +816,7 @@ function questsCard(st) {
       for (const ts of times) { const w = weekStart(dayKey(ts)); byWeek.set(w, (byWeek.get(w) ?? 0) + 1); }
       const now = byWeek.get(wk) ?? 0;
       let ws = 0;
-      for (let w = now >= c.weeklyGoal ? wk : addDays(wk, -7); (byWeek.get(w) ?? 0) >= c.weeklyGoal; w = addDays(w, -7)) ws++;
+      for (let w = now >= c.weeklyGoal ? wk : addDays(wk, -7); w >= weekStart(C.seasonStart) && (byWeek.get(w) ?? 0) >= c.weeklyGoal; w = addDays(w, -7)) ws++;
       parts.push(questBox('cses', 'Weekly problem', `
         <div class="qline">${mark(now >= c.weeklyGoal)} ${now}/${c.weeklyGoal} this week · <a href="https://cses.fi/problemset/" target="_blank" rel="noopener">problem set</a></div>
         <div class="qline cap">${times.length}/${c.total} solved · ${ws}-week streak</div>`, now >= c.weeklyGoal));
@@ -867,7 +877,7 @@ function viewMember(team, id) {
   ${st.m.plan.sheets ? sheetCard(st) : ''}
   ${questsCard(st)}
   ${achievementsCard(st)}
-  <section class="sec"><div class="sec-h"><h2>Daily goal, last 26 weeks</h2><span class="spacer"></span><span class="cap">${st.goal} counted problems a day</span></div><div class="panel">${heatmap(st)}</div></section>`;
+  <section class="sec"><div class="sec-h"><h2>Daily goal${heatWeeks() === 26 ? ', last 26 weeks' : ` since ${esc(niceDay(C.seasonStart))}`}</h2><span class="spacer"></span><span class="cap">${st.goal} counted problems a day</span></div><div class="panel">${heatmap(st)}</div></section>`;
 }
 
 function viewRules(team) {
