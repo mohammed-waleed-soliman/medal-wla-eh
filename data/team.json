@@ -1,5 +1,5 @@
 {
- "updatedAt": 1797982663,
+ "updatedAt": 1797999190,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2863,7 +2863,8 @@
      "2026-12-19": ["check-if-string-is-a-prefix-of-array","Check If String Is a Prefix of Array",0],
      "2026-12-20": ["sum-of-subarray-ranges","Sum of Subarray Ranges",0],
      "2026-12-21": ["check-if-an-original-string-exists-given-two-encoded-strings","Check if an Original String Exists Given Two Encoded Strings",1],
-     "2026-12-22": ["minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters",0]
+     "2026-12-22": ["minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters",0],
+     "2026-12-23": ["total-appeal-of-a-string","Total Appeal of A String",1]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2930,7 +2931,8 @@
      "sum-of-subarray-ranges": 0,
      "check-if-an-original-string-exists-given-two-encoded-strings": 1,
      "minimum-deletions-for-at-most-k-distinct-characters": 0,
-     "delete-and-earn": 1
+     "delete-and-earn": 1,
+     "total-appeal-of-a-string": 1
     }
    },
    "atcoder": {
