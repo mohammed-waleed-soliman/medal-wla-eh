@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798110356,
+ "updatedAt": 1798134729,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1470,7 +1470,12 @@
     [1797899148,2000,"D",1200,"Right Left Wrong"],
     [1798061947,1703,"E",1200,"Mirror Grid"],
     [1798062269,1133,"C",1200,"Balanced Team"],
-    [1798062494,1497,"C1",1200,"k-LCM (easy version)"]
+    [1798062494,1497,"C1",1200,"k-LCM (easy version)"],
+    [1798110671,1497,"B",1200,"M-arrays"],
+    [1798111672,1385,"C",1200,"Make It Good"],
+    [1798115543,1355,"A",1200,"Sequence with Digits"],
+    [1798116263,1339,"B",1200,"Sorted Adjacent Differences"],
+    [1798116934,1504,"B",1200,"Flip the Bits"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -1712,7 +1717,15 @@
     [1798066058,1328,"A",800,"Divisibility Problem"],
     [1798066311,705,"A",800,"Hulk"],
     [1798067099,144,"A",800,"Arrival of the General"],
-    [1798067846,996,"A",800,"Hit the Lottery"]
+    [1798067846,996,"A",800,"Hit the Lottery"],
+    [1798113515,785,"A",800,"Anton and Polyhedrons"],
+    [1798118022,510,"A",800,"Fox And Snake"],
+    [1798118440,1352,"A",800,"Sum of Round Numbers"],
+    [1798119009,268,"A",800,"Games"],
+    [1798119132,1999,"A",800,"A+B Again?"],
+    [1798119332,1703,"A",800,"YES or YES?"],
+    [1798119549,1669,"A",800,"Division?"],
+    [1798119698,1791,"A",800,"Codeforces Checking"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2511,7 +2524,11 @@
     [1797953345,2304,"C",null,"Minimum Difference"],
     [1797955435,2304,"D",null,"Ooowl"],
     [1797958370,2304,"E",null,"One-Step Shuffle"],
-    [1797962420,2304,"F1",null,"Monkey on Trees (Easy Version)"]
+    [1797962420,2304,"F1",null,"Monkey on Trees (Easy Version)"],
+    [1798124532,2305,"A",null,"Quiet-Hour Alarm"],
+    [1798125164,2305,"B",null,"Stable Wall"],
+    [1798128294,2305,"C",null,"Who Clapped?"],
+    [1798131193,2305,"D",null,"Separate Lily Pads"]
    ]
   },
   "rating": {
@@ -2609,12 +2626,6 @@
    ]
   },
   "upcoming": [
-   {
-    "id": 2305,
-    "name": "Codeforces Round 1143 (Div. 3)",
-    "start": 1798122900,
-    "duration": 9000
-   },
    {
     "id": 2300,
     "name": "Codeforces Round 1144 (Div. 2)",
