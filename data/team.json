@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798134729,
+ "updatedAt": 1798150994,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2528,7 +2528,9 @@
     [1798124532,2305,"A",null,"Quiet-Hour Alarm"],
     [1798125164,2305,"B",null,"Stable Wall"],
     [1798128294,2305,"C",null,"Who Clapped?"],
-    [1798131193,2305,"D",null,"Separate Lily Pads"]
+    [1798131193,2305,"D",null,"Separate Lily Pads"],
+    [1798140097,2305,"E",null,"No Trace"],
+    [1798142530,2305,"F",null,"Tour Guides"]
    ]
   },
   "rating": {
