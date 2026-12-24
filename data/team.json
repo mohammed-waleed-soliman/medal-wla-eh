@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798068240,
+ "updatedAt": 1798083189,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2735,7 +2735,8 @@
      "2026-12-20": ["sum-of-subarray-ranges","Sum of Subarray Ranges",0],
      "2026-12-21": ["check-if-an-original-string-exists-given-two-encoded-strings","Check if an Original String Exists Given Two Encoded Strings",1],
      "2026-12-22": ["minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters",0],
-     "2026-12-23": ["total-appeal-of-a-string","Total Appeal of A String",1]
+     "2026-12-23": ["total-appeal-of-a-string","Total Appeal of A String",1],
+     "2026-12-24": ["bulb-switcher","Bulb Switcher",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2803,7 +2804,8 @@
      "check-if-an-original-string-exists-given-two-encoded-strings": 1,
      "minimum-deletions-for-at-most-k-distinct-characters": 0,
      "delete-and-earn": 1,
-     "total-appeal-of-a-string": 1
+     "total-appeal-of-a-string": 1,
+     "bulb-switcher": 0
     }
    },
    "atcoder": {
