@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798217838,
+ "updatedAt": 1798235369,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1753,7 +1753,11 @@
     [1798206677,151,"A",800,"Soft Drinking"],
     [1798207041,148,"A",800,"Insomnia cure"],
     [1798207606,486,"A",800,"Calculating Function"],
-    [1798208429,266,"B",800,"Queue at the School"]
+    [1798208429,266,"B",800,"Queue at the School"],
+    [1798224824,133,"A",900,"HQ9+"],
+    [1798225337,337,"A",900,"Puzzles"],
+    [1798225685,34,"B",900,"Sale"],
+    [1798226272,474,"A",900,"Keyboard"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2558,7 +2562,8 @@
     [1798128294,2305,"C",null,"Who Clapped?"],
     [1798131193,2305,"D",null,"Separate Lily Pads"],
     [1798140097,2305,"E",null,"No Trace"],
-    [1798142530,2305,"F",null,"Tour Guides"]
+    [1798142530,2305,"F",null,"Tour Guides"],
+    [1798220590,2117,"E",1600,"Lost Soul"]
    ]
   },
   "rating": {
