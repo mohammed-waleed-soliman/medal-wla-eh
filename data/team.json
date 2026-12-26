@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798235369,
+ "updatedAt": 1798250210,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1478,7 +1478,10 @@
     [1798116934,1504,"B",1200,"Flip the Bits"],
     [1798152527,1704,"C",1200,"Virus"],
     [1798153209,961,"B",1200,"Lecture Sleep"],
-    [1798154316,1635,"C",1200,"Differential Sorting"]
+    [1798154316,1635,"C",1200,"Differential Sorting"],
+    [1798236236,1355,"B",1200,"Young Explorers"],
+    [1798236547,776,"B",1200,"Sherlock and his girlfriend"],
+    [1798237667,1582,"C",1200,"Grandma Capa Knits a Scarf"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -2693,8 +2696,8 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 374,
-     "Easy": 132,
+     "All": 375,
+     "Easy": 133,
      "Medium": 196,
      "Hard": 46
     },
@@ -2729,7 +2732,8 @@
      [1797898494,"minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters","2222184306"],
      [1797904029,"delete-and-earn","Delete and Earn","2222204339"],
      [1798159865,"bulb-switcher-ii","Bulb Switcher II","2224276650"],
-     [1798160697,"minimum-falling-path-sum","Minimum Falling Path Sum","2224278752"]
+     [1798160697,"minimum-falling-path-sum","Minimum Falling Path Sum","2224278752"],
+     [1798243724,"toggle-light-bulbs","Toggle Light Bulbs","2224838585"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2786,7 +2790,8 @@
      "2026-12-22": ["minimum-deletions-for-at-most-k-distinct-characters","Minimum Deletions for At Most K Distinct Characters",0],
      "2026-12-23": ["total-appeal-of-a-string","Total Appeal of A String",1],
      "2026-12-24": ["bulb-switcher","Bulb Switcher",0],
-     "2026-12-25": ["bulb-switcher-ii","Bulb Switcher II",0]
+     "2026-12-25": ["bulb-switcher-ii","Bulb Switcher II",0],
+     "2026-12-26": ["toggle-light-bulbs","Toggle Light Bulbs",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2857,7 +2862,8 @@
      "total-appeal-of-a-string": 1,
      "bulb-switcher": 0,
      "bulb-switcher-ii": 0,
-     "minimum-falling-path-sum": 1
+     "minimum-falling-path-sum": 1,
+     "toggle-light-bulbs": 0
     }
    },
    "atcoder": {
@@ -3732,6 +3738,7 @@
      "1637": 1777933489,
      "1638": 1777919888,
      "1640": 1779743849,
+     "1641": 1798244666,
      "1643": 1796068290,
      "1645": 1769405102,
      "1646": 1767913570,
