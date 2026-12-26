@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798272393,
+ "updatedAt": 1798297315,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1484,7 +1484,12 @@
     [1798237667,1582,"C",1200,"Grandma Capa Knits a Scarf"],
     [1798270630,106670,"A",null,"HCPC Balloons"],
     [1798271768,106670,"F",null,"Two Thousand Years Later"],
-    [1798272010,106670,"N",null,"3andak Manoushi Bel Za3tar?"]
+    [1798272010,106670,"N",null,"3andak Manoushi Bel Za3tar?"],
+    [1798273220,106670,"J",null,"HCPC Nightmares"],
+    [1798275056,106670,"G",null,"The last Bit bender"],
+    [1798280737,106670,"K",null,"Hot Summer Days"],
+    [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
+    [1798288060,106670,"L",null,"Beautiful Pairs"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -1766,7 +1771,12 @@
     [1798226272,474,"A",900,"Keyboard"],
     [1798270630,106670,"A",null,"HCPC Balloons"],
     [1798271768,106670,"F",null,"Two Thousand Years Later"],
-    [1798272010,106670,"N",null,"3andak Manoushi Bel Za3tar?"]
+    [1798272010,106670,"N",null,"3andak Manoushi Bel Za3tar?"],
+    [1798273220,106670,"J",null,"HCPC Nightmares"],
+    [1798275056,106670,"G",null,"The last Bit bender"],
+    [1798280737,106670,"K",null,"Hot Summer Days"],
+    [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
+    [1798288060,106670,"L",null,"Beautiful Pairs"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2575,7 +2585,13 @@
     [1798220590,2117,"E",1600,"Lost Soul"],
     [1798270630,106670,"A",null,"HCPC Balloons"],
     [1798271768,106670,"F",null,"Two Thousand Years Later"],
-    [1798272010,106670,"N",null,"3andak Manoushi Bel Za3tar?"]
+    [1798272010,106670,"N",null,"3andak Manoushi Bel Za3tar?"],
+    [1798273220,106670,"J",null,"HCPC Nightmares"],
+    [1798275056,106670,"G",null,"The last Bit bender"],
+    [1798280737,106670,"K",null,"Hot Summer Days"],
+    [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
+    [1798288060,106670,"L",null,"Beautiful Pairs"],
+    [1798297039,2300,"A",null,"Blue Candies Only"]
    ]
   },
   "rating": {
@@ -2674,12 +2690,6 @@
    ]
   },
   "upcoming": [
-   {
-    "id": 2300,
-    "name": "Codeforces Round 1144 (Div. 2)",
-    "start": 1798295700,
-    "duration": 7200
-   },
    {
     "id": 2301,
     "name": "Good Bye 2026",
@@ -2882,12 +2892,6 @@
     "contests": 14,
     "upsolves": [],
     "upcoming": [
-     {
-      "id": "abc490",
-      "name": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
-      "start": 1798286400,
-      "duration": 6000
-     },
      {
       "id": "agc081",
       "name": "AtCoder Grand Contest 081",
