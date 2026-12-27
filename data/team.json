@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798389911,
+ "updatedAt": 1798405978,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1490,7 +1490,8 @@
     [1798280737,106670,"K",null,"Hot Summer Days"],
     [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
     [1798288060,106670,"L",null,"Beautiful Pairs"],
-    [1798325559,1536,"B",1200,"Prinzessin der Verurteilung"]
+    [1798325559,1536,"B",1200,"Prinzessin der Verurteilung"],
+    [1798391166,1006,"C",1200,"Three Parts of the Array"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
