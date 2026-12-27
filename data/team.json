@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798326935,
+ "updatedAt": 1798339314,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2813,7 +2813,8 @@
      "2026-12-23": ["total-appeal-of-a-string","Total Appeal of A String",1],
      "2026-12-24": ["bulb-switcher","Bulb Switcher",0],
      "2026-12-25": ["bulb-switcher-ii","Bulb Switcher II",0],
-     "2026-12-26": ["toggle-light-bulbs","Toggle Light Bulbs",0]
+     "2026-12-26": ["toggle-light-bulbs","Toggle Light Bulbs",0],
+     "2026-12-27": ["traffic-signal-color","Traffic Signal Color",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2885,7 +2886,8 @@
      "bulb-switcher": 0,
      "bulb-switcher-ii": 0,
      "minimum-falling-path-sum": 1,
-     "toggle-light-bulbs": 0
+     "toggle-light-bulbs": 0,
+     "traffic-signal-color": 0
     }
    },
    "atcoder": {
