@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798364472,
+ "updatedAt": 1798389911,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1777,7 +1777,10 @@
     [1798275056,106670,"G",null,"The last Bit bender"],
     [1798280737,106670,"K",null,"Hot Summer Days"],
     [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
-    [1798288060,106670,"L",null,"Beautiful Pairs"]
+    [1798288060,106670,"L",null,"Beautiful Pairs"],
+    [1798382252,1462,"C",900,"Unique Number"],
+    [1798382964,1971,"C",900,"Clock and Strings"],
+    [1798384199,1354,"A",900,"Alarm Clock"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2897,12 +2900,6 @@
     "contests": 14,
     "upsolves": [],
     "upcoming": [
-     {
-      "id": "agc081",
-      "name": "AtCoder Grand Contest 081",
-      "start": 1798372800,
-      "duration": 10800
-     },
      {
       "id": "abc491",
       "name": "AtCoder Beginner Contest 491 (Promotion of Engineer Guild Fes)",
