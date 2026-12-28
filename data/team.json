@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798405978,
+ "updatedAt": 1798421225,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1491,7 +1491,8 @@
     [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
     [1798288060,106670,"L",null,"Beautiful Pairs"],
     [1798325559,1536,"B",1200,"Prinzessin der Verurteilung"],
-    [1798391166,1006,"C",1200,"Three Parts of the Array"]
+    [1798391166,1006,"C",1200,"Three Parts of the Array"],
+    [1798406096,285,"C",1200,"Building Permutation"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -2818,7 +2819,8 @@
      "2026-12-24": ["bulb-switcher","Bulb Switcher",0],
      "2026-12-25": ["bulb-switcher-ii","Bulb Switcher II",0],
      "2026-12-26": ["toggle-light-bulbs","Toggle Light Bulbs",0],
-     "2026-12-27": ["traffic-signal-color","Traffic Signal Color",0]
+     "2026-12-27": ["traffic-signal-color","Traffic Signal Color",0],
+     "2026-12-28": ["minimum-lights-to-illuminate-a-road","Minimum Lights to Illuminate a Road",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2891,7 +2893,8 @@
      "bulb-switcher-ii": 0,
      "minimum-falling-path-sum": 1,
      "toggle-light-bulbs": 0,
-     "traffic-signal-color": 0
+     "traffic-signal-color": 0,
+     "minimum-lights-to-illuminate-a-road": 0
     }
    },
    "atcoder": {
