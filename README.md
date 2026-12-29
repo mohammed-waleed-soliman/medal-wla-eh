@@ -30,13 +30,17 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 
 The **Gyms** tab tracks team contests. Add a gym with its name, link and number of problems (from A), then click a problem to mark it as solved in the contest or upsolved by a member. Every problem not solved in the contest has to be upsolved by at least one of us. For Codeforces gym links, a problem accepted on any member's account counts as upsolved automatically.
 
-Gyms are saved in `data/gyms.json`. The site commits that file through the GitHub API, so editing needs a token, set once per device:
+Gyms are saved in `data/gyms.json`, and the site writes it straight to the repository.
 
-1. On GitHub, create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new).
-2. Repository access: only `medal-wla-eh`. Permissions: **Contents**, Read and write.
-3. On the Gyms tab, click **Edit gyms** and paste it. It stays in that browser only.
+## Logins
 
-Teammates who should edit need write access to the repository (Settings, Collaborators) and their own token.
+Everyone logs in with their Codeforces handle and a password (the button at the top right). Only logged-in members can edit gyms; anyone can view.
+
+- **First time (captain):** open the login page, paste a GitHub [fine-grained token](https://github.com/settings/personal-access-tokens/new) (only this repository, **Contents**: Read and write), and choose your password.
+- **Teammates:** the captain creates or resets their passwords on the same page. Each member can change their own password.
+- **Token expired:** the captain pastes a new one there. Nobody needs a new password.
+
+How it works: `data/users.json` stores the GitHub token encrypted with a random team key, and that key encrypted once per member with their password (PBKDF2, 600,000 rounds, AES-GCM). The file is public, so use long passwords: anyone who guesses one could edit the repository's files. A new login works for others about 2 minutes after it is saved, once the site redeploys.
 
 ## One-time setup (free)
 

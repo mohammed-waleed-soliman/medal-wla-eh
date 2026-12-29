@@ -456,3 +456,13 @@ a.ptile:hover { text-decoration: none; filter: brightness(1.06); }
   background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; min-width: 0;
 }
 .gym-form input:focus { outline: 2px solid color-mix(in srgb, var(--ink) 40%, transparent); outline-offset: 0; }
+
+/* ---------------------------------------------------------------- login */
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+a.btn:hover { text-decoration: none; }
+#account.on { background: var(--surface-2); font-weight: 600; }
+.gym-form select {
+  height: 34px; padding: 0 8px; border-radius: var(--r); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 14px;
+}
+.gym-form > ol { padding-left: 20px; }

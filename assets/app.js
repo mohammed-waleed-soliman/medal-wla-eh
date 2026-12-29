@@ -11,7 +11,7 @@ const signed = (n) => (n > 0 ? `+${fmtN(n)}` : fmtN(n));
 
 let C, T, S; // config, team data, sheets
 let STATS = null; // computed per render
-const ui = { sheet: {}, showSolved: false, gymSel: null, gymForm: null, gymBusy: false, gymMsg: '', gymConnect: false, liveAt: null, liveBusy: false, liveError: null };
+const ui = { sheet: {}, showSolved: false, gymSel: null, gymForm: null, gymBusy: false, gymMsg: '', authBusy: false, authMsg: '', liveAt: null, liveBusy: false, liveError: null };
 
 // ------------------------------------------------------------------- time
 
@@ -912,15 +912,192 @@ function viewRules(team) {
   </div>`;
 }
 
+// ------------------------------------------------------------------- login
+// Each member logs in with their Codeforces handle and a password. data/users.json holds:
+//   token: the repository's GitHub token, encrypted with a random team key K
+//   users: { memberId: K encrypted with a key derived from that member's password }
+// Logging in unlocks K, then the token, so edits are saved straight to the repository.
+// Replacing the token only re-encrypts it with K: nobody needs a new password.
+
+let U = { token: null, users: {} };
+const SESSION_KEY = 'mwe-session';
+try { localStorage.removeItem('mwe-github-token'); } catch {}
+let SESSION = (() => { try { return JSON.parse(localStorage.getItem(SESSION_KEY)) || null; } catch { return null; } })();
+const setSession = (s) => { SESSION = s; try { s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY); } catch {} };
+const getToken = () => SESSION?.token ?? '';
+const me = () => (SESSION && C.members.find((m) => m.id === SESSION.id)) || null;
+const isAdmin = () => !!me()?.admin;
+
+const b64e = (bytes) => { let s = ''; for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b); return btoa(s); };
+const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
+const PBKDF2_ITER = 600000;
+
+async function pwKey(pw, salt, iterations) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const rawKey = (K) => crypto.subtle.importKey('raw', K, 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function seal(key, bytes) {
+  const iv = rand(12);
+  return { iv: b64e(iv), ct: b64e(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) };
+}
+const open_ = async (key, box) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(box.iv) }, key, b64d(box.ct)));
+async function wrapK(K, pw) {
+  const salt = rand(16);
+  return { salt: b64e(salt), iter: PBKDF2_ITER, ...(await seal(await pwKey(pw, salt, PBKDF2_ITER), K)) };
+}
+const unwrapK = async (rec, pw) => open_(await pwKey(pw, b64d(rec.salt), rec.iter), rec);
+const sealToken = async (K, token) => seal(await rawKey(K), new TextEncoder().encode(token));
+const openToken = async (K, box) => new TextDecoder().decode(await open_(await rawKey(K), box));
+
+const memberByHandle = (h) => C.members.find((m) => m.cf.toLowerCase() === String(h).trim().toLowerCase());
+const hasUsers = () => Object.keys(U.users ?? {}).length > 0;
+
+async function authRun(work) {
+  ui.authBusy = true; ui.authMsg = 'Working...'; render();
+  try { ui.authMsg = (await work()) ?? ''; } catch (e) { ui.authMsg = e.message; } finally { ui.authBusy = false; render(); }
+}
+
+function checkPw(pw, pw2) {
+  if (pw.length < 10) throw new Error('Use a password of at least 10 characters.');
+  if (pw2 !== undefined && pw !== pw2) throw new Error('The two passwords are different.');
+}
+
+// Write users.json with the current session's token.
+const saveUsers = (message, change) => ghWrite('data/users.json', message, change, { users: {} }).then((d) => { U = d; return d; });
+
+async function authSubmit(e) {
+  const f = e.target, kind = f.dataset.auth;
+  if (!kind) return false;
+  e.preventDefault();
+  const v = (n) => f[n]?.value ?? '';
+  await authRun(async () => {
+    if (kind === 'login') {
+      const m = memberByHandle(v('handle'));
+      const rec = m && U.users?.[m.id];
+      if (!m) throw new Error('That handle is not on the team.');
+      if (!rec) throw new Error(`${m.name} has no login yet. Ask ${C.members.find((x) => x.admin)?.name ?? 'the captain'} to create one.`);
+      let K;
+      try { K = await unwrapK(rec, v('password')); } catch { throw new Error('Wrong handle or password.'); }
+      setSession({ id: m.id, K: b64e(K), token: await openToken(K, U.token) });
+      gymReload();
+      return `Logged in as ${m.name}.`;
+    }
+    if (kind === 'setup') {
+      if (hasUsers()) throw new Error('Logins are already set up. Log in instead.');
+      const m = memberByHandle(v('handle'));
+      if (!m) throw new Error('That handle is not on the team.');
+      checkPw(v('password'), v('password2'));
+      const token = v('token').trim();
+      const K = rand(32);
+      setSession({ id: m.id, K: b64e(K), token });
+      const tokenBox = await sealToken(K, token), mine = await wrapK(K, v('password'));
+      try { await saveUsers(`set up logins (${m.name})`, (d) => { d.token = tokenBox; d.users = { [m.id]: mine }; }); }
+      catch (err) { setSession(null); throw err; }
+      return `Logins are set up and you are logged in as ${m.name}. Create logins for the others below.`;
+    }
+    const K = b64d(SESSION.K);
+    if (kind === 'password') {
+      checkPw(v('password'), v('password2'));
+      const rec = await wrapK(K, v('password'));
+      await saveUsers(`${me().name} changed password`, (d) => { (d.users ??= {})[SESSION.id] = rec; });
+      f.reset();
+      return 'Your password is changed.';
+    }
+    if (!isAdmin()) throw new Error('Only the captain can do that.');
+    if (kind === 'member') {
+      const m = C.members.find((x) => x.id === v('member'));
+      checkPw(v('password'));
+      const rec = await wrapK(K, v('password'));
+      await saveUsers(`login for ${m.name}`, (d) => { (d.users ??= {})[m.id] = rec; });
+      f.reset();
+      return `${m.name} can now log in with ${m.cf} and that password. Tell them the password privately.`;
+    }
+    if (kind === 'token') {
+      const token = v('token').trim();
+      const old = SESSION.token;
+      setSession({ ...SESSION, token });
+      const box = await sealToken(K, token);
+      try { await saveUsers('replace GitHub token', (d) => { d.token = box; }); }
+      catch (err) { setSession({ ...SESSION, token: old }); throw err; }
+      f.reset();
+      return 'The GitHub token is replaced. Everyone keeps their password.';
+    }
+  });
+  return true;
+}
+
+async function authClick(e) {
+  if (e.target.closest('[data-logout]')) { setSession(null); ui.authMsg = 'Logged out on this device.'; ui.gymSel = null; ui.gymForm = null; render(); return true; }
+  const rm = e.target.closest('[data-remove-login]');
+  if (rm && isAdmin()) {
+    const m = C.members.find((x) => x.id === rm.dataset.removeLogin);
+    if (!confirm(`Remove ${m.name}'s login? They will not be able to edit until you create a new one.`)) return true;
+    await authRun(async () => { await saveUsers(`remove login of ${m.name}`, (d) => { delete d.users?.[m.id]; }); return `${m.name}'s login is removed.`; });
+    return true;
+  }
+  return false;
+}
+
+const tokenSteps = () => `<ol class="small">
+  <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>. Set the expiration as long as you like.</li>
+  <li>Repository access: <b>Only select repositories</b>, choose <code>${esc(C.repo)}</code>.</li>
+  <li>Permissions: <b>Contents</b>, Read and write. Generate it and paste it here.</li></ol>`;
+const pwFields = (label = 'Password') => `<label>${label}<input name="password" type="password" required minlength="10" autocomplete="new-password"></label>
+  <label>Repeat it<input name="password2" type="password" required minlength="10" autocomplete="new-password"></label>`;
+
+function viewLogin() {
+  const busy = ui.authBusy ? 'disabled' : '';
+  const msg = ui.authMsg ? `<div class="cap gym-msg">${esc(ui.authMsg)}</div>` : '';
+  const m = me();
+  if (!m && !hasUsers()) return `<section class="summary"><div class="title"><h1>Set up logins</h1>
+      <p>Done once by the captain. After this, everyone logs in with their Codeforces handle and a password.</p></div></section>${msg}
+    <form class="panel gym-form" data-auth="setup">
+      <p>The site saves edits to the GitHub repository, so it needs a GitHub token. It is stored in the repository encrypted, and only a team password can unlock it.</p>
+      ${tokenSteps()}
+      <label>GitHub token<input name="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
+      <label>Your Codeforces handle<input name="handle" required autocomplete="username" placeholder="${esc(C.members.find((x) => x.admin)?.cf ?? '')}"></label>
+      ${pwFields('Your new password')}
+      <div class="row"><button class="btn primary" ${busy}>Set up logins</button></div>
+    </form>`;
+  if (!m) return `<section class="summary"><div class="title"><h1>Log in</h1><p>Log in to add gyms and mark problems.</p></div></section>${msg}
+    <form class="panel gym-form" data-auth="login">
+      <label>Codeforces handle<input name="handle" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <div class="row"><button class="btn primary" ${busy}>Log in</button></div>
+      <p class="cap">No login yet? Ask ${esc(C.members.find((x) => x.admin)?.name ?? 'the captain')} to create one for you.</p>
+    </form>`;
+  const admin = isAdmin() ? `
+    <section class="sec"><div class="sec-h"><h2>Team logins</h2><span class="cap">Only you see this part.</span></div>
+      <div class="panel"><table class="sheet"><tbody>${C.members.map((x, i) => `<tr><td><span class="swatch" style="background:var(--m${i + 1})"></span> <b>${esc(x.name)}</b> <span class="code">${esc(x.cf)}</span></td>
+        <td>${U.users?.[x.id] ? '<span class="verdict ac">Has a login</span>' : '<span class="verdict wa">No login</span>'}</td>
+        <td style="text-align:right">${U.users?.[x.id] && x.id !== m.id ? `<button type="button" class="btn danger" data-remove-login="${x.id}" ${busy}>Remove</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+      <form class="panel gym-form" data-auth="member">
+        <label class="short">Member<select name="member">${C.members.filter((x) => x.id !== m.id).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>
+        <label>New password for them<input name="password" type="text" required minlength="10" autocomplete="off"></label>
+        <div class="row"><button class="btn primary" ${busy}>Create or reset login</button></div>
+        <p class="cap">Give the password to them privately. They can change it after logging in.</p>
+      </form>
+      <form class="panel gym-form" data-auth="token">
+        <p><b>Replace the GitHub token</b> when it expires or stops working. Nobody needs a new password.</p>
+        ${tokenSteps()}
+        <label>New GitHub token<input name="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
+        <div class="row"><button class="btn" ${busy}>Replace token</button></div>
+      </form></section>` : '';
+  return `<section class="summary"><div class="title"><h1>${esc(m.name)}</h1><p>Logged in as <span class="mono">${esc(m.cf)}</span> on this device.</p></div>
+    <div class="figs"><button type="button" class="btn" data-logout>Log out</button></div></section>${msg}
+    <section class="sec"><div class="sec-h"><h2>Change your password</h2></div>
+      <form class="panel gym-form" data-auth="password">${pwFields('New password')}<div class="row"><button class="btn primary" ${busy}>Change password</button></div></form></section>
+    ${admin}`;
+}
+
 // ------------------------------------------------------------------- gyms
 // Team gyms live in data/gyms.json in the repository. Editing commits that file
 // through the GitHub API with a personal access token kept only in this browser.
 // For Codeforces gyms, problems a member solved on their own account count as upsolved.
 
 let G = { gyms: [] };
-const TOKEN_KEY = 'mwe-github-token';
-const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
-const setToken = (v) => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch {} };
 const letters = (n) => Array.from({ length: n }, (_, i) => String.fromCharCode(65 + i));
 const cfGymId = (url) => +((String(url).match(/codeforces\.com\/gym\/(\d+)/) ?? [])[1] ?? 0) || null;
 const gymProblemUrl = (g, p) => (cfGymId(g.url) ? `https://codeforces.com/gym/${cfGymId(g.url)}/problem/${p}` : g.url);
@@ -942,41 +1119,47 @@ function gymState(g) {
   return { rows, contest: n('won'), up: n('up'), left: n('left') };
 }
 
-async function ghFile() {
-  const res = await fetch(`https://api.github.com/repos/${C.repo}/contents/data/gyms.json?ref=main&t=${Date.now()}`, {
+const TOKEN_DEAD = 'The GitHub token stopped working (it may have expired). The captain can replace it from the account button at the top right.';
+
+async function ghFile(path, empty) {
+  const res = await fetch(`https://api.github.com/repos/${C.repo}/contents/${path}?ref=main&t=${Date.now()}`, {
     headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json' }, cache: 'no-store',
   });
-  if (res.status === 404) return { data: { gyms: [] }, sha: null };
-  if (res.status === 401) throw new Error('GitHub did not accept the token. Connect again with a new one.');
+  if (res.status === 404) return { data: structuredClone(empty), sha: null };
+  if (res.status === 401) throw new Error(TOKEN_DEAD);
   if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`);
   const j = await res.json();
-  const bytes = Uint8Array.from(atob(j.content.replace(/\n/g, '')), (c) => c.charCodeAt(0));
-  return { data: JSON.parse(new TextDecoder().decode(bytes)), sha: j.sha };
+  return { data: JSON.parse(new TextDecoder().decode(b64d(j.content.replace(/\n/g, '')))), sha: j.sha };
 }
 
 // Apply one change to the newest copy on GitHub, so two people editing at once don't overwrite each other.
+async function ghWrite(path, message, change, empty) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data, sha } = await ghFile(path, empty);
+    change(data);
+    const bytes = new TextEncoder().encode(JSON.stringify(data, null, 1) + '\n');
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    const res = await fetch(`https://api.github.com/repos/${C.repo}/contents/${path}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json' },
+      body: JSON.stringify({ message: `${me()?.name ?? 'Site'}: ${message}`, content: btoa(bin), branch: 'main', ...(sha ? { sha } : {}) }),
+    });
+    if (res.status === 409 || res.status === 422) continue; // someone saved first: retry on the new copy
+    if (res.status === 401) throw new Error(TOKEN_DEAD);
+    if (res.status === 403 || res.status === 404) throw new Error('The GitHub token cannot write to the repository. It needs Contents: Read and write on this repository.');
+    if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`);
+    return data;
+  }
+  throw new Error('Someone else kept saving at the same time. Try again.');
+}
+
 async function gymSave(message, change) {
   ui.gymBusy = true; ui.gymMsg = 'Saving...'; render();
   try {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const { data, sha } = await ghFile();
-      change(data);
-      const bytes = new TextEncoder().encode(JSON.stringify(data, null, 1) + '\n');
-      let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      const res = await fetch(`https://api.github.com/repos/${C.repo}/contents/data/gyms.json`, {
-        method: 'PUT',
-        headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json' },
-        body: JSON.stringify({ message: `Gyms: ${message}`, content: btoa(bin), branch: 'main', ...(sha ? { sha } : {}) }),
-      });
-      if (res.status === 409 || res.status === 422) continue; // someone saved first: retry on the new copy
-      if (res.status === 401 || res.status === 403) throw new Error('The token cannot write to the repository. It needs Contents: Read and write on this repository.');
-      if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`);
-      G = data;
-      ui.gymMsg = 'Saved. Everyone sees it after the site redeploys, in about 2 minutes.';
-      return true;
-    }
-    throw new Error('Someone else kept saving at the same time. Try again.');
+    G = await ghWrite('data/gyms.json', message, change, { gyms: [] });
+    ui.gymMsg = 'Saved. Everyone sees it after the site redeploys, in about 2 minutes.';
+    return true;
   } catch (e) {
     ui.gymMsg = e.message;
     return false;
@@ -988,7 +1171,7 @@ async function gymSave(message, change) {
 
 async function gymReload() {
   if (!getToken() || !C.repo) return;
-  try { G = (await ghFile()).data; render(); } catch (e) { ui.gymMsg = e.message; render(); }
+  try { G = (await ghFile('data/gyms.json', { gyms: [] })).data; render(); } catch (e) { ui.gymMsg = e.message; render(); }
 }
 
 function gymForm(g) {
@@ -1041,7 +1224,7 @@ function gymCard(g, edit) {
 }
 
 function viewGyms() {
-  const edit = !!getToken() && !!C.repo;
+  const edit = !!me();
   const gyms = [...(G.gyms ?? [])].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id));
   const left = gyms.reduce((a, g) => a + gymState(g).left, 0);
   return `<section class="summary">
@@ -1049,18 +1232,9 @@ function viewGyms() {
     <div class="figs"><div class="fig"><b>${gyms.length}</b><span>gyms</span></div><div class="fig"><b>${left}</b><span>problems left to upsolve</span></div></div>
   </section>
   <div class="sec-h">${edit
-    ? `<button type="button" class="btn primary" data-gym-add ${ui.gymForm === 'new' ? 'disabled' : ''}>Add gym</button><span class="cap">Click a problem to mark it.</span><span class="spacer"></span><button type="button" class="btn" data-gym-disconnect>Stop editing on this device</button>`
-    : `<button type="button" class="btn" data-gym-connect>Edit gyms</button><span class="cap">Viewing only. Editing needs a GitHub token, set once per device.</span>`}</div>
+    ? `<button type="button" class="btn primary" data-gym-add ${ui.gymForm === 'new' ? 'disabled' : ''}>Add gym</button><span class="cap">Click a problem to mark it.</span><span class="spacer"></span><span class="cap">Logged in as <a href="#/login">${esc(me().name)}</a></span>`
+    : `<a class="btn" href="#/login">Log in to edit</a><span class="cap">Anyone can view. Log in with your Codeforces handle to add gyms and mark problems.</span>`}</div>
   ${ui.gymMsg ? `<div class="cap gym-msg">${esc(ui.gymMsg)}</div>` : ''}
-  ${ui.gymConnect && !edit ? `<form class="panel gym-form" data-gym-token>
-    <p>Saving changes commits <code>data/gyms.json</code> to the repository, so it needs a GitHub token with write access to it.</p>
-    <ol class="small"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>.</li>
-      <li>Repository access: <b>Only select repositories</b>, choose <code>${esc(C.repo)}</code>.</li>
-      <li>Permissions: <b>Contents</b>, Read and write. Generate and copy it.</li></ol>
-    <label>Token<input name="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
-    <div class="row"><button class="btn primary">Save token</button><button type="button" class="btn" data-gym-cancel>Cancel</button></div>
-    <p class="cap">The token stays in this browser only. Teammates need their own token and write access to the repository.</p>
-  </form>` : ''}
   ${ui.gymForm === 'new' ? gymForm(null) : ''}
   <div class="gyms">${gyms.map((g) => gymCard(g, edit)).join('') || '<div class="panel empty">No gyms yet.</div>'}</div>
   <p class="cap">Green: solved in the contest. Dots: who upsolved it. Red: still to do. For Codeforces gyms, a problem accepted on any of our accounts is marked as upsolved automatically.</p>`;
@@ -1069,10 +1243,8 @@ function viewGyms() {
 async function gymClick(e) {
   const t = (sel) => e.target.closest(sel);
   let el;
-  if (t('[data-gym-connect]')) { ui.gymConnect = true; ui.gymMsg = ''; render(); return true; }
-  if (t('[data-gym-disconnect]')) { setToken(''); ui.gymMsg = 'Editing is off on this device.'; ui.gymSel = null; ui.gymForm = null; render(); return true; }
   if (t('[data-gym-add]')) { ui.gymForm = 'new'; ui.gymSel = null; render(); $('[data-gym-form] input')?.focus(); return true; }
-  if (t('[data-gym-cancel]')) { ui.gymForm = null; ui.gymConnect = false; render(); return true; }
+  if (t('[data-gym-cancel]')) { ui.gymForm = null; render(); return true; }
   if ((el = t('[data-gym-edit]'))) { ui.gymForm = el.dataset.gymEdit; ui.gymSel = null; render(); return true; }
   if ((el = t('[data-gym-delete]'))) {
     const id = el.dataset.gymDelete, g = G.gyms.find((x) => x.id === id);
@@ -1107,17 +1279,7 @@ async function gymClick(e) {
 
 async function gymSubmit(e) {
   const f = e.target;
-  if (f.matches('[data-gym-token]')) {
-    e.preventDefault();
-    setToken(f.token.value.trim());
-    ui.gymConnect = false;
-    ui.gymMsg = 'Checking the token...';
-    render();
-    try { G = (await ghFile()).data; ui.gymMsg = 'Connected. You can add and edit gyms on this device.'; }
-    catch (err) { setToken(''); ui.gymMsg = err.message; }
-    render();
-    return;
-  }
+  if (await authSubmit(e)) return;
   if (!f.matches('[data-gym-form]')) return;
   e.preventDefault();
   const id = f.dataset.gymForm;
@@ -1154,9 +1316,10 @@ function render() {
   if (r.startsWith('#/m/')) html = viewMember(STATS, r.slice(4));
   else if (r === '#/rules') html = viewRules(STATS);
   else if (r === '#/gyms') html = viewGyms();
+  else if (r === '#/login') html = viewLogin();
   else html = viewArena(STATS);
   // Keep what was typed in a form when the page re-renders (the live refresh runs every 5 minutes).
-  const inputKey = (i) => `${i.closest('form').dataset.gymForm ?? 'token'}:${i.name}`;
+  const inputKey = (i) => `${i.closest('form').dataset.gymForm ?? i.closest('form').dataset.auth}:${i.name}`;
   const kept = new Map([...document.querySelectorAll('#app form input')].map((i) => [inputKey(i), i.value]));
   const focus = document.activeElement?.closest?.('#app form') ? inputKey(document.activeElement) : null;
   $('#app').innerHTML = html;
@@ -1168,11 +1331,14 @@ function render() {
   scrollTo(0, y);
   renderTabs();
   renderSync();
+  const acc = $('#account');
+  if (acc) { const m = me(); acc.textContent = m ? m.name : 'Log in'; acc.classList.toggle('on', r === '#/login'); }
 }
 
 document.addEventListener('submit', gymSubmit);
 document.addEventListener('click', async (e) => {
-  if (e.target.closest('[data-gym-connect],[data-gym-disconnect],[data-gym-add],[data-gym-cancel],[data-gym-edit],[data-gym-delete],[data-gym-p],[data-gym-toggle]')) { await gymClick(e); return; }
+  if (e.target.closest('[data-logout],[data-remove-login]')) { await authClick(e); return; }
+  if (e.target.closest('[data-gym-add],[data-gym-cancel],[data-gym-edit],[data-gym-delete],[data-gym-p],[data-gym-toggle]')) { await gymClick(e); return; }
   if (e.target.closest('[data-toggle-solved]')) {
     ui.showSolved = !ui.showSolved;
     render();
@@ -1198,7 +1364,7 @@ async function load(path) {
 }
 
 try {
-  [C, T, S, G] = await Promise.all([load('data/config.json'), load('data/team.json'), load('data/sheets.json'), load('data/gyms.json').catch(() => ({ gyms: [] }))]);
+  [C, T, S, G, U] = await Promise.all([load('data/config.json'), load('data/team.json'), load('data/sheets.json'), load('data/gyms.json').catch(() => ({ gyms: [] })), load('data/users.json').catch(() => ({ users: {} }))]);
   initTime();
   indexCp31();
   $('#team-name').textContent = C.teamName;

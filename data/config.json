@@ -23,6 +23,7 @@
       "id": "mohammed",
       "name": "Mohammed",
       "cf": "Mohammed_Waleed",
+      "admin": true,
       "dailyGoal": 3,
       "plan": {
         "title": "Rating cap 150",
