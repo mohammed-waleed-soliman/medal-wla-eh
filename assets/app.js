@@ -11,7 +11,7 @@ const signed = (n) => (n > 0 ? `+${fmtN(n)}` : fmtN(n));
 
 let C, T, S; // config, team data, sheets
 let STATS = null; // computed per render
-const ui = { sheet: {}, showSolved: false, liveAt: null, liveBusy: false, liveError: null };
+const ui = { sheet: {}, showSolved: false, gymSel: null, gymForm: null, gymBusy: false, gymMsg: '', gymConnect: false, liveAt: null, liveBusy: false, liveError: null };
 
 // ------------------------------------------------------------------- time
 
@@ -668,6 +668,7 @@ function viewArena(team) {
   <div class="notes">
     <span>First accepted today: ${fb ? `<b>${esc(fb.st.m.name)}</b> at ${hm(fb.s.ts)}` : '<b>nobody yet</b>'}</span>
     ${team.lastChampion ? `<span>Last week's champion: <b>${esc(team.lastChampion.st.m.name)}</b>, ${fmtN(team.lastChampion.xp)} XP</span>` : ''}
+    ${(() => { const n = (G.gyms ?? []).reduce((a, g) => a + gymState(g).left, 0); return n ? `<span><a href="#/gyms">${n} gym problem${n === 1 ? '' : 's'}</a> left to upsolve</span>` : ''; })()}
     <span>${missing.length ? `Team streak is waiting on ${listJoin(missing.map((st) => `<b>${esc(st.m.name)}</b>`))}` : '<b>The whole team reached today\'s goal.</b>'}</span>
   </div>
   <div class="cols">
@@ -911,11 +912,234 @@ function viewRules(team) {
   </div>`;
 }
 
+// ------------------------------------------------------------------- gyms
+// Team gyms live in data/gyms.json in the repository. Editing commits that file
+// through the GitHub API with a personal access token kept only in this browser.
+// For Codeforces gyms, problems a member solved on their own account count as upsolved.
+
+let G = { gyms: [] };
+const TOKEN_KEY = 'mwe-github-token';
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+const setToken = (v) => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+const letters = (n) => Array.from({ length: n }, (_, i) => String.fromCharCode(65 + i));
+const cfGymId = (url) => +((String(url).match(/codeforces\.com\/gym\/(\d+)/) ?? [])[1] ?? 0) || null;
+const gymProblemUrl = (g, p) => (cfGymId(g.url) ? `https://codeforces.com/gym/${cfGymId(g.url)}/problem/${p}` : g.url);
+const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '');
+
+function gymState(g) {
+  const gid = cfGymId(g.url);
+  const auto = {}; // letter -> [member ids] from Codeforces
+  if (gid) for (const m of C.members) {
+    for (const s of T.cf.solved[m.cf] ?? []) if (s[1] === gid) (auto[s[2]] ??= []).push(m.id);
+  }
+  const rows = letters(g.count).map((p) => {
+    const e = g.problems?.[p] ?? {};
+    const by = [...new Set([...(e.by ?? []), ...(auto[p] ?? [])])];
+    const state = e.contest ? 'won' : by.length ? 'up' : 'left';
+    return { p, contest: !!e.contest, manual: e.by ?? [], auto: auto[p] ?? [], by, state };
+  });
+  const n = (s) => rows.filter((r) => r.state === s).length;
+  return { rows, contest: n('won'), up: n('up'), left: n('left') };
+}
+
+async function ghFile() {
+  const res = await fetch(`https://api.github.com/repos/${C.repo}/contents/data/gyms.json?ref=main&t=${Date.now()}`, {
+    headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json' }, cache: 'no-store',
+  });
+  if (res.status === 404) return { data: { gyms: [] }, sha: null };
+  if (res.status === 401) throw new Error('GitHub did not accept the token. Connect again with a new one.');
+  if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`);
+  const j = await res.json();
+  const bytes = Uint8Array.from(atob(j.content.replace(/\n/g, '')), (c) => c.charCodeAt(0));
+  return { data: JSON.parse(new TextDecoder().decode(bytes)), sha: j.sha };
+}
+
+// Apply one change to the newest copy on GitHub, so two people editing at once don't overwrite each other.
+async function gymSave(message, change) {
+  ui.gymBusy = true; ui.gymMsg = 'Saving...'; render();
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data, sha } = await ghFile();
+      change(data);
+      const bytes = new TextEncoder().encode(JSON.stringify(data, null, 1) + '\n');
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      const res = await fetch(`https://api.github.com/repos/${C.repo}/contents/data/gyms.json`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${getToken()}`, Accept: 'application/vnd.github+json' },
+        body: JSON.stringify({ message: `Gyms: ${message}`, content: btoa(bin), branch: 'main', ...(sha ? { sha } : {}) }),
+      });
+      if (res.status === 409 || res.status === 422) continue; // someone saved first: retry on the new copy
+      if (res.status === 401 || res.status === 403) throw new Error('The token cannot write to the repository. It needs Contents: Read and write on this repository.');
+      if (!res.ok) throw new Error(`GitHub: HTTP ${res.status}`);
+      G = data;
+      ui.gymMsg = 'Saved. Everyone sees it after the site redeploys, in about 2 minutes.';
+      return true;
+    }
+    throw new Error('Someone else kept saving at the same time. Try again.');
+  } catch (e) {
+    ui.gymMsg = e.message;
+    return false;
+  } finally {
+    ui.gymBusy = false;
+    render();
+  }
+}
+
+async function gymReload() {
+  if (!getToken() || !C.repo) return;
+  try { G = (await ghFile()).data; render(); } catch (e) { ui.gymMsg = e.message; render(); }
+}
+
+function gymForm(g) {
+  const v = g ?? { name: '', url: '', count: '', date: today() };
+  return `<form class="panel gym-form" data-gym-form="${g ? esc(g.id) : 'new'}">
+    <label>Name<input name="name" required maxlength="120" value="${esc(v.name)}" placeholder="2023 ICPC Asia Regional"></label>
+    <label>Link<input name="url" type="url" required value="${esc(v.url)}" placeholder="https://codeforces.com/gym/104875"></label>
+    <label class="short">Problems<input name="count" type="number" min="1" max="26" required value="${esc(v.count)}" placeholder="12"></label>
+    <label class="short">Date<input name="date" type="date" required value="${esc(v.date)}"></label>
+    <div class="row"><button class="btn primary" ${ui.gymBusy ? 'disabled' : ''}>${g ? 'Save changes' : 'Add gym'}</button>
+      <button type="button" class="btn" data-gym-cancel>Cancel</button>
+      ${g ? `<span class="spacer"></span><button type="button" class="btn danger" data-gym-delete="${esc(g.id)}">Delete gym</button>` : ''}</div>
+    <p class="cap">Problems run from A. Problem letters past the count are dropped when you lower it.</p>
+  </form>`;
+}
+
+function gymCard(g, edit) {
+  const s = gymState(g);
+  const sel = ui.gymSel?.id === g.id ? ui.gymSel.p : null;
+  const idx = (id) => C.members.findIndex((m) => m.id === id);
+  const tiles = s.rows.map((r) => {
+    const dots = r.state === 'up' ? `<span class="dots">${r.by.map((id) => `<i style="background:var(--m${idx(id) + 1})" title="${esc(C.members[idx(id)]?.name)}"></i>`).join('')}</span>` : '';
+    const label = r.state === 'won' ? 'contest' : r.state === 'up' ? 'upsolved' : 'to do';
+    const tip = r.state === 'up' ? `Upsolved by ${listJoin(r.by.map((id) => C.members[idx(id)]?.name))}` : r.state === 'won' ? 'Solved in the contest' : 'Not solved yet';
+    const inner = `<b>${r.p}</b><span class="st">${label}</span>${dots}`;
+    return edit
+      ? `<button type="button" class="ptile ${r.state} ${sel === r.p ? 'sel' : ''}" data-gym-p="${esc(g.id)}|${r.p}" title="${esc(tip)}">${inner}</button>`
+      : `<a class="ptile ${r.state}" href="${esc(safeUrl(gymProblemUrl(g, r.p)))}" target="_blank" rel="noopener" title="${esc(tip)}">${inner}</a>`;
+  }).join('');
+  let editor = '';
+  if (edit && sel) {
+    const r = s.rows.find((x) => x.p === sel);
+    editor = `<div class="peditor"><b>Problem ${r.p}</b>
+      <button type="button" class="chip ${r.contest ? 'on' : ''}" data-gym-toggle="${esc(g.id)}|${r.p}|contest" ${ui.gymBusy ? 'disabled' : ''}>Solved in contest</button>
+      <span class="cap">Upsolved by</span>
+      ${C.members.map((m, i) => {
+        const auto = r.auto.includes(m.id), on = auto || r.manual.includes(m.id);
+        return `<button type="button" class="chip ${on ? 'on' : ''}" style="--mc:var(--m${i + 1})" data-gym-toggle="${esc(g.id)}|${r.p}|${m.id}" ${auto || ui.gymBusy ? 'disabled' : ''} ${auto ? 'title="Accepted on Codeforces"' : ''}><span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}${auto ? ' (Codeforces)' : ''}</button>`;
+      }).join('')}
+      <span class="spacer"></span><button type="button" class="btn" data-gym-p="${esc(g.id)}|${r.p}">Close</button></div>`;
+  }
+  return `<div class="panel gym">
+    <div class="gym-h"><a class="gname" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">${esc(g.name)}</a>
+      <span class="cap mono">${esc(niceDay(g.date))}</span><span class="spacer"></span>
+      ${s.left ? `<span class="verdict wa">${s.left} left to upsolve</span>` : '<span class="verdict ac">All done</span>'}
+      ${edit ? `<button type="button" class="btn" data-gym-edit="${esc(g.id)}">Edit</button>` : ''}</div>
+    <div class="cap mono">${s.contest} in contest · ${s.up} upsolved · ${s.left} left · ${g.count} problems</div>
+    ${ui.gymForm === g.id ? gymForm(g) : `<div class="ptiles">${tiles}</div>${editor}`}
+  </div>`;
+}
+
+function viewGyms() {
+  const edit = !!getToken() && !!C.repo;
+  const gyms = [...(G.gyms ?? [])].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id));
+  const left = gyms.reduce((a, g) => a + gymState(g).left, 0);
+  return `<section class="summary">
+    <div class="title"><h1>Gyms</h1><p>Team contests we did. Every problem not solved in the contest has to be upsolved by at least one of us.</p></div>
+    <div class="figs"><div class="fig"><b>${gyms.length}</b><span>gyms</span></div><div class="fig"><b>${left}</b><span>problems left to upsolve</span></div></div>
+  </section>
+  <div class="sec-h">${edit
+    ? `<button type="button" class="btn primary" data-gym-add ${ui.gymForm === 'new' ? 'disabled' : ''}>Add gym</button><span class="cap">Click a problem to mark it.</span><span class="spacer"></span><button type="button" class="btn" data-gym-disconnect>Stop editing on this device</button>`
+    : `<button type="button" class="btn" data-gym-connect>Edit gyms</button><span class="cap">Viewing only. Editing needs a GitHub token, set once per device.</span>`}</div>
+  ${ui.gymMsg ? `<div class="cap gym-msg">${esc(ui.gymMsg)}</div>` : ''}
+  ${ui.gymConnect && !edit ? `<form class="panel gym-form" data-gym-token>
+    <p>Saving changes commits <code>data/gyms.json</code> to the repository, so it needs a GitHub token with write access to it.</p>
+    <ol class="small"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>.</li>
+      <li>Repository access: <b>Only select repositories</b>, choose <code>${esc(C.repo)}</code>.</li>
+      <li>Permissions: <b>Contents</b>, Read and write. Generate and copy it.</li></ol>
+    <label>Token<input name="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
+    <div class="row"><button class="btn primary">Save token</button><button type="button" class="btn" data-gym-cancel>Cancel</button></div>
+    <p class="cap">The token stays in this browser only. Teammates need their own token and write access to the repository.</p>
+  </form>` : ''}
+  ${ui.gymForm === 'new' ? gymForm(null) : ''}
+  <div class="gyms">${gyms.map((g) => gymCard(g, edit)).join('') || '<div class="panel empty">No gyms yet.</div>'}</div>
+  <p class="cap">Green: solved in the contest. Dots: who upsolved it. Red: still to do. For Codeforces gyms, a problem accepted on any of our accounts is marked as upsolved automatically.</p>`;
+}
+
+async function gymClick(e) {
+  const t = (sel) => e.target.closest(sel);
+  let el;
+  if (t('[data-gym-connect]')) { ui.gymConnect = true; ui.gymMsg = ''; render(); return true; }
+  if (t('[data-gym-disconnect]')) { setToken(''); ui.gymMsg = 'Editing is off on this device.'; ui.gymSel = null; ui.gymForm = null; render(); return true; }
+  if (t('[data-gym-add]')) { ui.gymForm = 'new'; ui.gymSel = null; render(); $('[data-gym-form] input')?.focus(); return true; }
+  if (t('[data-gym-cancel]')) { ui.gymForm = null; ui.gymConnect = false; render(); return true; }
+  if ((el = t('[data-gym-edit]'))) { ui.gymForm = el.dataset.gymEdit; ui.gymSel = null; render(); return true; }
+  if ((el = t('[data-gym-delete]'))) {
+    const id = el.dataset.gymDelete, g = G.gyms.find((x) => x.id === id);
+    if (!confirm(`Delete the gym "${g?.name}"? This cannot be undone from the site.`)) return true;
+    if (await gymSave(`delete ${g?.name}`, (d) => { d.gyms = (d.gyms ?? []).filter((x) => x.id !== id); })) ui.gymForm = null;
+    render();
+    return true;
+  }
+  if ((el = t('[data-gym-p]'))) {
+    const [id, p] = el.dataset.gymP.split('|');
+    ui.gymSel = ui.gymSel?.id === id && ui.gymSel.p === p ? null : { id, p };
+    render();
+    return true;
+  }
+  if ((el = t('[data-gym-toggle]'))) {
+    const [id, p, what] = el.dataset.gymToggle.split('|');
+    const name = G.gyms.find((x) => x.id === id)?.name;
+    await gymSave(`${name} ${p}`, (d) => {
+      const g = (d.gyms ?? []).find((x) => x.id === id);
+      if (!g) throw new Error('That gym was deleted by someone else.');
+      const e2 = ((g.problems ??= {})[p] ??= {});
+      if (what === 'contest') e2.contest = !e2.contest;
+      else { const by = new Set(e2.by ?? []); by.has(what) ? by.delete(what) : by.add(what); e2.by = [...by]; }
+      if (!e2.contest) delete e2.contest;
+      if (!e2.by?.length) delete e2.by;
+      if (!Object.keys(e2).length) delete g.problems[p];
+    });
+    return true;
+  }
+  return false;
+}
+
+async function gymSubmit(e) {
+  const f = e.target;
+  if (f.matches('[data-gym-token]')) {
+    e.preventDefault();
+    setToken(f.token.value.trim());
+    ui.gymConnect = false;
+    ui.gymMsg = 'Checking the token...';
+    render();
+    try { G = (await ghFile()).data; ui.gymMsg = 'Connected. You can add and edit gyms on this device.'; }
+    catch (err) { setToken(''); ui.gymMsg = err.message; }
+    render();
+    return;
+  }
+  if (!f.matches('[data-gym-form]')) return;
+  e.preventDefault();
+  const id = f.dataset.gymForm;
+  const v = { name: f.name.value.trim(), url: f.url.value.trim(), count: Math.max(1, Math.min(26, +f.count.value || 1)), date: f.date.value };
+  if (!safeUrl(v.url)) { ui.gymMsg = 'The link must start with http:// or https://'; render(); return; }
+  const ok = await gymSave(id === 'new' ? `add ${v.name}` : `edit ${v.name}`, (d) => {
+    d.gyms ??= [];
+    if (id === 'new') { d.gyms.push({ id: Date.now().toString(36), ...v, problems: {} }); return; }
+    const g = d.gyms.find((x) => x.id === id);
+    if (!g) throw new Error('That gym was deleted by someone else.');
+    Object.assign(g, v);
+    for (const p of Object.keys(g.problems ?? {})) if (p.charCodeAt(0) - 65 >= v.count) delete g.problems[p];
+  });
+  if (ok) ui.gymForm = null;
+  render();
+}
+
 // ------------------------------------------------------------------ router
 
 function renderTabs() {
   const r = location.hash || '#/';
-  const tabs = [['#/', 'Arena'], ...C.members.map((m, i) => [`#/m/${m.id}`, `<span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}`]), ['#/rules', 'Rules']];
+  const tabs = [['#/', 'Arena'], ...C.members.map((m, i) => [`#/m/${m.id}`, `<span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}`]), ['#/gyms', 'Gyms'], ['#/rules', 'Rules']];
   $('#tabs').innerHTML = tabs.map(([h, l], i) => {
     const m = i >= 1 && i <= C.members.length ? ` style="--mc:var(--m${i});--mi:var(--m${i}-ink)" data-member` : '';
     return `<a href="${h}" class="${r === h ? 'on' : ''}"${m}>${l}</a>`;
@@ -929,14 +1153,26 @@ function render() {
   let html;
   if (r.startsWith('#/m/')) html = viewMember(STATS, r.slice(4));
   else if (r === '#/rules') html = viewRules(STATS);
+  else if (r === '#/gyms') html = viewGyms();
   else html = viewArena(STATS);
+  // Keep what was typed in a form when the page re-renders (the live refresh runs every 5 minutes).
+  const inputKey = (i) => `${i.closest('form').dataset.gymForm ?? 'token'}:${i.name}`;
+  const kept = new Map([...document.querySelectorAll('#app form input')].map((i) => [inputKey(i), i.value]));
+  const focus = document.activeElement?.closest?.('#app form') ? inputKey(document.activeElement) : null;
   $('#app').innerHTML = html;
+  for (const i of document.querySelectorAll('#app form input')) {
+    const k = inputKey(i);
+    if (kept.has(k)) i.value = kept.get(k);
+    if (k === focus) i.focus();
+  }
   scrollTo(0, y);
   renderTabs();
   renderSync();
 }
 
-document.addEventListener('click', (e) => {
+document.addEventListener('submit', gymSubmit);
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('[data-gym-connect],[data-gym-disconnect],[data-gym-add],[data-gym-cancel],[data-gym-edit],[data-gym-delete],[data-gym-p],[data-gym-toggle]')) { await gymClick(e); return; }
   if (e.target.closest('[data-toggle-solved]')) {
     ui.showSolved = !ui.showSolved;
     render();
@@ -962,11 +1198,12 @@ async function load(path) {
 }
 
 try {
-  [C, T, S] = await Promise.all([load('data/config.json'), load('data/team.json'), load('data/sheets.json')]);
+  [C, T, S, G] = await Promise.all([load('data/config.json'), load('data/team.json'), load('data/sheets.json'), load('data/gyms.json').catch(() => ({ gyms: [] }))]);
   initTime();
   indexCp31();
   $('#team-name').textContent = C.teamName;
   render();
+  gymReload();
   liveRefresh();
   setInterval(() => { if (!document.hidden) liveRefresh(); }, 5 * 60 * 1000);
   setInterval(() => { if (!document.hidden && !ui.liveBusy) renderSync(); }, 30 * 1000);

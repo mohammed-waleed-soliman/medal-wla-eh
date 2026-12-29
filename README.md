@@ -26,6 +26,18 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 | Solaf | `Solaf.Shaalan` | 3 | 150 problems of every rating 800–1500: the 31 CP-31 problems of that rating first, then the most solved Codeforces problems of that rating (the order of the problemset sorted by solved count). |
 | Youssef | `youssef_hany` | 3 | 150 × 1600, 100 × 1700, 70 × 1800. Anything harder is a stretch problem and still counts for the daily goal. |
 
+## Gyms
+
+The **Gyms** tab tracks team contests. Add a gym with its name, link and number of problems (from A), then click a problem to mark it as solved in the contest or upsolved by a member. Every problem not solved in the contest has to be upsolved by at least one of us. For Codeforces gym links, a problem accepted on any member's account counts as upsolved automatically.
+
+Gyms are saved in `data/gyms.json`. The site commits that file through the GitHub API, so editing needs a token, set once per device:
+
+1. On GitHub, create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new).
+2. Repository access: only `medal-wla-eh`. Permissions: **Contents**, Read and write.
+3. On the Gyms tab, click **Edit gyms** and paste it. It stays in that browser only.
+
+Teammates who should edit need write access to the repository (Settings, Collaborators) and their own token.
+
 ## One-time setup (free)
 
 1. Create a **public** repository on GitHub, for example `medal-wla-eh`. GitHub Pages is free for public repositories.
