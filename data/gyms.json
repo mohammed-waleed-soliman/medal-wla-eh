@@ -1,3 +1,12 @@
 {
- "gyms": []
+ "gyms": [
+  {
+   "id": "my8z9vx0",
+   "name": "Syrian Private Universities CPC 2026",
+   "url": "https://codeforces.com/gym/106670",
+   "count": 14,
+   "date": "2026-12-26",
+   "problems": {}
+  }
+ ]
 }
