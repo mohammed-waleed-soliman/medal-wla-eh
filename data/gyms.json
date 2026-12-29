@@ -8,7 +8,10 @@
    "date": "2026-12-26",
    "problems": {
     "A": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "implementation"
+     ]
     },
     "C": {
      "contest": true
