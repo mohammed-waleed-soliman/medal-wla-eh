@@ -6,7 +6,11 @@
    "url": "https://codeforces.com/gym/106670",
    "count": 14,
    "date": "2026-12-26",
-   "problems": {}
+   "problems": {
+    "A": {
+     "contest": true
+    }
+   }
   }
  ]
 }
