@@ -14,7 +14,10 @@
      ]
     },
     "C": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "coordinate compression"
+     ]
     },
     "F": {
      "contest": true
