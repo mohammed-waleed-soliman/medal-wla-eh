@@ -29,7 +29,10 @@
      ]
     },
     "G": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "bit manipulation"
+     ]
     },
     "J": {
      "contest": true
