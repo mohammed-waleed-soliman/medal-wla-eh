@@ -35,7 +35,10 @@
      ]
     },
     "J": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "greedy"
+     ]
     },
     "K": {
      "contest": true
