@@ -9,6 +9,9 @@
    "problems": {
     "A": {
      "contest": true
+    },
+    "C": {
+     "contest": true
     }
    }
   }
