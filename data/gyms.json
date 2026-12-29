@@ -48,7 +48,10 @@
      ]
     },
     "N": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "implementation"
+     ]
     },
     "L": {
      "contest": true,
