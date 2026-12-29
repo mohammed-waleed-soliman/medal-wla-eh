@@ -16,7 +16,8 @@
     "C": {
      "contest": true,
      "tags": [
-      "coordinate compression"
+      "coordinate compression",
+      "data structures"
      ]
     },
     "F": {
