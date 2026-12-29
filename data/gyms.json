@@ -22,7 +22,10 @@
      ]
     },
     "F": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "implementation"
+     ]
     },
     "G": {
      "contest": true
