@@ -24,7 +24,8 @@
     "F": {
      "contest": true,
      "tags": [
-      "implementation"
+      "implementation",
+      "ad hoc"
      ]
     },
     "G": {
