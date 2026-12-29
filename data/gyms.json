@@ -29,7 +29,10 @@
      ]
     },
     "G": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "bitmasks"
+     ]
     },
     "J": {
      "contest": true
