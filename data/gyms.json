@@ -37,7 +37,8 @@
     "J": {
      "contest": true,
      "tags": [
-      "greedy"
+      "greedy",
+      "implementation"
      ]
     },
     "K": {
