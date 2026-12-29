@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798583800,
+ "updatedAt": 1798588190,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1499,7 +1499,8 @@
     [1798492848,1512,"D",1200,"Corrupted Array"],
     [1798546675,1406,"B",1200,"Maximum Product"],
     [1798549142,1409,"C",1200,"Yet Another Array Restoration"],
-    [1798580664,1792,"B",1200,"Stand-up Comedian"]
+    [1798580664,1792,"B",1200,"Stand-up Comedian"],
+    [1798584330,2091,"D",1200,"Place of the Olympiad"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
