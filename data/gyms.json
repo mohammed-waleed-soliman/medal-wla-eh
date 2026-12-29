@@ -42,7 +42,10 @@
      ]
     },
     "K": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "greedy"
+     ]
     },
     "L": {
      "contest": true
