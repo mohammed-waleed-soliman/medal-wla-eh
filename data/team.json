@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798566328,
+ "updatedAt": 1798567881,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1797,7 +1797,9 @@
     [1798553573,1742,"C",900,"Stripes"],
     [1798555016,1326,"B",900,"Maximums"],
     [1798557734,1941,"C",900,"Rudolf and the Ugly String"],
-    [1798560081,598,"A",900,"Tricky Sum"]
+    [1798560081,598,"A",900,"Tricky Sum"],
+    [1798566800,275,"A",900,"Lights Out"],
+    [1798567824,1335,"B",900,"Construct the String"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
