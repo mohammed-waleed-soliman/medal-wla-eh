@@ -11,6 +11,12 @@
    "iter": 600000,
    "iv": "WrqSpxk4o1D5kmV0",
    "ct": "wGQoZHbMPczwQEhP0o0V7P3gSOZD8SIiJS+Ruurg4ahKnh41RTYsjOH+i5pNYCb5"
+  },
+  "solaf": {
+   "salt": "qfFiS2hnv0nk7k4ideUkww==",
+   "iter": 600000,
+   "iv": "dANPvZ4Yz76O3c3m",
+   "ct": "BeGMoDw0jvZFfMfwHdnlsB+wHkqJUp1dAE6EVjH3WC79F1Y/BF94nAeQFWS5IzQj"
   }
  },
  "token": {
