@@ -51,7 +51,10 @@
      "contest": true
     },
     "L": {
-     "contest": true
+     "contest": true,
+     "tags": [
+      "combinatorics"
+     ]
     }
    }
   }
