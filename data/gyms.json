@@ -12,6 +12,9 @@
     },
     "C": {
      "contest": true
+    },
+    "F": {
+     "contest": true
     }
    }
   }
