@@ -466,3 +466,15 @@ a.btn:hover { text-decoration: none; }
   background: var(--surface); color: var(--ink); font: inherit; font-size: 14px;
 }
 .gym-form > ol { padding-left: 20px; }
+
+/* ---------------------------------------------------------------- topics */
+.ptile .ptags { font-size: 10px; line-height: 1.2; color: var(--ink-2); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptile.dim { opacity: .3; }
+.ptopics { flex-basis: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.chip .x { border: 0; background: none; color: inherit; font-size: 15px; line-height: 1; padding: 0 0 0 2px; cursor: pointer; opacity: .7; }
+.chip .x:hover { opacity: 1; }
+.tagform { display: flex; gap: 6px; }
+.tagform input { height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; width: 200px; min-width: 0; }
+.topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.topics .chip .left { color: var(--wa); }
+.topics .chip.sel { outline: 2px solid var(--ink); outline-offset: 1px; }

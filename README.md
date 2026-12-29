@@ -28,7 +28,7 @@ Achievement icons are by Lorc, Delapouite and Carl Olsen from [game-icons.net](h
 
 ## Gyms
 
-The **Gyms** tab tracks team contests. Add a gym with its name, link and number of problems (from A), then click a problem to mark it as solved in the contest or upsolved by a member. Every problem not solved in the contest has to be upsolved by at least one of us. For Codeforces gym links, a problem accepted on any member's account counts as upsolved automatically.
+The **Gyms** tab tracks team contests. Add a gym with its name, link and number of problems (from A), then click a problem to mark it as solved in the contest or upsolved by a member, and to give it topics (dp, greedy, ...). The Topics list shows how many problems of each topic are left; click a topic to highlight its problems. Every problem not solved in the contest has to be upsolved by at least one of us. For Codeforces gym links, a problem accepted on any member's account counts as upsolved automatically.
 
 Gyms are saved in `data/gyms.json`, and the site writes it straight to the repository.
 

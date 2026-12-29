@@ -11,7 +11,7 @@ const signed = (n) => (n > 0 ? `+${fmtN(n)}` : fmtN(n));
 
 let C, T, S; // config, team data, sheets
 let STATS = null; // computed per render
-const ui = { sheet: {}, showSolved: false, gymSel: null, gymForm: null, gymBusy: false, gymMsg: '', authBusy: false, authMsg: '', liveAt: null, liveBusy: false, liveError: null };
+const ui = { sheet: {}, showSolved: false, gymSel: null, gymForm: null, gymBusy: false, gymMsg: '', gymTopic: null, authBusy: false, authMsg: '', liveAt: null, liveBusy: false, liveError: null };
 
 // ------------------------------------------------------------------- time
 
@@ -1113,7 +1113,7 @@ function gymState(g) {
     const e = g.problems?.[p] ?? {};
     const by = [...new Set([...(e.by ?? []), ...(auto[p] ?? [])])];
     const state = e.contest ? 'won' : by.length ? 'up' : 'left';
-    return { p, contest: !!e.contest, manual: e.by ?? [], auto: auto[p] ?? [], by, state };
+    return { p, contest: !!e.contest, manual: e.by ?? [], auto: auto[p] ?? [], by, state, tags: e.tags ?? [] };
   });
   const n = (s) => rows.filter((r) => r.state === s).length;
   return { rows, contest: n('won'), up: n('up'), left: n('left') };
@@ -1188,6 +1188,23 @@ function gymForm(g) {
   </form>`;
 }
 
+// Topic names suggested when tagging (Codeforces tag names), plus every topic already used.
+const TOPICS = ['implementation', 'math', 'greedy', 'dp', 'data structures', 'brute force', 'constructive algorithms', 'graphs',
+  'sortings', 'binary search', 'dfs and similar', 'trees', 'strings', 'number theory', 'combinatorics', 'two pointers', 'bitmasks',
+  'geometry', 'dsu', 'shortest paths', 'probabilities', 'divide and conquer', 'hashing', 'games', 'interactive', 'matrices',
+  'graph matchings', 'flows', 'string suffix structures', 'fft', 'ternary search', 'meet-in-the-middle', 'expression parsing',
+  'segment tree', 'prefix sums', 'bfs', 'topological sort', 'lca', 'sqrt decomposition', 'simulation', 'ad hoc'];
+const cleanTopic = (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 30);
+function allTopics() {
+  const m = new Map(); // topic -> { n, left, where: [{g, p}] }
+  for (const g of G.gyms ?? []) for (const r of gymState(g).rows) for (const t of r.tags) {
+    const e = m.get(t) ?? { n: 0, left: 0 };
+    e.n++; if (r.state === 'left') e.left++;
+    m.set(t, e);
+  }
+  return [...m.entries()].sort((a, b) => b[1].left - a[1].left || b[1].n - a[1].n || a[0].localeCompare(b[0]));
+}
+
 function gymCard(g, edit) {
   const s = gymState(g);
   const sel = ui.gymSel?.id === g.id ? ui.gymSel.p : null;
@@ -1196,10 +1213,12 @@ function gymCard(g, edit) {
     const dots = r.state === 'up' ? `<span class="dots">${r.by.map((id) => `<i style="background:var(--m${idx(id) + 1})" title="${esc(C.members[idx(id)]?.name)}"></i>`).join('')}</span>` : '';
     const label = r.state === 'won' ? 'contest' : r.state === 'up' ? 'upsolved' : 'to do';
     const tip = r.state === 'up' ? `Upsolved by ${listJoin(r.by.map((id) => C.members[idx(id)]?.name))}` : r.state === 'won' ? 'Solved in the contest' : 'Not solved yet';
-    const inner = `<b>${r.p}</b><span class="st">${label}</span>${dots}`;
+    const inner = `<b>${r.p}</b><span class="st">${label}</span>${dots}${r.tags.length ? `<span class="ptags">${r.tags.map(esc).join(', ')}</span>` : ''}`;
+    const fullTip = esc(tip + (r.tags.length ? `. Topics: ${r.tags.join(', ')}` : ''));
+    const dim = ui.gymTopic && !r.tags.includes(ui.gymTopic) ? ' dim' : '';
     return edit
-      ? `<button type="button" class="ptile ${r.state} ${sel === r.p ? 'sel' : ''}" data-gym-p="${esc(g.id)}|${r.p}" title="${esc(tip)}">${inner}</button>`
-      : `<a class="ptile ${r.state}" href="${esc(safeUrl(gymProblemUrl(g, r.p)))}" target="_blank" rel="noopener" title="${esc(tip)}">${inner}</a>`;
+      ? `<button type="button" class="ptile ${r.state}${dim} ${sel === r.p ? 'sel' : ''}" data-gym-p="${esc(g.id)}|${r.p}" title="${fullTip}">${inner}</button>`
+      : `<a class="ptile ${r.state}${dim}" href="${esc(safeUrl(gymProblemUrl(g, r.p)))}" target="_blank" rel="noopener" title="${fullTip}">${inner}</a>`;
   }).join('');
   let editor = '';
   if (edit && sel) {
@@ -1211,7 +1230,12 @@ function gymCard(g, edit) {
         const auto = r.auto.includes(m.id), on = auto || r.manual.includes(m.id);
         return `<button type="button" class="chip ${on ? 'on' : ''}" style="--mc:var(--m${i + 1})" data-gym-toggle="${esc(g.id)}|${r.p}|${m.id}" ${auto || ui.gymBusy ? 'disabled' : ''} ${auto ? 'title="Accepted on Codeforces"' : ''}><span class="swatch" style="background:var(--m${i + 1})"></span>${esc(m.name)}${auto ? ' (Codeforces)' : ''}</button>`;
       }).join('')}
-      <span class="spacer"></span><button type="button" class="btn" data-gym-p="${esc(g.id)}|${r.p}">Close</button></div>`;
+      <span class="spacer"></span><button type="button" class="btn" data-gym-p="${esc(g.id)}|${r.p}">Close</button>
+      <div class="ptopics"><span class="cap">Topics</span>
+        ${r.tags.map((t) => `<span class="chip on">${esc(t)}<button type="button" class="x" data-gym-untag="${esc(g.id)}|${r.p}|${esc(t)}" title="Remove ${esc(t)}" aria-label="Remove ${esc(t)}" ${ui.gymBusy ? 'disabled' : ''}>&times;</button></span>`).join('')}
+        <form class="tagform" data-gym-tags="${esc(g.id)}|${r.p}"><input name="tag" list="topic-list" placeholder="dp, greedy" maxlength="120" autocomplete="off"><button class="btn" ${ui.gymBusy ? 'disabled' : ''}>Add</button></form>
+      </div></div>
+      <datalist id="topic-list">${[...new Set([...allTopics().map(([t]) => t), ...TOPICS])].map((t) => `<option value="${esc(t)}">`).join('')}</datalist>`;
   }
   return `<div class="panel gym">
     <div class="gym-h"><a class="gname" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">${esc(g.name)}</a>
@@ -1236,8 +1260,25 @@ function viewGyms() {
     : `<a class="btn" href="#/login">Log in to edit</a><span class="cap">Anyone can view. Log in with your Codeforces handle to add gyms and mark problems.</span>`}</div>
   ${ui.gymMsg ? `<div class="cap gym-msg">${esc(ui.gymMsg)}</div>` : ''}
   ${ui.gymForm === 'new' ? gymForm(null) : ''}
+  ${(() => {
+    const tp = allTopics();
+    if (!tp.length) return '';
+    return `<section class="sec"><div class="sec-h"><h2>Topics</h2><span class="cap">Problems per topic across all gyms, most left to upsolve first. Click one to highlight its problems.</span></div>
+      <div class="topics">${tp.map(([t, v]) => `<button type="button" class="chip ${ui.gymTopic === t ? 'sel' : ''} ${v.left ? 'has-left' : ''}" data-gym-topic="${esc(t)}">${esc(t)} <span class="mono">${v.n}</span>${v.left ? ` <span class="left mono">${v.left} left</span>` : ''}</button>`).join('')}</div></section>`;
+  })()}
   <div class="gyms">${gyms.map((g) => gymCard(g, edit)).join('') || '<div class="panel empty">No gyms yet.</div>'}</div>
   <p class="cap">Green: solved in the contest. Dots: who upsolved it. Red: still to do. For Codeforces gyms, a problem accepted on any of our accounts is marked as upsolved automatically.</p>`;
+}
+
+function gymEditProblem(d, id, p, edit) {
+  const g = (d.gyms ?? []).find((x) => x.id === id);
+  if (!g) throw new Error('That gym was deleted by someone else.');
+  const e2 = ((g.problems ??= {})[p] ??= {});
+  edit(e2);
+  if (!e2.contest) delete e2.contest;
+  if (!e2.by?.length) delete e2.by;
+  if (!e2.tags?.length) delete e2.tags;
+  if (!Object.keys(e2).length) delete g.problems[p];
 }
 
 async function gymClick(e) {
@@ -1259,19 +1300,19 @@ async function gymClick(e) {
     render();
     return true;
   }
+  if ((el = t('[data-gym-topic]'))) { ui.gymTopic = ui.gymTopic === el.dataset.gymTopic ? null : el.dataset.gymTopic; render(); return true; }
+  if ((el = t('[data-gym-untag]'))) {
+    const [id, p, tag] = el.dataset.gymUntag.split('|');
+    await gymSave(`${G.gyms.find((x) => x.id === id)?.name} ${p}: remove topic ${tag}`, (d) => gymEditProblem(d, id, p, (e2) => { e2.tags = (e2.tags ?? []).filter((x) => x !== tag); }));
+    return true;
+  }
   if ((el = t('[data-gym-toggle]'))) {
     const [id, p, what] = el.dataset.gymToggle.split('|');
     const name = G.gyms.find((x) => x.id === id)?.name;
-    await gymSave(`${name} ${p}`, (d) => {
-      const g = (d.gyms ?? []).find((x) => x.id === id);
-      if (!g) throw new Error('That gym was deleted by someone else.');
-      const e2 = ((g.problems ??= {})[p] ??= {});
+    await gymSave(`${name} ${p}`, (d) => gymEditProblem(d, id, p, (e2) => {
       if (what === 'contest') e2.contest = !e2.contest;
       else { const by = new Set(e2.by ?? []); by.has(what) ? by.delete(what) : by.add(what); e2.by = [...by]; }
-      if (!e2.contest) delete e2.contest;
-      if (!e2.by?.length) delete e2.by;
-      if (!Object.keys(e2).length) delete g.problems[p];
-    });
+    }));
     return true;
   }
   return false;
@@ -1280,6 +1321,17 @@ async function gymClick(e) {
 async function gymSubmit(e) {
   const f = e.target;
   if (await authSubmit(e)) return;
+  if (f.matches('[data-gym-tags]')) {
+    e.preventDefault();
+    const [id, p] = f.dataset.gymTags.split('|');
+    const add = f.tag.value.split(',').map(cleanTopic).filter(Boolean);
+    if (!add.length) return;
+    f.tag.value = '';
+    await gymSave(`${G.gyms.find((x) => x.id === id)?.name} ${p}: topics ${add.join(', ')}`, (d) => gymEditProblem(d, id, p, (e2) => {
+      e2.tags = [...new Set([...(e2.tags ?? []), ...add])].slice(0, 10);
+    }));
+    return;
+  }
   if (!f.matches('[data-gym-form]')) return;
   e.preventDefault();
   const id = f.dataset.gymForm;
@@ -1319,7 +1371,7 @@ function render() {
   else if (r === '#/login') html = viewLogin();
   else html = viewArena(STATS);
   // Keep what was typed in a form when the page re-renders (the live refresh runs every 5 minutes).
-  const inputKey = (i) => `${i.closest('form').dataset.gymForm ?? i.closest('form').dataset.auth}:${i.name}`;
+  const inputKey = (i) => { const d = i.closest('form').dataset; return `${d.gymForm ?? d.auth ?? d.gymTags}:${i.name}`; };
   const kept = new Map([...document.querySelectorAll('#app form input')].map((i) => [inputKey(i), i.value]));
   const focus = document.activeElement?.closest?.('#app form') ? inputKey(document.activeElement) : null;
   $('#app').innerHTML = html;
@@ -1338,7 +1390,7 @@ function render() {
 document.addEventListener('submit', gymSubmit);
 document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-logout],[data-remove-login]')) { await authClick(e); return; }
-  if (e.target.closest('[data-gym-add],[data-gym-cancel],[data-gym-edit],[data-gym-delete],[data-gym-p],[data-gym-toggle]')) { await gymClick(e); return; }
+  if (e.target.closest('[data-gym-add],[data-gym-cancel],[data-gym-edit],[data-gym-delete],[data-gym-p],[data-gym-toggle],[data-gym-topic],[data-gym-untag]')) { await gymClick(e); return; }
   if (e.target.closest('[data-toggle-solved]')) {
     ui.showSolved = !ui.showSolved;
     render();
