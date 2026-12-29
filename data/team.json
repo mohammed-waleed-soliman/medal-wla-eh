@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798539435,
+ "updatedAt": 1798564125,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1427,12 +1427,12 @@
     [1796928870,489,"B",1200,"BerSU Ball"],
     [1796933392,327,"A",1200,"Flipping Game"],
     [1796935550,1857,"C",1200,"Assembly via Minimums"],
-    [1797000475,2295,"A",null,"Keys and Lockers"],
-    [1797000817,2295,"B",null,"Banana Boxes"],
-    [1797002172,2295,"C",null,"Tedious Problem"],
-    [1797002963,2295,"D",null,"Big Jumps"],
-    [1797004943,2295,"E",null,"Division Path"],
-    [1797008387,2295,"F",null,"Monkey Jumps"],
+    [1797000475,2295,"A",800,"Keys and Lockers"],
+    [1797000817,2295,"B",800,"Banana Boxes"],
+    [1797002172,2295,"C",900,"Tedious Problem"],
+    [1797002963,2295,"D",1100,"Big Jumps"],
+    [1797004943,2295,"E",1300,"Division Path"],
+    [1797008387,2295,"F",1800,"Monkey Jumps"],
     [1797018619,2035,"A",800,"Sliding"],
     [1797022296,1167,"B",1400,"Lost Numbers"],
     [1797023224,1343,"C",1200,"Alternating Subsequence"],
@@ -1496,7 +1496,9 @@
     [1798489219,1369,"B",1200,"AccurateLee"],
     [1798489705,1221,"C",1200,"Perfect Team"],
     [1798490972,2126,"D",1200,"This Is the Last Time"],
-    [1798492848,1512,"D",1200,"Corrupted Array"]
+    [1798492848,1512,"D",1200,"Corrupted Array"],
+    [1798546675,1406,"B",1200,"Maximum Product"],
+    [1798549142,1409,"C",1200,"Yet Another Array Restoration"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -1718,9 +1720,9 @@
     [1796918083,1452,"C",800,"Two Brackets"],
     [1796919484,1579,"E1",1000,"Permutation Minimization by Deque"],
     [1796932873,706,"B",1100,"Interesting drink"],
-    [1797000813,2295,"A",null,"Keys and Lockers"],
-    [1797002236,2295,"B",null,"Banana Boxes"],
-    [1797009398,2295,"C",null,"Tedious Problem"],
+    [1797000813,2295,"A",800,"Keys and Lockers"],
+    [1797002236,2295,"B",800,"Banana Boxes"],
+    [1797009398,2295,"C",900,"Tedious Problem"],
     [1797015924,1971,"B",800,"Different String"],
     [1797354642,1609,"A",900,"Divide and Multiply"],
     [1797792412,1829,"D",1000,"Gold Rush"],
@@ -1787,7 +1789,15 @@
     [1798382252,1462,"C",900,"Unique Number"],
     [1798382964,1971,"C",900,"Clock and Strings"],
     [1798384199,1354,"A",900,"Alarm Clock"],
-    [1798480924,451,"A",900,"Game With Sticks"]
+    [1798480924,451,"A",900,"Game With Sticks"],
+    [1798546890,977,"B",900,"Two-gram"],
+    [1798548409,26,"A",900,"Almost Prime"],
+    [1798548926,1985,"D",900,"Manhattan Circle"],
+    [1798549520,556,"A",900,"Case of the Zeros and Ones"],
+    [1798553573,1742,"C",900,"Stripes"],
+    [1798555016,1326,"B",900,"Maximums"],
+    [1798557734,1941,"C",900,"Rudolf and the Ugly String"],
+    [1798560081,598,"A",900,"Tricky Sum"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2569,10 +2579,10 @@
     [1796918241,100135,"D",null,"D"],
     [1796918896,100135,"E",null,"E"],
     [1796921067,100135,"F",null,"F"],
-    [1797000645,2295,"A",null,"Keys and Lockers"],
-    [1797001177,2295,"B",null,"Banana Boxes"],
-    [1797002837,2295,"C",null,"Tedious Problem"],
-    [1797004260,2295,"D",null,"Big Jumps"],
+    [1797000645,2295,"A",800,"Keys and Lockers"],
+    [1797001177,2295,"B",800,"Banana Boxes"],
+    [1797002837,2295,"C",900,"Tedious Problem"],
+    [1797004260,2295,"D",1100,"Big Jumps"],
     [1797015822,1682,"A",800,"Palindromic Indices"],
     [1797016354,38,"A",800,"Army"],
     [1797017847,401,"A",800,"Vanya and Cards"],
@@ -2581,18 +2591,18 @@
     [1797772294,2278,"D",1200,"Lock and Unlock"],
     [1797790357,2285,"C",1400,"Max Substitution"],
     [1797878694,2238,"B",900,"Crimson Triples"],
-    [1797950352,2304,"A",null,"Tired Knights"],
-    [1797951179,2304,"B",null,"The Last Piece"],
-    [1797953345,2304,"C",null,"Minimum Difference"],
-    [1797955435,2304,"D",null,"Ooowl"],
-    [1797958370,2304,"E",null,"One-Step Shuffle"],
-    [1797962420,2304,"F1",null,"Monkey on Trees (Easy Version)"],
-    [1798124532,2305,"A",null,"Quiet-Hour Alarm"],
-    [1798125164,2305,"B",null,"Stable Wall"],
-    [1798128294,2305,"C",null,"Who Clapped?"],
-    [1798131193,2305,"D",null,"Separate Lily Pads"],
-    [1798140097,2305,"E",null,"No Trace"],
-    [1798142530,2305,"F",null,"Tour Guides"],
+    [1797950352,2304,"A",800,"Tired Knights"],
+    [1797951179,2304,"B",800,"The Last Piece"],
+    [1797953345,2304,"C",900,"Minimum Difference"],
+    [1797955435,2304,"D",1100,"Ooowl"],
+    [1797958370,2304,"E",1300,"One-Step Shuffle"],
+    [1797962420,2304,"F1",1400,"Monkey on Trees (Easy Version)"],
+    [1798124532,2305,"A",800,"Quiet-Hour Alarm"],
+    [1798125164,2305,"B",800,"Stable Wall"],
+    [1798128294,2305,"C",1000,"Who Clapped?"],
+    [1798131193,2305,"D",1300,"Separate Lily Pads"],
+    [1798140097,2305,"E",1400,"No Trace"],
+    [1798142530,2305,"F",1600,"Tour Guides"],
     [1798220590,2117,"E",1600,"Lost Soul"],
     [1798270630,106670,"A",null,"HCPC Balloons"],
     [1798271768,106670,"F",null,"Two Thousand Years Later"],
@@ -2602,9 +2612,9 @@
     [1798280737,106670,"K",null,"Hot Summer Days"],
     [1798284433,106670,"C",null,"The Robbery of Ahl Homs"],
     [1798288060,106670,"L",null,"Beautiful Pairs"],
-    [1798297039,2300,"A",null,"Blue Candies Only"],
-    [1798297737,2300,"B",null,"Fish Love Bottle"],
-    [1798484172,2300,"D",null,"As for Me, I Like Myself Very Much"]
+    [1798297039,2300,"A",800,"Blue Candies Only"],
+    [1798297737,2300,"B",900,"Fish Love Bottle"],
+    [1798484172,2300,"D",1500,"As for Me, I Like Myself Very Much"]
    ]
   },
   "rating": {
@@ -2705,12 +2715,6 @@
   },
   "upcoming": [
    {
-    "id": 2301,
-    "name": "Good Bye 2026",
-    "start": 1798554900,
-    "duration": 10800
-   },
-   {
     "id": 2306,
     "name": "Hello 2027",
     "start": 1799159700,
@@ -2718,8 +2722,14 @@
    },
    {
     "id": 2307,
-    "name": "Codeforces Round (Div. 2)",
+    "name": "Codeforces Round 1145 (Div. 2)",
     "start": 1799332500,
+    "duration": 7200
+   },
+   {
+    "id": 2308,
+    "name": "Educational Codeforces Round 198 (Rated for Div. 2)",
+    "start": 1799764500,
     "duration": 7200
    }
   ]
