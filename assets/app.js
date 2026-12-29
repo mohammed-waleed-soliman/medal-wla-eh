@@ -960,7 +960,7 @@ async function authRun(work) {
 }
 
 function checkPw(pw, pw2) {
-  if (pw.length < 10) throw new Error('Use a password of at least 10 characters.');
+  if (pw.length < 4) throw new Error("Use a password of at least 4 characters.");
   if (pw2 !== undefined && pw !== pw2) throw new Error('The two passwords are different.');
 }
 
@@ -1044,8 +1044,8 @@ const tokenSteps = () => `<ol class="small">
   <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>. Set the expiration as long as you like.</li>
   <li>Repository access: <b>Only select repositories</b>, choose <code>${esc(C.repo)}</code>.</li>
   <li>Permissions: <b>Contents</b>, Read and write. Generate it and paste it here.</li></ol>`;
-const pwFields = (label = 'Password') => `<label>${label}<input name="password" type="password" required minlength="10" autocomplete="new-password"></label>
-  <label>Repeat it<input name="password2" type="password" required minlength="10" autocomplete="new-password"></label>`;
+const pwFields = (label = 'Password') => `<label>${label}<input name="password" type="password" required minlength="4" autocomplete="new-password"></label>
+  <label>Repeat it<input name="password2" type="password" required minlength="4" autocomplete="new-password"></label>`;
 
 function viewLogin() {
   const busy = ui.authBusy ? 'disabled' : '';
@@ -1075,7 +1075,7 @@ function viewLogin() {
         <td style="text-align:right">${U.users?.[x.id] && x.id !== m.id ? `<button type="button" class="btn danger" data-remove-login="${x.id}" ${busy}>Remove</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
       <form class="panel gym-form" data-auth="member">
         <label class="short">Member<select name="member">${C.members.filter((x) => x.id !== m.id).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label>
-        <label>New password for them<input name="password" type="text" required minlength="10" autocomplete="off"></label>
+        <label>New password for them<input name="password" type="text" required minlength="4" autocomplete="off"></label>
         <div class="row"><button class="btn primary" ${busy}>Create or reset login</button></div>
         <p class="cap">Give the password to them privately. They can change it after logging in.</p>
       </form>

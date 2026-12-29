@@ -40,7 +40,7 @@ Everyone logs in with their Codeforces handle and a password (the button at the 
 - **Teammates:** the captain creates or resets their passwords on the same page. Each member can change their own password.
 - **Token expired:** the captain pastes a new one there. Nobody needs a new password.
 
-How it works: `data/users.json` stores the GitHub token encrypted with a random team key, and that key encrypted once per member with their password (PBKDF2, 600,000 rounds, AES-GCM). The file is public, so use long passwords: anyone who guesses one could edit the repository's files. A new login works for others about 2 minutes after it is saved, once the site redeploys.
+How it works: `data/users.json` stores the GitHub token encrypted with a random team key, and that key encrypted once per member with their password (PBKDF2, 600,000 rounds, AES-GCM). The file is public, so longer passwords are safer: anyone who guesses one could edit the repository's files. The minimum is 4 characters. A new login works for others about 2 minutes after it is saved, once the site redeploys.
 
 ## One-time setup (free)
 
