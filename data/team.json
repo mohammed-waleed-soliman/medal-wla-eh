@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798588190,
+ "updatedAt": 1798604495,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1500,7 +1500,11 @@
     [1798546675,1406,"B",1200,"Maximum Product"],
     [1798549142,1409,"C",1200,"Yet Another Array Restoration"],
     [1798580664,1792,"B",1200,"Stand-up Comedian"],
-    [1798584330,2091,"D",1200,"Place of the Olympiad"]
+    [1798584330,2091,"D",1200,"Place of the Olympiad"],
+    [1798593401,1334,"A",1200,"Level Statistics"],
+    [1798595904,903,"C",1200,"Boxes Packing"],
+    [1798596888,1598,"C",1200,"Delete Two Elements"],
+    [1798597082,1933,"D",1200,"Turtle Tenacity: Continual Mods"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -2743,8 +2747,8 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 375,
-     "Easy": 133,
+     "All": 376,
+     "Easy": 134,
      "Medium": 196,
      "Hard": 46
     },
@@ -2780,7 +2784,8 @@
      [1797904029,"delete-and-earn","Delete and Earn","2222204339"],
      [1798159865,"bulb-switcher-ii","Bulb Switcher II","2224276650"],
      [1798160697,"minimum-falling-path-sum","Minimum Falling Path Sum","2224278752"],
-     [1798243724,"toggle-light-bulbs","Toggle Light Bulbs","2224838585"]
+     [1798243724,"toggle-light-bulbs","Toggle Light Bulbs","2224838585"],
+     [1798593959,"kth-distinct-string-in-an-array","Kth Distinct String in an Array","2227776927"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2841,7 +2846,8 @@
      "2026-12-26": ["toggle-light-bulbs","Toggle Light Bulbs",0],
      "2026-12-27": ["traffic-signal-color","Traffic Signal Color",0],
      "2026-12-28": ["minimum-lights-to-illuminate-a-road","Minimum Lights to Illuminate a Road",0],
-     "2026-12-29": ["maximum-profit-from-valid-topological-order-in-dag","Maximum Profit from Valid Topological Order in DAG",1]
+     "2026-12-29": ["maximum-profit-from-valid-topological-order-in-dag","Maximum Profit from Valid Topological Order in DAG",1],
+     "2026-12-30": ["kth-distinct-string-in-an-array","Kth Distinct String in an Array",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2916,7 +2922,8 @@
      "toggle-light-bulbs": 0,
      "traffic-signal-color": 0,
      "minimum-lights-to-illuminate-a-road": 0,
-     "maximum-profit-from-valid-topological-order-in-dag": 1
+     "maximum-profit-from-valid-topological-order-in-dag": 1,
+     "kth-distinct-string-in-an-array": 0
     }
    },
    "atcoder": {
