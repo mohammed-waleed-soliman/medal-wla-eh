@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798632310,
+ "updatedAt": 1798660055,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1504,7 +1504,15 @@
     [1798593401,1334,"A",1200,"Level Statistics"],
     [1798595904,903,"C",1200,"Boxes Packing"],
     [1798596888,1598,"C",1200,"Delete Two Elements"],
-    [1798597082,1933,"D",1200,"Turtle Tenacity: Continual Mods"]
+    [1798597082,1933,"D",1200,"Turtle Tenacity: Continual Mods"],
+    [1798642047,1925,"B",1200,"A Balanced Problemset?"],
+    [1798642939,1747,"C",1200,"Swap Game"],
+    [1798646350,1922,"B",1200,"Forming Triangles"],
+    [1798647961,1907,"C",1200,"Removal of Unattractive Pairs"],
+    [1798648255,27,"A",1200,"Next Test"],
+    [1798649605,1989,"B",1200,"Substring and Subsequence"],
+    [1798657119,1954,"C",1200,"Long Multiplication"],
+    [1798658274,2092,"C",1200,"Asuna and the Mosquitoes"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -1805,7 +1813,11 @@
     [1798557734,1941,"C",900,"Rudolf and the Ugly String"],
     [1798560081,598,"A",900,"Tricky Sum"],
     [1798566800,275,"A",900,"Lights Out"],
-    [1798567824,1335,"B",900,"Construct the String"]
+    [1798567824,1335,"B",900,"Construct the String"],
+    [1798637343,567,"A",900,"Lineland Mail"],
+    [1798644418,1650,"B",900,"DIV + MOD"],
+    [1798649419,1972,"B",900,"Coin Games"],
+    [1798651720,1714,"A",900,"Everyone Loves to Sleep"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
