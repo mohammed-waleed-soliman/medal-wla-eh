@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798660055,
+ "updatedAt": 1798677990,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1512,7 +1512,10 @@
     [1798648255,27,"A",1200,"Next Test"],
     [1798649605,1989,"B",1200,"Substring and Subsequence"],
     [1798657119,1954,"C",1200,"Long Multiplication"],
-    [1798658274,2092,"C",1200,"Asuna and the Mosquitoes"]
+    [1798658274,2092,"C",1200,"Asuna and the Mosquitoes"],
+    [1798663640,1559,"C",1200,"Mocha and Hiking"],
+    [1798671806,1294,"B",1200,"Collecting Packages"],
+    [1798672686,1514,"B",1200,"AND 0, Sum Big"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -2759,9 +2762,9 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 376,
+     "All": 377,
      "Easy": 134,
-     "Medium": 196,
+     "Medium": 197,
      "Hard": 46
     },
     "accepted": [
@@ -2797,7 +2800,9 @@
      [1798159865,"bulb-switcher-ii","Bulb Switcher II","2224276650"],
      [1798160697,"minimum-falling-path-sum","Minimum Falling Path Sum","2224278752"],
      [1798243724,"toggle-light-bulbs","Toggle Light Bulbs","2224838585"],
-     [1798593959,"kth-distinct-string-in-an-array","Kth Distinct String in an Array","2227776927"]
+     [1798593959,"kth-distinct-string-in-an-array","Kth Distinct String in an Array","2227776927"],
+     [1798675413,"find-center-of-star-graph","Find Center of Star Graph","2228498585"],
+     [1798677695,"minimum-number-of-operations-to-make-x-and-y-equal","Minimum Number of Operations to Make X and Y Equal","2228506381"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2859,7 +2864,8 @@
      "2026-12-27": ["traffic-signal-color","Traffic Signal Color",0],
      "2026-12-28": ["minimum-lights-to-illuminate-a-road","Minimum Lights to Illuminate a Road",0],
      "2026-12-29": ["maximum-profit-from-valid-topological-order-in-dag","Maximum Profit from Valid Topological Order in DAG",1],
-     "2026-12-30": ["kth-distinct-string-in-an-array","Kth Distinct String in an Array",0]
+     "2026-12-30": ["kth-distinct-string-in-an-array","Kth Distinct String in an Array",0],
+     "2026-12-31": ["find-center-of-star-graph","Find Center of Star Graph",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2935,7 +2941,9 @@
      "traffic-signal-color": 0,
      "minimum-lights-to-illuminate-a-road": 0,
      "maximum-profit-from-valid-topological-order-in-dag": 1,
-     "kth-distinct-string-in-an-array": 0
+     "kth-distinct-string-in-an-array": 0,
+     "find-center-of-star-graph": 0,
+     "minimum-number-of-operations-to-make-x-and-y-equal": 1
     }
    },
    "atcoder": {
