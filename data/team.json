@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798702522,
+ "updatedAt": 1798732461,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1821,7 +1821,9 @@
     [1798637343,567,"A",900,"Lineland Mail"],
     [1798644418,1650,"B",900,"DIV + MOD"],
     [1798649419,1972,"B",900,"Coin Games"],
-    [1798651720,1714,"A",900,"Everyone Loves to Sleep"]
+    [1798651720,1714,"A",900,"Everyone Loves to Sleep"],
+    [1798715695,1238,"A",900,"Prime Subtraction"],
+    [1798717126,1697,"B",900,"Promo"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
