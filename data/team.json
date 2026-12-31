@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798732461,
+ "updatedAt": 1798753197,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -15,7 +15,7 @@
     "maxRating": 1036,
     "rank": "newbie",
     "maxRank": "newbie",
-    "avatar": "https://userpic.codeforces.org/5799676/title/e1da7a678d11b8e2.jpg"
+    "avatar": "https://userpic.codeforces.org/5799676/title/6e3190a3720a8ed4.jpg"
    },
    "youssef_hany": {
     "rating": 1265,
@@ -1402,7 +1402,7 @@
     [1796481196,1993,"B",1100,"Parity and Sum"],
     [1796481464,2294,"A",800,"Domino String"],
     [1796484434,2294,"C",1200,"Double Split Experiment"],
-    [1796487232,2294,"D",1700,"Drama"],
+    [1796487232,2294,"D",1800,"Drama"],
     [1796487700,2294,"B",800,"Koshary II"],
     [1796513709,2060,"D",1100,"Subtract Min Sort"],
     [1796516151,1948,"B",1100,"Array Fix"],
@@ -1432,7 +1432,7 @@
     [1797002172,2295,"C",900,"Tedious Problem"],
     [1797002963,2295,"D",1100,"Big Jumps"],
     [1797004943,2295,"E",1300,"Division Path"],
-    [1797008387,2295,"F",1800,"Monkey Jumps"],
+    [1797008387,2295,"F",1900,"Monkey Jumps"],
     [1797018619,2035,"A",800,"Sliding"],
     [1797022296,1167,"B",1400,"Lost Numbers"],
     [1797023224,1343,"C",1200,"Alternating Subsequence"],
@@ -1516,7 +1516,8 @@
     [1798663640,1559,"C",1200,"Mocha and Hiking"],
     [1798671806,1294,"B",1200,"Collecting Packages"],
     [1798672686,1514,"B",1200,"AND 0, Sum Big"],
-    [1798682574,217,"A",1200,"Ice Skating"]
+    [1798682574,217,"A",1200,"Ice Skating"],
+    [1798732771,2050,"C",1200,"Uninteresting Number"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -1823,7 +1824,9 @@
     [1798649419,1972,"B",900,"Coin Games"],
     [1798651720,1714,"A",900,"Everyone Loves to Sleep"],
     [1798715695,1238,"A",900,"Prime Subtraction"],
-    [1798717126,1697,"B",900,"Promo"]
+    [1798717126,1697,"B",900,"Promo"],
+    [1798737626,460,"A",900,"Vasya and Socks"],
+    [1798746947,1915,"D",900,"Unnatural Language Processing"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
@@ -2515,7 +2518,7 @@
     [1788813220,2247,"B",900,"Yet Another Constructive"],
     [1788813690,2254,"C1",1000,"Marenol (easy version)"],
     [1788814872,2255,"A",1200,"Hot Potatoes at the Fairy Warehouse"],
-    [1788818336,2248,"D",1400,"Good Pair Queries"],
+    [1788818336,2248,"D",1500,"Good Pair Queries"],
     [1788878232,105884,"J",null,"LCM Factorization"],
     [1788898190,2258,"B1",900,"Carrot Chopdown (Easy Version)"],
     [1788899276,2259,"C",1000,"101"],
@@ -2546,15 +2549,15 @@
     [1791564060,2266,"C",1000,"AND, OR, Sort!"],
     [1791566734,2267,"C",1200,"GCD Treasury"],
     [1791744664,2274,"A",800,"The Projections of Paco"],
-    [1791748381,2274,"B",1100,"Prefix"],
-    [1791753785,2274,"C",1300,"Lavencia Oranges"],
+    [1791748381,2274,"B",1200,"Prefix"],
+    [1791753785,2274,"C",1400,"Lavencia Oranges"],
     [1791899567,1553,"C",1200,"Penalty"],
     [1791900383,550,"B",1400,"Preparing Olympiad"],
     [1791900811,1829,"D",1000,"Gold Rush"],
     [1791902001,476,"B",1300,"Dreamoon and WiFi"],
-    [1793026917,2272,"A",800,"Maximize One MEX"],
+    [1793026917,2272,"A",900,"Maximize One MEX"],
     [1793030006,2272,"B",1000,"Frogs Jump"],
-    [1793031635,2272,"C",1300,"Yet Another Black Cell Problem"],
+    [1793031635,2272,"C",1400,"Yet Another Black Cell Problem"],
     [1793119278,581,"D",1700,"Three Logos"],
     [1793196687,1256,"A",1000,"Payment Without Change"],
     [1793200449,1040,"A",1000,"Palindrome Dance"],
@@ -2620,9 +2623,9 @@
     [1797950352,2304,"A",800,"Tired Knights"],
     [1797951179,2304,"B",800,"The Last Piece"],
     [1797953345,2304,"C",900,"Minimum Difference"],
-    [1797955435,2304,"D",1100,"Ooowl"],
-    [1797958370,2304,"E",1300,"One-Step Shuffle"],
-    [1797962420,2304,"F1",1400,"Monkey on Trees (Easy Version)"],
+    [1797955435,2304,"D",1200,"Ooowl"],
+    [1797958370,2304,"E",1400,"One-Step Shuffle"],
+    [1797962420,2304,"F1",1500,"Monkey on Trees (Easy Version)"],
     [1798124532,2305,"A",800,"Quiet-Hour Alarm"],
     [1798125164,2305,"B",800,"Stable Wall"],
     [1798128294,2305,"C",1000,"Who Clapped?"],
@@ -2640,7 +2643,7 @@
     [1798288060,106670,"L",null,"Beautiful Pairs"],
     [1798297039,2300,"A",800,"Blue Candies Only"],
     [1798297737,2300,"B",900,"Fish Love Bottle"],
-    [1798484172,2300,"D",1500,"As for Me, I Like Myself Very Much"]
+    [1798484172,2300,"D",1600,"As for Me, I Like Myself Very Much"]
    ]
   },
   "rating": {
