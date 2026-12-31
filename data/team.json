@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798677990,
+ "updatedAt": 1798702522,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1515,7 +1515,8 @@
     [1798658274,2092,"C",1200,"Asuna and the Mosquitoes"],
     [1798663640,1559,"C",1200,"Mocha and Hiking"],
     [1798671806,1294,"B",1200,"Collecting Packages"],
-    [1798672686,1514,"B",1200,"AND 0, Sum Big"]
+    [1798672686,1514,"B",1200,"AND 0, Sum Big"],
+    [1798682574,217,"A",1200,"Ice Skating"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
