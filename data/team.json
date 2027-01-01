@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798797515,
+ "updatedAt": 1798826272,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1829,7 +1829,9 @@
     [1798715695,1238,"A",900,"Prime Subtraction"],
     [1798717126,1697,"B",900,"Promo"],
     [1798737626,460,"A",900,"Vasya and Socks"],
-    [1798746947,1915,"D",900,"Unnatural Language Processing"]
+    [1798746947,1915,"D",900,"Unnatural Language Processing"],
+    [1798815914,2060,"C",900,"Game of Mathletes"],
+    [1798817025,1921,"C",900,"Sending Messages"]
    ],
    "youssef_hany": [
     [1703877315,1804,"A",800,"Lame King"],
