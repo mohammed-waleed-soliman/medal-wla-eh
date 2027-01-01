@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798753197,
+ "updatedAt": 1798770039,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -1517,7 +1517,10 @@
     [1798671806,1294,"B",1200,"Collecting Packages"],
     [1798672686,1514,"B",1200,"AND 0, Sum Big"],
     [1798682574,217,"A",1200,"Ice Skating"],
-    [1798732771,2050,"C",1200,"Uninteresting Number"]
+    [1798732771,2050,"C",1200,"Uninteresting Number"],
+    [1798756075,1846,"D",1200,"Rudolph and Christmas Tree"],
+    [1798760151,1744,"D",1200,"Divisibility by 2^n"],
+    [1798760832,546,"B",1200,"Soldier and Badges"]
    ],
    "Solaf.Shaalan": [
     [1783811769,71,"A",800,"Way Too Long Words"],
@@ -2768,9 +2771,9 @@
    "leetcode": {
     "user": "Mohammed_Waleed_HY",
     "stats": {
-     "All": 377,
+     "All": 378,
      "Easy": 134,
-     "Medium": 197,
+     "Medium": 198,
      "Hard": 46
     },
     "accepted": [
@@ -2808,7 +2811,9 @@
      [1798243724,"toggle-light-bulbs","Toggle Light Bulbs","2224838585"],
      [1798593959,"kth-distinct-string-in-an-array","Kth Distinct String in an Array","2227776927"],
      [1798675413,"find-center-of-star-graph","Find Center of Star Graph","2228498585"],
-     [1798677695,"minimum-number-of-operations-to-make-x-and-y-equal","Minimum Number of Operations to Make X and Y Equal","2228506381"]
+     [1798677695,"minimum-number-of-operations-to-make-x-and-y-equal","Minimum Number of Operations to Make X and Y Equal","2228506381"],
+     [1798762292,"first-bad-version","First Bad Version","2229142644"],
+     [1798765630,"maximum-absolute-sum-of-any-subarray","Maximum Absolute Sum of Any Subarray","2229152604"]
     ],
     "dailies": {
      "2026-12-01": ["ugly-number-iii","Ugly Number III",0],
@@ -2871,7 +2876,8 @@
      "2026-12-28": ["minimum-lights-to-illuminate-a-road","Minimum Lights to Illuminate a Road",0],
      "2026-12-29": ["maximum-profit-from-valid-topological-order-in-dag","Maximum Profit from Valid Topological Order in DAG",1],
      "2026-12-30": ["kth-distinct-string-in-an-array","Kth Distinct String in an Array",0],
-     "2026-12-31": ["find-center-of-star-graph","Find Center of Star Graph",0]
+     "2026-12-31": ["find-center-of-star-graph","Find Center of Star Graph",0],
+     "2027-01-01": ["first-bad-version","First Bad Version",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2949,7 +2955,9 @@
      "maximum-profit-from-valid-topological-order-in-dag": 1,
      "kth-distinct-string-in-an-array": 0,
      "find-center-of-star-graph": 0,
-     "minimum-number-of-operations-to-make-x-and-y-equal": 1
+     "minimum-number-of-operations-to-make-x-and-y-equal": 1,
+     "first-bad-version": 0,
+     "maximum-absolute-sum-of-any-subarray": 1
     }
    },
    "atcoder": {
