@@ -1,5 +1,5 @@
 {
- "updatedAt": 1798846296,
+ "updatedAt": 1798860863,
  "errors": ["CP4 / vjudge: HTTP 403 from vjudge.net"],
  "cf": {
   "users": {
@@ -2881,7 +2881,8 @@
      "2026-12-29": ["maximum-profit-from-valid-topological-order-in-dag","Maximum Profit from Valid Topological Order in DAG",1],
      "2026-12-30": ["kth-distinct-string-in-an-array","Kth Distinct String in an Array",0],
      "2026-12-31": ["find-center-of-star-graph","Find Center of Star Graph",0],
-     "2027-01-01": ["first-bad-version","First Bad Version",0]
+     "2027-01-01": ["first-bad-version","First Bad Version",0],
+     "2027-01-02": ["second-largest-digit-in-a-string","Second Largest Digit in a String",0]
     },
     "isDp": {
      "ugly-number-iii": 0,
@@ -2961,7 +2962,8 @@
      "find-center-of-star-graph": 0,
      "minimum-number-of-operations-to-make-x-and-y-equal": 1,
      "first-bad-version": 0,
-     "maximum-absolute-sum-of-any-subarray": 1
+     "maximum-absolute-sum-of-any-subarray": 1,
+     "second-largest-digit-in-a-string": 0
     }
    },
    "atcoder": {
